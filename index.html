@@ -839,10 +839,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   line-height:1.75!important;
 }
 .report-ai-tip{
-  display:flex!important;
-  align-items:flex-start!important;
-  justify-content:center!important;
-  gap:9px!important;
+  display:block!important;
   max-width:760px!important;
   margin:12px auto 0!important;
   padding:9px 13px!important;
@@ -855,6 +852,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 }
 .report-ai-tip strong{flex:0 0 auto;color:var(--sj-gold-deep)!important;font-weight:600!important}
 .report-ai-tip span{min-width:0}
+.report-ai-tip-head{display:flex;align-items:flex-start;justify-content:center;gap:9px}
 .wechat-download-tip{
   position:fixed!important;
   top:0!important;
@@ -983,7 +981,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 /* 主导航 */
 .tabs{
   display:grid!important;
-  grid-template-columns:repeat(3,1fr)!important;
+  grid-template-columns:repeat(4,1fr)!important;
   gap:0!important;
   overflow:hidden!important;
   margin:0 0 24px!important;
@@ -1105,7 +1103,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   line-height:1.65!important;
 }
 
-/* 四类能力 */
+/* 四类能量 */
 #results .energy-section,#results .ranking-section,#results .talent-detail{margin:0 0 32px!important}
 #results .energy-grid{
   display:grid!important;
@@ -1280,6 +1278,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   line-height:1.78!important;
 }
 #results .talent-reading-inline-value strong{color:var(--sj-ink)!important;font-weight:600!important}
+#results .talent-reading-inline-value strong.talent-key{font-weight:700!important;color:var(--sj-ink)!important}
 
 /* 综合职业方向：编辑式列表，不堆叠卡框 */
 #results .career-summary{
@@ -1752,6 +1751,273 @@ html,body{font-family:"Microsoft YaHei","PingFang SC",sans-serif!important;backg
 .annual-card.annual-settle h4,.annual-card.annual-settle .year-tag,.annual-compare-panel.settle strong{color:#332f29!important}
 .talent-reading-core,.talent-reading-path p,.career-direction-core,.annual-card p,.annual-card li,.disclaimer{color:#332f29!important}
 
+/* 解读码输入区 */
+.code-input-block{margin-bottom:18px;padding:14px 16px;border:1px solid #e1d3be;border-radius:12px;background:#fffdf9}
+.code-input-block label{display:block;font-size:.86rem;font-weight:700;color:#5a3d1e;margin-bottom:8px}
+.code-input-block textarea{width:100%;min-height:64px;padding:10px 12px;border:1px solid #d9c9b0;border-radius:8px;font-family:Consolas,"Menlo",monospace;font-size:.86rem;line-height:1.6;letter-spacing:.02em;resize:vertical;background:#fff;color:#332f29;box-sizing:border-box}
+.code-input-block textarea:focus{outline:none;border-color:#a33d36;box-shadow:0 0 0 2px rgba(163,61,54,.12)}
+.code-input-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+.code-status{font-size:.82rem;line-height:1.6;color:#4a6b51}
+.code-status.is-error{color:#a33d36}
+.code-status.is-ok{color:#3d6b47}
+.code-input-block .field-note{margin-top:8px;font-size:.78rem;color:#8a7a66;line-height:1.6}
+
+/* 「天赋职业」独立板块 */
+.career-directions-panel{display:flex;flex-direction:column;gap:18px}
+.career-directions-lead{font-size:.84rem;color:#7a6a55;letter-spacing:.02em;padding:0 2px}
+.career-directions-panel .career-summary{margin-top:0}
+.career-directions-panel .card{margin-top:0}
+/* 零能量提醒：直接放在对应能量的彩色卡片里 */
+.energy-item .energy-zero-note{margin-top:10px;padding:9px 11px;border-radius:6px;background:rgba(255,255,255,.66);border:1px solid rgba(163,61,54,.22);text-align:left}
+.energy-item .energy-zero-note > strong.energy-zero-title{display:block;margin-bottom:4px;font-size:12.5px!important;font-weight:700!important;color:#a33d36!important;letter-spacing:.02em}
+.energy-item .energy-zero-note span strong{display:inline!important;font-weight:700!important;color:var(--sj-ink)!important}
+.energy-item .energy-zero-note span{display:block;font-size:12px!important;line-height:1.72!important;color:var(--sj-ink-2)!important}
+@media (max-width:640px){
+  .energy-item .energy-zero-note{padding:8px 9px}
+  .energy-item .energy-zero-note span{font-size:11.5px!important;line-height:1.65!important}
+}
+/* 能量名称后面的「包含哪些天赋×乘数」 */
+.energy-item .energy-includes{display:inline;margin-left:2px;font-size:12px!important;font-weight:400!important;line-height:1.6!important;letter-spacing:0!important;color:var(--sj-ink-3)!important;white-space:normal}
+/* 辅助天赋里的主辅共振：只保留一句简洁说明 */
+#results .talent-resonance-brief{padding:14px 16px!important}
+#results .talent-resonance-brief .talent-reading-row{display:block!important}
+#results .talent-resonance-brief .talent-reading-inline-value{display:block!important}
+/* 四类能量卡片：名称、占比、进度条 + 说明同卡片 */
+.energy-item .energy-percent{font-size:1.3rem!important;font-weight:700!important;line-height:1.2!important;margin-bottom:10px}
+.energy-item .energy-item-desc{margin:12px 0 0!important;padding-top:11px;border-top:1px dashed rgba(120,100,70,.22);text-align:left;font-size:13px!important;line-height:1.78!important;font-weight:400!important;color:var(--sj-ink-2)!important}
+.energy-item .energy-item-desc strong{font-weight:700!important;color:var(--sj-ink)!important}
+@media (max-width:640px){
+  .energy-item .energy-item-desc{font-size:12.5px!important;line-height:1.7!important;margin-top:10px!important;padding-top:9px}
+}
+/* 四类能量说明：名称与正文同一行 */
+#results .energy-explanation-card p{margin:0!important;line-height:1.95!important}
+#results .energy-explanation-card p .energy-explanation-name{font-size:14px!important;font-weight:700!important;color:var(--sj-ink)!important;line-height:inherit!important;margin-right:1px}
+/* 四类能量说明里的重点词加粗 */
+.energy-explanation-card p strong{font-weight:700!important;color:var(--sj-ink)!important;text-decoration:none!important}
+.energy-profile-card p strong{font-weight:700!important;color:var(--sj-ink)!important;text-decoration:none!important}
+/* 天赋解读卡片里的重点词加粗 */
+.talent-reading-inline-value .talent-key{font-weight:700!important;color:var(--sj-ink)!important}
+/* 天赋职业板块：AI 进阶使用提示 */
+.career-ai-tip{margin:0;padding:11px 14px;border:1px solid var(--sj-line);border-left:3px solid var(--sj-gold);border-radius:8px;background:var(--sj-gold-soft);font-size:.82rem;line-height:1.75;color:var(--sj-ink)!important}
+.career-ai-tip-head{display:flex;gap:10px;align-items:flex-start}
+.career-ai-tip-head strong{flex:0 0 auto;font-weight:700!important;color:var(--sj-gold-deep)!important;white-space:nowrap}
+.career-ai-tip-head span{min-width:0}
+.career-ai-copy{display:inline-flex;align-items:center;padding:5px 12px;border:1px solid var(--sj-gold);border-radius:4px;background:#fff;color:var(--sj-gold-deep)!important;font-size:.78rem;font-weight:700;cursor:pointer;transition:background .2s}
+.career-ai-copy:hover{background:var(--sj-gold-soft)}
+.career-ai-copy.is-copied{border-color:var(--sj-wind);color:var(--sj-wind)!important}
+@media (max-width:640px){.career-ai-tip-head{display:block}.career-ai-tip-head strong{display:block;margin-bottom:2px}}
+/* 天赋名称后的所属能量标注 */
+.talent-reading-energy{display:block!important;margin-top:2px;font-size:.68em;font-weight:500;line-height:1.5;letter-spacing:0;color:var(--sj-ink-3)!important}
+/* 天赋解读开头速览 */
+.talent-summary{margin:16px 0 22px;padding:14px 18px 12px;border:1px solid var(--sj-line);border-radius:8px;background:var(--sj-sheet-soft)}
+.talent-summary-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.talent-summary-seal{display:inline-flex;align-items:center;padding:2px 9px;border-radius:3px;background:var(--sj-red);color:#fff!important;font-size:.72rem;letter-spacing:.08em}
+.talent-summary-kicker{font-size:.68rem;letter-spacing:.16em;color:var(--sj-ink-3)!important}
+.talent-summary-list{margin:0;display:flex;flex-direction:column;gap:9px}
+.talent-summary-row{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:14px;align-items:start}
+.talent-summary-row dt{font-size:.76rem;line-height:1.95;font-weight:700;color:var(--sj-gold-deep)!important;letter-spacing:.02em;white-space:nowrap}
+.talent-summary-row dd{margin:0;font-size:.86rem;line-height:1.85;color:var(--sj-ink)!important}
+.talent-summary strong{font-weight:700!important;color:var(--sj-ink)!important}
+.talent-summary-note{display:inline-block;margin-left:2px;font-size:12px;line-height:1.7;color:var(--sj-ink-3)!important;font-weight:400}
+.talent-summary-more{margin:10px 0 0;padding-top:9px;border-top:1px dashed var(--sj-line);font-size:.78rem;line-height:1.7;color:var(--sj-ink-3)!important}
+@media (max-width:480px){
+  .talent-summary{padding:13px 14px 11px}
+  .talent-summary-row{grid-template-columns:56px minmax(0,1fr);column-gap:10px}
+  .talent-summary-row dd{font-size:.84rem}
+}
+/* 职业/副业板块里的天赋名称加粗突出 */
+.career-direction-core .career-talent-name{font-weight:700!important;color:inherit!important}
+.career-source .career-talent-name{font-weight:700!important;color:inherit!important}
+@media (max-width:640px){
+  .tabs .tab{font-size:.72rem!important;padding:12px 4px!important}
+}
+
+
+/* ===== 全页统一字阶：卡片标题22 / 板块标题19 / 条目标题16 / 标签13 / 正文14 / 注释12 ===== */
+#results .card-title{font-size:22px!important;line-height:1.45!important}
+#results .card-client{font-size:13px!important;line-height:1.7!important}
+#results .energy-section h3,#results .ranking-section h3,#results .talent-detail h3,#results .career-summary h3{font-size:19px!important;line-height:1.5!important}
+#results .energy-name,#results .energy-explanation-section h4,#results .energy-explanation-card>strong,#results .talent-reading-primary-label,#results .career-direction-title,#results .year-name,#results .card h4{font-size:16px!important;line-height:1.62!important}
+#results .energy-explanation-card>strong{font-weight:600!important}
+/* 正文统一 14px */
+#results .talent-reading-inline-value,#results .career-direction-core,#results .card p,#results .relation-expression-row strong,#results .relation-expression-row span,#results .talent-summary-row dd,#results .year-state,#results .year-key p,#results .year-tips li,#results .career-ai-tip,#results .career-directions-lead,#results .career-summary-advice,#results .ranking-section>div>div,#results .career-example,#results .career-source{font-size:14px!important;line-height:1.8!important}
+/* 四类能量说明与零能量提示同属说明文字，统一 13px */
+#results .energy-explanation-card p,#results .energy-zero-alert p{font-size:13px!important;line-height:1.78!important}
+/* 标签统一 13px */
+#results .talent-reading-inline-label,#results .career-direction-label,#results .talent-summary-row dt,#results .year-key>strong,#results .year-tips>strong,#results .year-label{font-size:13px!important}
+#results .talent-summary-row dt{line-height:1.92!important}
+/* 注释 / 辅助小字统一 12px */
+#results .talent-summary-more,#results .talent-reading-energy,#results .year-range,#results .disclaimer,#results .talent-summary-kicker,#results .talent-summary-seal{font-size:12px!important}
+#results .career-ai-copy{font-size:13px!important}
+@media (max-width:640px){
+  #results .card-title{font-size:20px!important}
+  #results .energy-section h3,#results .ranking-section h3,#results .talent-detail h3,#results .career-summary h3{font-size:17px!important}
+  #results .energy-name,#results .energy-explanation-section h4,#results .energy-explanation-card>strong,#results .talent-reading-primary-label,#results .career-direction-title,#results .year-name,#results .card h4{font-size:15px!important}
+  #results .talent-reading-inline-value,#results .career-direction-core,#results .card p,#results .relation-expression-row strong,#results .relation-expression-row span,#results .talent-summary-row dd,#results .year-state,#results .year-key p,#results .year-tips li,#results .career-ai-tip,#results .career-directions-lead,#results .career-summary-advice,#results .ranking-section>div>div,#results .career-example,#results .career-source{font-size:14px!important}
+  #results .energy-explanation-card p,#results .energy-zero-alert p{font-size:13px!important}
+}
+
+/* ===== 手机端适读性优化（≤640px） ===== */
+@media (max-width:640px){
+  /* 顶部 tab 吸顶时用不透明底，避免正文透出来干扰阅读 */
+  .tabs{position:sticky!important;top:0!important;z-index:20!important;background:#fffdf9!important;border-radius:0 0 10px 10px!important;box-shadow:0 8px 18px rgba(70,52,24,.12)!important;padding:6px!important;margin-bottom:20px!important}
+  .tabs .tab{font-size:13px!important;padding:12px 4px!important}
+  /* 四类能量卡片在手机上改为单列，说明文字不再被挤成窄条 */
+  #results .energy-grid{grid-template-columns:1fr!important;gap:12px!important}
+  #results .energy-item{padding:16px 16px!important}
+  #results .energy-item .energy-name{font-size:17px!important;margin-bottom:10px!important}
+  #results .energy-item .energy-percent{font-size:1.5rem!important;margin-bottom:8px!important}
+  #results .energy-item .energy-item-desc{font-size:14px!important;line-height:1.8!important}
+  #results .energy-item .energy-zero-note span{font-size:13px!important;line-height:1.75!important}
+  /* 输入区提示与按钮字号放大到可读 */
+  .report-ai-tip{font-size:13px!important;line-height:1.75!important;padding:11px 13px!important}
+  .report-ai-tip-head{display:block!important}
+  .report-ai-tip-head strong{display:block!important;margin-bottom:3px!important}
+  .career-ai-copy{font-size:13px!important;padding:8px 14px!important}
+  /* 天赋卡片标签列略宽一点，避免「能量分配」等标签被压扁 */
+  #results .talent-summary-row{grid-template-columns:58px minmax(0,1fr)!important;column-gap:12px!important}
+  #results .talent-summary-row dt{font-size:13px!important}
+  #results .talent-summary-row dd{font-size:14px!important;line-height:1.8!important}
+}
+
+/* ===== 板块标签：做成一眼可点的按钮样式 ===== */
+.tabs{gap:8px!important;padding:8px!important;overflow:visible!important;background:#fffdf9!important}
+.tab{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;padding:9px 6px!important;border:1px solid var(--sj-line)!important;border-radius:8px!important;background:#fff!important;box-shadow:0 1px 0 rgba(120,95,50,.06)!important;transition:all .2s ease!important}
+.tab .tab-no{font-size:10.5px!important;line-height:1!important;font-weight:700!important;letter-spacing:.1em!important;color:var(--sj-ink-3)!important}
+.tab .tab-label{font-size:14px!important;line-height:1.35!important;font-weight:500!important;letter-spacing:.02em!important}
+.tab::after{display:none!important}
+.tab:hover{border-color:var(--sj-gold)!important;background:var(--sj-gold-soft)!important;color:var(--sj-red)!important}
+.tab.active{background:var(--sj-gold-soft)!important;border-color:var(--sj-gold)!important;color:var(--sj-red)!important;box-shadow:inset 0 0 0 1px rgba(150,112,47,.25)!important}
+.tab.active .tab-no{color:var(--sj-red)!important}
+.tab-hint{margin:-10px 0 22px!important;text-align:center;font-size:12px!important;line-height:1.6!important;color:var(--sj-ink-3)!important;letter-spacing:.02em}
+@media (max-width:640px){
+  .tabs{gap:6px!important;padding:6px!important}
+  .tab{padding:8px 4px!important;border-radius:7px!important}
+  .tab .tab-label{font-size:13px!important}
+  .tab .tab-no{font-size:10px!important}
+  .tab-hint{margin:-8px 0 16px!important;font-size:12px!important}
+}
+
+/* 职业方向卡片的分类标签 */
+#results .career-direction-category{display:inline-block;margin-right:8px;padding:2px 8px;border-radius:3px;background:var(--sj-gold-soft);border:1px solid var(--sj-line);font-size:12px!important;font-weight:400!important;line-height:1.5!important;color:var(--sj-gold-deep)!important;vertical-align:2px;white-space:nowrap}
+@media (max-width:640px){#results .career-direction-category{vertical-align:1px;margin-right:6px}}
+
+/* ===== 进阶使用：单行（标签 + 说明 + 一个复制按钮） ===== */
+.report-ai-tip{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px 8px!important;
+  max-width:none!important;
+  width:100%!important;
+  margin:14px 0 0!important;
+  padding:9px 14px!important;
+  border:1px solid var(--sj-line)!important;
+  border-left:3px solid var(--sj-gold)!important;
+  border-radius:8px!important;
+  background:var(--sj-gold-soft)!important;
+  color:var(--sj-ink-2)!important;
+  font-size:13px!important;
+  line-height:1.65!important;
+  box-sizing:border-box!important;
+}
+.report-ai-tip-head{
+  display:flex!important;
+  align-items:center!important;
+  gap:9px!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+}
+.report-ai-tip-head strong{
+  display:inline-flex!important;
+  align-items:center!important;
+  flex:0 0 auto!important;
+  padding:2px 10px!important;
+  border:1px solid rgba(150,112,47,.35)!important;
+  border-radius:999px!important;
+  background:#fffdf9!important;
+  color:var(--sj-gold-deep)!important;
+  font-size:12px!important;
+  font-weight:700!important;
+  line-height:1.6!important;
+  letter-spacing:.02em!important;
+  white-space:nowrap!important;
+}
+.report-ai-tip-head span{
+  display:block!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  color:var(--sj-ink-2)!important;
+  font-size:13px!important;
+  line-height:1.65!important;
+}
+.report-ai-tip .career-ai-copy{
+  flex:0 0 auto!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:34px!important;
+  padding:7px 16px!important;
+  border:1px solid var(--sj-gold-deep)!important;
+  border-radius:6px!important;
+  background:var(--sj-gold-deep)!important;
+  color:#fff!important;
+  font-size:13px!important;
+  font-weight:600!important;
+  line-height:1.4!important;
+  white-space:nowrap!important;
+  cursor:pointer!important;
+  transition:background .2s,border-color .2s!important;
+}
+.report-ai-tip .career-ai-copy:hover{background:#7d5b24!important;border-color:#7d5b24!important}
+.report-ai-tip .career-ai-copy.is-copied{background:var(--sj-wind)!important;border-color:var(--sj-wind)!important;color:#fff!important}
+/* 查看提示词按钮：文字 + 小箭头（展开后箭头转向） */
+.report-ai-tip .ai-prompt-toggle{
+  flex:0 0 auto!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:5px!important;
+  min-height:34px!important;
+  padding:0 11px!important;
+  border:1px solid rgba(150,112,47,.45)!important;
+  border-radius:6px!important;
+  background:#fffdf9!important;
+  color:var(--sj-gold-deep)!important;
+  font-size:12.5px!important;
+  font-weight:600!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+  cursor:pointer!important;
+  transition:background .2s,border-color .2s!important;
+}
+.report-ai-tip .ai-prompt-toggle:hover{background:#fff!important;border-color:var(--sj-gold-deep)!important}
+.report-ai-tip .ai-prompt-toggle.is-open{background:#fff!important;border-color:var(--sj-gold-deep)!important}
+.report-ai-tip .ai-prompt-toggle-arrow{display:inline-block!important;font-size:11px!important;line-height:1!important;transition:transform .2s!important}
+.report-ai-tip .ai-prompt-toggle.is-open .ai-prompt-toggle-arrow{transform:rotate(90deg)!important}
+.report-ai-tip .ai-prompt-panel{
+  flex:1 1 100%!important;
+  margin:0!important;
+  padding:12px 14px!important;
+  border:1px solid var(--sj-line)!important;
+  border-radius:8px!important;
+  background:#fff!important;
+  color:var(--sj-ink)!important;
+  font-family:inherit!important;
+  font-size:12.5px!important;
+  line-height:1.8!important;
+  white-space:pre-wrap!important;
+  word-break:break-word!important;
+  max-height:280px!important;
+  overflow:auto!important;
+  box-sizing:border-box!important;
+}
+.report-ai-tip .ai-prompt-panel[hidden]{display:none!important}
+@media (max-width:640px){
+  .report-ai-tip{flex-wrap:wrap!important;padding:11px 13px!important;row-gap:9px!important}
+  .report-ai-tip-head{flex:1 1 100%!important;align-items:flex-start!important}
+  .report-ai-tip .career-ai-copy{flex:1 1 auto!important;width:auto!important}
+}
 </style>
 
 </head>
@@ -1766,40 +2032,34 @@ html,body{font-family:"Microsoft YaHei","PingFang SC",sans-serif!important;backg
   <div class="wechat-download-tip" id="wechatDownloadTip" role="alert" hidden><strong>请在浏览器中下载</strong><span>当前页面在微信内打开。请点击右上角“…” → 选择“在浏览器打开” → 再点击“生成详细报告”下载PDF。</span></div>
 
   <div class="input-panel" id="inputPanel">
-    <h2>客户信息</h2>
-    <div class="input-row">
-      <div class="input-group"><label>客户姓名</label><input type="text" id="clientName" placeholder="例如：静静"></div>
-      <div class="input-group"><label>阳历出生年月日</label><div class="date-selects"><select id="birthYear"><option value="">年</option></select><select id="birthMonth"><option value="">月</option></select><select id="birthDay" disabled><option value="">日</option></select></div><input type="hidden" id="birthDate"></div>
+    <h2>职业解读码</h2>
+    <div class="code-input-block">
+      <textarea id="talentCodeInput" spellcheck="false" autocomplete="off" placeholder="粘贴解读码，例如：CYMRMRMGTZJZ-FZCYFZTZKTXQ-25NDGX26NDZF27NDFS"></textarea>
+      <div class="code-input-actions">
+        <button type="button" class="btn btn-primary btn-small" onclick="applyTalentCode()">解析并解读</button>
+        <button type="button" class="btn btn-outline btn-small" onclick="clearTalentCode()">清空解读码</button>
+        <span class="code-status" id="talentCodeStatus" role="status"></span>
+      </div>
+      <div class="field-note">粘贴新版三段式解读码后点「解析并解读」，会直接生成完整解读结果；也可以直接按回车。</div>
     </div>
-    <div class="input-row"><div class="input-group" style="flex:2"><label>天赋信息</label><div id="clientTalentForm"></div></div></div>
-    <div class="auto-years" id="autoYearsDisplay"><strong>三年年度策略</strong><span>请选择完整出生日期，系统将自动计算。</span></div>
+    <div class="input-row">
+      <div class="input-group"><label>客户姓名（选填，用于报告署名）</label><input type="text" id="clientName" placeholder="例如：静静"></div>
+    </div>
     <div class="btn-row">
-      <button class="btn btn-primary" onclick="runAnalysis()">开始解读</button>
       <button class="btn btn-outline" onclick="startNewClient()">新建客户 / 清空</button>
-      
-      <button class="btn btn-outline" id="exportCareerBtn" onclick="exportCareerImage()">导出职业卡片图片</button><button class="btn btn-outline" id="exportSideBtn" onclick="exportSideImage()">导出副业方向图片</button>
       <button class="btn btn-export" id="reportBtn" onclick="generateReport()">生成详细报告</button>
     </div>
-    <div class="report-ai-tip"><strong>进阶使用</strong><span>生成并导出PDF详细报告后，可将报告与个人简历一并提交给AI，进一步分析优势能力、适配岗位与职业选择。</span></div>
-    <div class="analysis-state-notice" id="analysisStateNotice" role="status">输入信息已经修改，请重新点击“开始解读”后再导出。</div>
-
-    <!-- 合盘区域 -->
-    <h2 style="margin-top:24px;cursor:pointer;color:var(--primary)" onclick="toggleSynastry()">合盘分析 ▸ 点击展开</h2>
-    <div id="synastryPanel" style="display:none">
-    <div class="input-row">
-      <div class="input-group"><label>对方姓名</label><input type="text" id="partnerName" placeholder="例如：小明"></div>
-      <div class="input-group"><label>对方阳历出生年月日</label><div class="date-selects"><select id="partnerYear"><option value="">年</option></select><select id="partnerMonth"><option value="">月</option></select><select id="partnerDay" disabled><option value="">日</option></select></div><input type="hidden" id="partnerBirth"></div>
-    </div>
-    <div class="input-row"><div class="input-group" style="flex:2"><label>对方天赋信息</label><div id="partnerTalentForm"></div></div></div>
-    <div class="synastry-actions"><button class="btn btn-outline btn-small" onclick="runSynastry()">单独生成合盘</button></div>
-    </div>
+    <div class="report-ai-tip"><div class="report-ai-tip-head"><strong>进阶使用</strong><span>导出 PDF 报告后，把报告和简历发给 AI，可分析优势能力与适配岗位。</span></div><button type="button" class="career-ai-copy" onclick="copyAiPrompt(this)">点我复制给 AI 的提示词</button><button type="button" class="ai-prompt-toggle" id="aiPromptToggle" onclick="toggleAiPrompt(this)" aria-expanded="false" aria-controls="aiPromptPanel" title="查看完整提示词" aria-label="查看完整提示词"><span class="ai-prompt-toggle-text">查看提示词</span><span class="ai-prompt-toggle-arrow">❯</span></button><pre class="ai-prompt-panel" id="aiPromptPanel" hidden></pre></div>
+    <div class="analysis-state-notice" id="analysisStateNotice" role="status">输入信息已经修改，请重新点击“解析并解读”后再导出。</div>
   </div>
 
-  <div class="tabs" id="tabNav">
-    <button class="tab active" onclick="switchTab('career')">天赋职业</button>
-    <button class="tab" onclick="switchTab('annual')">年度策略</button>
-    <button class="tab" onclick="switchTab('relations')">关系综合</button>
+  <div class="tabs" id="tabNav" role="tablist" aria-label="解读板块导航">
+    <button class="tab active" data-tab="talent" onclick="switchTab('talent')" role="tab"><span class="tab-no">01</span><span class="tab-label">天赋解读</span></button>
+    <button class="tab" data-tab="career" onclick="switchTab('career')" role="tab"><span class="tab-no">02</span><span class="tab-label">天赋职业</span></button>
+    <button class="tab" data-tab="annual" onclick="switchTab('annual')" role="tab"><span class="tab-no">03</span><span class="tab-label">年度策略</span></button>
+    <button class="tab" data-tab="relations" onclick="switchTab('relations')" role="tab"><span class="tab-no">04</span><span class="tab-label">关系综合</span></button>
   </div>
+  <div class="tab-hint">共 4 个板块 · 点击上方标签逐个查看</div>
 
   <div id="results"></div>
 </div>
@@ -1809,47 +2069,81 @@ html,body{font-family:"Microsoft YaHei","PingFang SC",sans-serif!important;backg
 const TALENT_NAMES={0:'创意天赋',1:'整合天赋',2:'敏锐天赋',3:'美育天赋',4:'挑战天赋',5:'价值天赋',6:'面相天赋',7:'家庭天赋',8:'教练天赋',9:'穿透天赋',10:'显化天赋',11:'悟性天赋',12:'趋势天赋',13:'执着天赋',14:'涉外天赋',15:'策略天赋',16:'执行天赋',17:'洞察天赋',18:'感知天赋',19:'资源天赋',20:'计划天赋',21:'传统天赋'};
 
 const ENERGY_TYPES={
-  wind:{name:'认知能力',color:'#5d9675',light:'#e9f3e9',desc:'具备快速、多元的学习能力，擅长将知识转化为可变现的输出。思维灵活，表达逻辑清晰，天然适合知识型、顾问型工作。核心驱动力在于「学习—整合—输出」的循环。',nums:[0,1,6,11,17,20],zeroMsg:'您拥有广阔的思维空间，适合发展独特的认知风格。建议多肯定自己的贡献与价值，寻找欣赏您独特视角的导师或搭档，让想法更有信心地表达出来。'},
-  fire:{name:'行动能力',color:'#c86b58',light:'#fcece6',desc:'充满干劲，企图心强，直觉决断，适合竞争性、目标导向的工作环境。是天生的行动者，属于「竞争型人才」，最适合能够自主发挥的岗位。',nums:[4,8,14,16,19],zeroMsg:'您的行动节奏偏从容优雅，更适合深思熟虑后的精准出击。建议与行动力强的伙伴搭档，借助外部目标和协作关系，逐步激活内在的行动潜力。'},
-  water:{name:'情感能力',color:'#4e89a8',light:'#e8f1f7',desc:'以人为本，同理心强，情感连接能力卓越。擅长销售、活动、策划等需要「以情动人」的工作，属于「渗透型人才」，善于在无形中建立信任与影响力。',nums:[2,3,7,12,13,18],zeroMsg:'您的感受表达偏理性内敛。建议多与情感表达能力出色的伙伴交流，在合作中自然补充情感沟通的维度，让理性与感性相得益彰。'},
-  earth:{name:'构建能力',color:'#a77a37',light:'#f7eedb',desc:'擅长结构性思考，做事有计划且落地，善于提供解决方案。注重实效、讲究细节，积累能力强，是组织和团队中的「落实型人才」。',nums:[5,9,10,15,21],zeroMsg:'您拥有开放灵动的思维特质，创意和灵感是天然优势。建议搭配结构化工具辅助执行落地，或与擅长规划的伙伴协作，让想法更稳妥地转化为成果。'}
+  wind:{name:'认知能量',color:'#5d9675',light:'#e9f3e9',desc:'具备<strong>快速、多元的学习能力</strong>，擅长将知识转化为可变现的输出。思维灵活，表达逻辑清晰，天然适合知识型、顾问型工作。核心驱动力在于「<strong>学习—整合—输出</strong>」的循环。',nums:[0,1,6,11,17,20],zeroMsg:'你拥有广阔的思维空间，适合发展独特的认知风格。建议多肯定自己的贡献与价值，寻找欣赏你独特视角的导师或搭档，让想法更有信心地表达出来。'},
+  fire:{name:'行动能量',color:'#c86b58',light:'#fcece6',desc:'充满干劲，<strong>企图心强</strong>，直觉决断，适合竞争性、目标导向的工作环境。是天生的行动者，属于「<strong>竞争型人才</strong>」，最适合能够<strong>自主发挥</strong>的岗位。',nums:[4,8,14,16,19],zeroMsg:'你的行动节奏偏从容优雅，更适合深思熟虑后的精准出击。建议与行动力强的伙伴搭档，借助外部目标和协作关系，逐步激活内在的行动潜力。'},
+  water:{name:'情感能量',color:'#4e89a8',light:'#e8f1f7',desc:'以人为本，<strong>同理心强</strong>，情感连接能力卓越。擅长销售、活动、策划等需要「<strong>以情动人</strong>」的工作，属于「<strong>渗透型人才</strong>」，善于在无形中建立信任与影响力。',nums:[2,3,7,12,13,18],zeroMsg:'你的感受表达偏理性内敛。建议多与情感表达能力出色的伙伴交流，在合作中自然补充情感沟通的维度，让理性与感性相得益彰。'},
+  earth:{name:'构建能量',color:'#a77a37',light:'#f7eedb',desc:'擅长<strong>结构性思考</strong>，做事<strong>有计划且落地</strong>，善于提供解决方案。注重实效、讲究细节，积累能力强，是组织和团队中的「<strong>落实型人才</strong>」。',nums:[5,9,10,15,21],zeroMsg:'你拥有开放灵动的思维特质，创意和灵感是天然优势。建议搭配结构化工具辅助执行落地，或与擅长规划的伙伴协作，让想法更稳妥地转化为成果。'}
 };
 
 const TALENT_DETAIL={
-  0:{name:'创意天赋',energy:'wind',core:'极具创意与灵感，想象力超群，思维跳脱常规，敢于从零开始打造全新方案。具备天然的领导者气质，勇于挑战既有框架。',careers:['广告创意','品牌策划','AI产品设计','公关传播','编剧导演','初创企业创始人','内容创作','创业顾问'],path:'必须将创意落地为具体作品，广泛学习跨领域知识，建立持续输出机制。持续将灵感通过项目经历转化为可见价值，让创意成为可交付的现实。'},
-  1:{name:'整合天赋',energy:'wind',core:'学习速度极快，善于将不同领域的知识整合并升华成更优的版本。文字表达能力出色，逻辑清晰，是天然的知识传播者与策略沟通者。',careers:['知识付费讲师','商业撰稿','策略顾问','培训师','商业谈判专家','课程研发','内容总监'],path:'持续文字输出与教学，积累作品集。以教促学，加速知识的内化与变现。需要注意保持学习的深度沉淀，确保输入与输出的良性循环。'},
-  2:{name:'敏锐天赋',energy:'water',core:'内心细腻，对他人情绪变化极度敏感，共情能力强。重视承诺与公平，外柔内刚，在感情与职业之间具备高度平衡能力。',careers:['情感咨询师','女性成长导师','珠宝美学品牌顾问','心理辅导师','高端个人形象顾问'],path:'建立稳定的内在安全感，不在情绪波动时做重要决策。通过精品配饰与外在气质管理提升自我认同感，强化职业形象气场。'},
-  3:{name:'美育天赋',energy:'water',core:'与生俱来的高级美感与魅力，具备号召式领导力。亲子教养天赋突出，擅长经营陌生圈子，具备跨平台影响力。',careers:['美育教师','艺术策展','时尚博主','母婴品牌创业','社群主理人','美学顾问','儿童教育'],path:'精进外在条件，将美感资源转化为职业价值。善用线上平台开拓陌生市场，放大号召力。'},
-  4:{name:'挑战天赋',energy:'fire',core:'好胜心强，精力旺盛，企图心十足，具备集中突破的强大驱动力。自尊心高，渴望被认可与重用，不甘在受限环境中发展。',careers:['创业者','销售冠军','竞技运动员','项目负责人','商业拓展','创新业务负责人'],path:'在有充分自主权的环境中发挥最佳状态，定期运动释放旺盛能量。注重建立专业成果的可见度，让实力被更多人看见。'},
-  5:{name:'价值天赋',energy:'earth',core:'极强的说服力与价值传递能力，能激发他人改变信念、重新定义价值观。金钱能量第一，存款与收入能力俱佳。',careers:['金融顾问','投资理财规划师','保险高管','销售总监','公益演讲者','价值观教练'],path:'持续建立自我认同感，用说服力帮助他人发现自我价值。通过专业化、系统化的表达打磨影响力，让内在的丰盈成为稳定决策的基石。'},
-  6:{name:'面相天赋',energy:'wind',core:'天生拥有镜头感与人际磁场，亲和力强，跨年龄层都受欢迎。学习力佳，能快速掌握新知识并生动表达，具备自然流量吸引力。',careers:['主持人','直播达人','品牌大使','销售顾问','演讲培训师','活动策划','形象顾问','社群运营'],path:'重点培养上台表达与直播能力，经营个人品牌，持续露脸积累人脉信任。通过人际关系变现放大天赋价值。'},
-  7:{name:'家庭天赋',energy:'water',core:'以家庭为核心驱动力，守护欲望激发冒险精神。对衣食住行育乐领域天然感兴趣，做事有原则有规矩，适合家居相关产业。',careers:['房地产经纪','室内设计师','家居整理师','租赁管理','家庭教育顾问','育儿博主'],path:'将家庭价值观融入职业方向，在守护能量驱动下创业或经营。需要注意在关爱家人的同时，为彼此保留适当的弹性空间。'},
-  8:{name:'教练天赋',energy:'fire',core:'擅长手把手辅导他人，在乎自己对他人的贡献与影响力。做事有韧性，深受长辈信任，具备团队激励与辅导能力。',careers:['职业教练','销售培训师','企业内训讲师','团队主管','HR发展顾问','导师型创业者'],path:'通过辅导他人积累成就感与自信。需要注意在助人同时建立清晰的专业边界，用作品和成果强化个人声望。'},
-  9:{name:'穿透天赋',energy:'earth',core:'一针见血，能看透事物本质，快速定位问题并给出解决方案。注重私人领域与秩序，具备高度自我要求。',careers:['战略顾问','企业诊断师','管理咨询','市场分析师','研究型创业者','法务专员'],path:'以解决方案为核心价值进行变现，建立可输出的方法论体系。需要注意在追求卓越的同时以「完成比完美重要」平衡产出节奏。'},
-  10:{name:'显化天赋',energy:'earth',core:'心想事成能量强，善于链接各类人脉与资源。海外能量突出，具备第二语言天赋，物质生活品质追求高。',careers:['跨国贸易','海外派驻管理者','高端资源整合','奢侈品行业','国际关系顾问','出海业务负责人'],path:'保持正向思维，主动拓展高端人脉，持续进修提升认知层次。需要注意显化能量对正向和负向想法同样有效，有意识地培养积极思维习惯。'},
-  11:{name:'悟性天赋',energy:'wind',core:'领悟力极强，探寻真理和公平，能将复杂知识化繁为简，形成专业权威。天然具备专家气质，适合高端专业路线。',careers:['大学教授','律师','心理咨询师','医师','高端顾问','职业资格培训讲师','专业技术专家'],path:'积累高学历背景或权威认证，精深钻研某一专业领域，建立系统化知识体系。适合高价路线，守护专业价值。'},
-  12:{name:'趋势天赋',energy:'water',core:'选人选物眼光极准，趋势感知力强。为人忠诚，注重情感连接，适合需要精准选择的岗位。',careers:['猎头顾问','时尚买手','品牌代理','采购总监','内容选品编辑','文创策划'],path:'工作时主动用理性眼光做趋势判断。发挥忠诚圈子文化的优势，建立高质量的专业人脉网络。'},
-  13:{name:'执着天赋',energy:'water',core:'高自尊，执着，深度学习能力强，具备改革陋习的勇气。核检与自律能力卓越，适合深耕专业技能的工作环境。',careers:['质量管理专家','专业技术工匠','法律合规专员','精益生产顾问','高强度技术研发'],path:'找到能展现独特优势的专业方向，将执着力用于有意义的专业积累。需要注意在深耕的同时保留弹性与呼吸空间。'},
-  14:{name:'涉外天赋',energy:'fire',core:'视野宽广，具有使命感驱动力，海外或跨文化环境中如鱼得水。第二语言能力天赋强，具备舞台感与启蒙他人的故事力。',careers:['外企管理者','外贸业务','海外项目负责人','国际演讲者','跨境电商','多语言内容创作者'],path:'通过旅行与跨文化交流扩展视野，主动寻求海外业务机会。锻炼故事化演讲能力，将个人使命感转化为职业竞争力。'},
-  15:{name:'策略天赋',energy:'earth',core:'策略规划能力极强，稳重耐心，诸葛亮式的幕后智慧型人才。工作成果往往超越他人预期，属于高价值幕僚顾问型。',careers:['商业战略顾问','幕僚型首席参谋','商业模式设计师','高管助理','智库研究员','产品战略总监'],path:'将策略能力系统化输出，梳理商业模式变现。需要注意定期放松和疏解，保持情绪的通畅流动。'},
-  16:{name:'执行天赋',energy:'fire',core:'执行力超强，几乎无需多次练习即可掌握新技能。果敢自信，快速将知识转化为实战能力，具备强烈的胜负心。',careers:['项目执行总监','快消品销售','运营总监','创业团队执行核心','军事或竞技教练'],path:'定期运动培养耐挫力，建立压力释放机制。在高效执行中融入战略性反思，确保方向与行动同步。'},
-  17:{name:'洞察天赋',energy:'wind',core:'洞察力深刻，善于发现他人的潜力与价值。行事有格局，举止得体，注重品质，适合撮合资源、发挥桥梁价值的工作。',careers:['猎头顾问','高端人才中介','企业顾问','公益机构负责人','商业资源对接','合伙人招募顾问'],path:'大量积累多元人生体验与行业见识，建立高质量人脉网络。需要注意定期关注自身情绪状态，在成全他人的同时也温柔地成全自己。'},
-  18:{name:'感知天赋',energy:'water',core:'五感灵敏，身心灵感知能力全面，兼具运动体能、情绪感知与灵性洞察。在安心、美感的环境中表现最佳。',careers:['健身教练','运动康复师','心理咨询师','手工艺人','芳香治疗师','五感体验类内容创作者'],path:'为自己创造安心舒适的工作环境，发挥五感在所在领域的精细化优势。通过温暖的氛围吸引客户，在细节中建立高口碑。'},
-  19:{name:'资源天赋',energy:'fire',core:'人生贵人运极佳，正向温暖，人缘好，资源自然汇聚。领导与管理潜力强，学习快，是团队中的催化剂。',careers:['团队负责人','创业合伙人','少儿教育市场','人脉经营','社区运营','资源整合型创业者'],path:'主动经营人际网络，发挥资源整合优势。重点训练逆商，在遭遇挑战时快速恢复，有意识地建设心理韧性。'},
-  20:{name:'计划天赋',energy:'wind',core:'超强的计划与风控能力，能精准预判风险。做事稳健踏实，财富积累能力强，对家族和团队有强烈责任感。',careers:['财务规划师','风险控制专家','家族企业管理者','资产安全顾问','项目管理专家','合规审计'],path:'在计划与执行中保持清晰边界，在关爱家人与团队的同时也为自己保留独立的发展空间。适合稳健型长期发展路径。'},
-  21:{name:'传统天赋',energy:'earth',core:'守护传统价值观，目标导向明确，时间管理能力卓越。受长辈喜爱，具备传统权威感。',careers:['法律合规专员','传统企业管理者','政府部门管理','教育机构管理','礼仪培训师','家族企业接班人'],path:'将母亲或长辈的正向情感共振作为内在力量来源。适当开放对他人意见的接纳度，在守护传统的基础上融合现代管理思维。'}
+  0:{name:'创意天赋',energy:'wind',core:'极具创意与灵感，想象力超群，思维跳脱常规，敢于从零开始打造全新方案。具备天然的领导者气质，勇于挑战既有框架。',careers:["广告创意","创意策划","编剧","AI产品设计","内容创作","品牌策划","公关传播"],path:'必须将创意落地为具体作品，广泛学习跨领域知识，建立持续输出机制。持续将灵感通过项目经历转化为可见价值，让创意成为可交付的现实。'},
+  1:{name:'整合天赋',energy:'wind',core:'学习速度极快，善于将不同领域的知识整合并升华成更优的版本。文字表达能力出色，逻辑清晰，是天然的知识传播者与策略沟通者。',careers:["知识付费讲师","课程研发","商业撰稿","商业谈判","公开课讲师"],path:'持续文字输出与教学，积累作品集。以教促学，加速知识的内化与变现。需要注意保持学习的深度沉淀，确保输入与输出的良性循环。'},
+  2:{name:'敏锐天赋',energy:'water',core:'内心细腻，对他人情绪变化极度敏感，共情能力强。重视承诺与公平，外柔内刚，在感情与职业之间具备高度平衡能力。',careers:["情感咨询","心理辅导","女性成长陪伴","珠宝美学","形象管理"],path:'建立稳定的内在安全感，不在情绪波动时做重要决策。通过精品配饰与外在气质管理提升自我认同感，强化职业形象气场。'},
+  3:{name:'美育天赋',energy:'water',core:'与生俱来的高级美感与魅力，具备号召式领导力。亲子教养天赋突出，擅长经营陌生圈子，具备跨平台影响力。',careers:["美育教学","艺术教学","艺术策展","时尚内容","母婴品牌","社群主理"],path:'精进外在条件，将美感资源转化为职业价值。善用线上平台开拓陌生市场，放大号召力。'},
+  4:{name:'挑战天赋',energy:'fire',core:'好胜心强，精力旺盛，企图心十足，具备集中突破的强大驱动力。自尊心高，渴望被认可与重用，不甘在受限环境中发展。',careers:["创业","新业务开拓","销售管理","商业拓展","竞技体育","项目统筹"],path:'在有充分自主权的环境中发挥最佳状态，定期运动释放旺盛能量。注重建立专业成果的可见度，让实力被更多人看见。'},
+  5:{name:'价值天赋',energy:'earth',core:'极强的说服力与价值传递能力，能激发他人改变信念、重新定义价值观。金钱能量第一，存款与收入能力俱佳。',careers:["金融咨询","投资理财","公益演讲","高端销售","保险规划"],path:'持续建立自我认同感，用说服力帮助他人发现自我价值。通过专业化、系统化的表达打磨影响力，让内在的丰盈成为稳定决策的基石。'},
+  6:{name:'面相天赋',energy:'wind',core:'天生拥有镜头感与人际磁场，亲和力强，跨年龄层都受欢迎。学习力佳，能快速掌握新知识并生动表达，具备自然流量吸引力。',careers:["主持","直播","品牌大使","销售咨询","演讲培训","活动策划"],path:'重点培养上台表达与直播能力，经营个人品牌，持续露脸积累人脉信任。通过人际关系变现放大天赋价值。'},
+  7:{name:'家庭天赋',energy:'water',core:'以家庭为核心驱动力，守护欲望激发冒险精神。对衣食住行育乐领域天然感兴趣，做事有原则有规矩，适合家居相关产业。',careers:["房地产经纪","租赁管理","室内设计","家庭教育","家居品类运营"],path:'将家庭价值观融入职业方向，在守护能量驱动下创业或经营。需要注意在关爱家人的同时，为彼此保留适当的弹性空间。'},
+  8:{name:'教练天赋',energy:'fire',core:'擅长手把手辅导他人，在乎自己对他人的贡献与影响力。做事有韧性，深受长辈信任，具备团队激励与辅导能力。',careers:["职业教练","团队辅导","企业内训","人才发展","教育项目"],path:'通过辅导他人积累成就感与自信。需要注意在助人同时建立清晰的专业边界，用作品和成果强化个人声望。'},
+  9:{name:'穿透天赋',energy:'earth',core:'一针见血，能看透事物本质，快速定位问题并给出解决方案。注重私人领域与秩序，具备高度自我要求。',careers:["管理咨询","商业模式咨询","市场分析","研究型创业","企业法务"],path:'以解决方案为核心价值进行变现，建立可输出的方法论体系。需要注意在追求卓越的同时以「完成比完美重要」平衡产出节奏。'},
+  10:{name:'显化天赋',energy:'earth',core:'心想事成能量强，善于链接各类人脉与资源。海外能量突出，具备第二语言天赋，物质生活品质追求高。',careers:["跨国贸易","出海业务","高端资源整合","国际关系事务"],path:'保持正向思维，主动拓展高端人脉，持续进修提升认知层次。需要注意显化能量对正向和负向想法同样有效，有意识地培养积极思维习惯。'},
+  11:{name:'悟性天赋',energy:'wind',core:'领悟力极强，探寻真理和公平，能将复杂知识化繁为简，形成专业权威。天然具备专家气质，适合高端专业路线。',careers:["律师","法律服务","高校教师","医师","心理咨询师","职业资格培训"],path:'积累高学历背景或权威认证，精深钻研某一专业领域，建立系统化知识体系。适合高价路线，守护专业价值。'},
+  12:{name:'趋势天赋',energy:'water',core:'选人选物眼光极准，趋势感知力强。为人忠诚，注重情感连接，适合需要精准选择的岗位。',careers:["人力资源","招聘配置","时尚买手","品牌代理","采购管理","文创策划"],path:'工作时主动用理性眼光做趋势判断。发挥忠诚圈子文化的优势，建立高质量的专业人脉网络。'},
+  13:{name:'执着天赋',energy:'water',core:'高自尊，执着，深度学习能力强，具备改革陋习的勇气。核检与自律能力卓越，适合深耕专业技能的工作环境。',careers:["质量管理","工艺改进","专业技术","法律合规","精益生产","技术研发"],path:'找到能展现独特优势的专业方向，将执着力用于有意义的专业积累。需要注意在深耕的同时保留弹性与呼吸空间。'},
+  14:{name:'涉外天赋',energy:'fire',core:'视野宽广，具有使命感驱动力，海外或跨文化环境中如鱼得水。第二语言能力天赋强，具备舞台感与启蒙他人的故事力。',careers:["外贸业务","跨境电商","海外项目","国际演讲","多语言内容"],path:'通过旅行与跨文化交流扩展视野，主动寻求海外业务机会。锻炼故事化演讲能力，将个人使命感转化为职业竞争力。'},
+  15:{name:'策略天赋',energy:'earth',core:'策略规划能力极强，稳重耐心，诸葛亮式的幕后智慧型人才。工作成果往往超越他人预期，属于高价值幕僚顾问型。',careers:["战略规划","幕僚参谋","商业模式设计","智库研究","经营分析"],path:'将策略能力系统化输出，梳理商业模式变现。需要注意定期放松和疏解，保持情绪的通畅流动。'},
+  16:{name:'执行天赋',energy:'fire',core:'执行力超强，几乎无需多次练习即可掌握新技能。果敢自信，快速将知识转化为实战能力，具备强烈的胜负心。',careers:["项目执行","项目交付","运营管理","快消品销售","创业团队执行","竞技教练"],path:'定期运动培养耐挫力，建立压力释放机制。在高效执行中融入战略性反思，确保方向与行动同步。'},
+  17:{name:'洞察天赋',energy:'wind',core:'洞察力深刻，善于发现他人的潜力与价值。行事有格局，举止得体，注重品质，适合撮合资源、发挥桥梁价值的工作。',careers:["猎头","人才寻访","合伙人招募","人才发展","企业咨询","公益机构管理"],path:'大量积累多元人生体验与行业见识，建立高质量人脉网络。需要注意定期关注自身情绪状态，在成全他人的同时也温柔地成全自己。'},
+  18:{name:'感知天赋',energy:'water',core:'五感灵敏，身心灵感知能力全面，兼具运动体能、情绪感知与灵性洞察。在安心、美感的环境中表现最佳。',careers:["健身教练","运动康复","芳香疗愈","手工艺","健康生活内容"],path:'为自己创造安心舒适的工作环境，发挥五感在所在领域的精细化优势。通过温暖的氛围吸引客户，在细节中建立高口碑。'},
+  19:{name:'资源天赋',energy:'fire',core:'人生贵人运极佳，正向温暖，人缘好，资源自然汇聚。领导与管理潜力强，学习快，是团队中的催化剂。',careers:["团队管理","资源整合","创业合伙人","创业","社区运营","少儿教育市场"],path:'主动经营人际网络，发挥资源整合优势。重点训练逆商，在遭遇挑战时快速恢复，有意识地建设心理韧性。'},
+  20:{name:'计划天赋',energy:'wind',core:'超强的计划与风控能力，能精准预判风险。做事稳健踏实，财富积累能力强，对家族和团队有强烈责任感。',careers:["财务规划","财务管理","风险控制","项目管理","家族企业管理","合规审计"],path:'在计划与执行中保持清晰边界，在关爱家人与团队的同时也为自己保留独立的发展空间。适合稳健型长期发展路径。'},
+  21:{name:'传统天赋',energy:'earth',core:'守护传统价值观，目标导向明确，时间管理能力卓越。受长辈喜爱，具备传统权威感。',careers:["行政管理","政府事务","法律合规","教育机构管理","传统企业管理","礼仪培训"],path:'将母亲或长辈的正向情感共振作为内在力量来源。适当开放对他人意见的接纳度，在守护传统的基础上融合现代管理思维。'}
 };
 
+const TALENT_KEYWORDS={
+  0:{core:['极具创意与灵感','想象力超群','从零开始打造全新方案','勇于挑战既有框架'],path:['落地为具体作品','广泛学习跨领域知识','持续输出机制','可交付的现实']},
+  1:{core:['学习速度极快','整合并升华','文字表达能力出色','逻辑清晰'],path:['以教促学','深度沉淀','输入与输出的良性循环']},
+  2:{core:['对他人情绪变化极度敏感','共情能力强','外柔内刚','高度平衡能力'],path:['稳定的内在安全感','不在情绪波动时做重要决策','自我认同感']},
+  3:{core:['高级美感与魅力','号召式领导力','亲子教养天赋突出','跨平台影响力'],path:['精进外在条件','转化为职业价值','放大号召力']},
+  4:{core:['好胜心强','企图心十足','集中突破的强大驱动力','渴望被认可与重用'],path:['充分自主权的环境','定期运动','专业成果的可见度']},
+  5:{core:['极强的说服力','重新定义价值观','金钱能量第一'],path:['自我认同感','专业化、系统化的表达','稳定决策的基石']},
+  6:{core:['镜头感与人际磁场','亲和力强','快速掌握新知识','自然流量吸引力'],path:['上台表达与直播能力','个人品牌','人际关系变现']},
+  7:{core:['以家庭为核心驱动力','衣食住行育乐','做事有原则有规矩'],path:['家庭价值观融入职业方向','守护能量','弹性空间']},
+  8:{core:['手把手辅导他人','贡献与影响力','团队激励与辅导能力'],path:['积累成就感与自信','清晰的专业边界','个人声望']},
+  9:{core:['一针见血','看透事物本质','快速定位问题','高度自我要求'],path:['解决方案为核心价值','方法论体系','完成比完美重要']},
+  10:{core:['心想事成能量强','链接各类人脉与资源','第二语言天赋','物质生活品质'],path:['正向思维','高端人脉','显化能量对正向和负向想法同样有效']},
+  11:{core:['领悟力极强','化繁为简','专业权威','高端专业路线'],path:['权威认证','系统化知识体系','高价路线']},
+  12:{core:['选人选物眼光极准','趋势感知力强','注重情感连接'],path:['理性眼光做趋势判断','忠诚圈子文化','高质量的专业人脉网络']},
+  13:{core:['深度学习能力强','改革陋习的勇气','自律能力卓越','深耕专业技能'],path:['专业方向','有意义的专业积累','弹性与呼吸空间']},
+  14:{core:['视野宽广','如鱼得水','第二语言能力天赋强','故事力'],path:['跨文化交流','海外业务机会','故事化演讲能力']},
+  15:{core:['策略规划能力极强','幕后智慧型人才','超越他人预期','幕僚顾问型'],path:['系统化输出','商业模式变现','保持情绪的通畅流动']},
+  16:{core:['执行力超强','快速将知识转化为实战能力','胜负心'],path:['定期运动培养耐挫力','压力释放机制','战略性反思']},
+  17:{core:['洞察力深刻','发现他人的潜力与价值','桥梁价值'],path:['多元人生体验与行业见识','高质量人脉网络','温柔地成全自己']},
+  18:{core:['五感灵敏','身心灵感知能力全面','安心、美感的环境'],path:['安心舒适的工作环境','精细化优势','高口碑']},
+  19:{core:['贵人运极佳','资源自然汇聚','领导与管理潜力强','催化剂'],path:['主动经营人际网络','资源整合优势','逆商','心理韧性']},
+  20:{core:['计划与风控能力','精准预判风险','稳健踏实','强烈责任感'],path:['清晰边界','独立的发展空间','稳健型长期发展路径']},
+  21:{core:['守护传统价值观','目标导向明确','时间管理能力卓越','传统权威感'],path:['内在力量来源','接纳度','融合现代管理思维']},
+};
+
+// 单遍正则：同一位置优先匹配更长的短语，避免短语互相嵌套导致标签断裂。
+function emphasizePhrases(text,phrases=[]){
+  if(!text||!phrases.length) return text||'';
+  const sorted=[...new Set(phrases)].sort((a,b)=>b.length-a.length).map(p=>p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+  return String(text).replace(new RegExp(sorted.join('|'),'g'),m=>'<strong class="talent-key">'+m+'</strong>');
+}
+function talentCoreHtml(num){const d=TALENT_DETAIL[num];return d?emphasizePhrases(d.core,TALENT_KEYWORDS[num]?.core):'';}
+function talentPathHtml(num){const d=TALENT_DETAIL[num];return d?emphasizePhrases(d.path,TALENT_KEYWORDS[num]?.path):'';}
+
 const COMBOS=[
-  {nums:[1,10,19],name:'整合创造的资源变现者',careers:['知识产品主理人','内容创业者','资源整合顾问'],desc:'整合天赋负责快速学习并创造优化版本；显化天赋连接机会；资源天赋汇聚伙伴与资源，形成「收集资源→整合创造→落地转化」的完整闭环。'},
-  {nums:[2,11,20],name:'权威影响力的专业建构者',careers:['高端咨询顾问','专业服务负责人','人才发展顾问'],desc:'敏锐天赋精准识人识势；悟性天赋建立专家权威感；计划天赋提供系统积累与稳健执行力，共同形成「以专业立信任、以稳健积影响」的路径。'},
-  {nums:[3,12,21],name:'美学吸引力的品牌塑造者',careers:['美学品牌主理人','时尚内容策划','文创品牌顾问'],desc:'美育天赋提供美学感知与魅力；趋势天赋把握市场风向；传统天赋让品牌形象持续可信，适合时尚、美育与文创领域。'},
-  {nums:[0,4,13],name:'开拓型领导者',careers:['创新业务负责人','创业者','产品创新顾问'],desc:'创意天赋大胆创新；执着天赋深度钻研；挑战天赋推动突破，形成「创新开路→专业深耕→行动突破」的格局。'},
-  {nums:[5,14],name:'跨越边界的价值传播领导者',careers:['跨文化教育者','国际演讲者','社会创新负责人'],desc:'价值天赋善于启发观点；涉外天赋擅长跨文化传播与故事表达，适合跨文化教育、国际演讲与社会创新。'},
-  {nums:[6,15],name:'深谙人心的关系经营大师',careers:['高端销售顾问','商业合作负责人','公关战略顾问'],desc:'面相天赋建立自然连接与信任；策略天赋设计关系经营路径，适合高端销售、商业合作开发与公关战略。'},
-  {nums:[7,16],name:'守护与执行并重的落地专家',careers:['家族企业经营者','服务运营负责人','项目执行负责人'],desc:'家庭天赋以守护为驱动力；执行天赋提供快速行动力，适合家族企业经营、服务型创业与执行管理。'},
-  {nums:[8,17],name:'教化与洞察兼具的成长引导者',careers:['企业教练','人才发展负责人','公益教育者'],desc:'教练天赋擅长陪伴式辅导；洞察天赋善于发现潜力，适合企业教练、公益教育与人才培育。'},
-  {nums:[9,18],name:'深度精专达人',careers:['专业技术顾问','体验设计专家','研究型实践者'],desc:'穿透天赋洞察本质；感知天赋在细节中精细深耕，适合专业技艺、体验设计与研究型实践。'}
+  {nums:[1,10,19],name:'整合创造的资源变现者',careers:["内容创作","知识付费","创业"],desc:'整合天赋负责快速学习并创造优化版本；显化天赋连接机会；资源天赋汇聚伙伴与资源，形成「收集资源→整合创造→落地转化」的完整闭环。'},
+  {nums:[2,11,20],name:'权威影响力的专业建构者',careers:["管理咨询","律师","心理咨询师"],desc:'敏锐天赋精准识人识势；悟性天赋建立专家权威感；计划天赋提供系统积累与稳健执行力，共同形成「以专业立信任、以稳健积影响」的路径。'},
+  {nums:[3,12,21],name:'美学吸引力的品牌塑造者',careers:["品牌设计","时尚买手","艺术策展"],desc:'美育天赋提供美学感知与魅力；趋势天赋把握市场风向；传统天赋让品牌形象持续可信，适合时尚、美育与文创领域。'},
+  {nums:[0,4,13],name:'开拓型领导者',careers:["创业","产品设计","新业务开拓"],desc:'创意天赋大胆创新；执着天赋深度钻研；挑战天赋推动突破，形成「创新开路→专业深耕→行动突破」的格局。'},
+  {nums:[5,14],name:'跨越边界的价值传播领导者',careers:["国际演讲","跨文化教育","社会创业"],desc:'价值天赋善于启发观点；涉外天赋擅长跨文化传播与故事表达，适合跨文化教育、国际演讲与社会创新。'},
+  {nums:[6,15],name:'深谙人心的关系经营大师',careers:["销售管理","公关策划","战略规划"],desc:'面相天赋建立自然连接与信任；策略天赋设计关系经营路径，适合高端销售、商业合作开发与公关战略。'},
+  {nums:[7,16],name:'守护与执行并重的落地专家',careers:["房地产经纪","项目管理","家居服务"],desc:'家庭天赋以守护为驱动力；执行天赋提供快速行动力，适合家族企业经营、服务型创业与执行管理。'},
+  {nums:[8,17],name:'教化与洞察兼具的成长引导者',careers:["职业教练","培训讲师","公益教育"],desc:'教练天赋擅长陪伴式辅导；洞察天赋善于发现潜力，适合企业教练、公益教育与人才培育。'},
+  {nums:[9,18],name:'深度精专达人',careers:["建筑设计","精准医疗","精细工艺"],desc:'穿透天赋洞察本质；感知天赋在细节中精细深耕，适合专业技艺、体验设计与研究型实践。'}
 ];
 
 // 关系解读使用具体天赋生成，全部采用发展性、正向表达。
@@ -1916,22 +2210,27 @@ function formatRelationGuide(text,dimension){
 }
 
 // 综合职业先归纳“工作内核”，再给出不同落地形态，避免同义岗位重复占位。
-const CAREER_ARCHETYPES=[
-  {id:'public_expression',title:'公众表达与个人品牌',core:'通过镜头、舞台或内容建立信任，把观点与个人影响力持续传递给更多人。',examples:['主持与访谈','视频内容主理','品牌传播'],weights:{6:4,14:3,19:2,3:2,5:1,1:1}},
-  {id:'expert_advisory',title:'专业顾问与知识解决方案',core:'深度理解复杂问题，将专业知识整理成判断、方法与可执行的解决方案。',examples:['专业咨询','研究分析','高端顾问服务'],weights:{11:4,9:4,15:4,20:3,1:3,13:3,5:2}},
-  {id:'people_insight',title:'人群洞察与关系服务',core:'理解人的感受、需求与潜力，通过连接、陪伴或资源匹配创造价值。',examples:['人才与用户洞察','关系型服务','资源媒合'],weights:{2:4,17:4,6:3,12:3,19:3,8:3,18:2}},
-  {id:'aesthetic_brand',title:'美学策划与品牌体验',core:'把审美、趋势和细节感转化为可感知的内容、空间、产品或品牌体验。',examples:['美学品牌策划','内容视觉方向','体验设计'],weights:{3:4,12:4,18:3,6:2,21:2,0:2}},
-  {id:'business_growth',title:'业务开拓与商业增长',core:'面向目标主动争取机会，以沟通、行动和资源整合推动客户与业务增长。',examples:['商业拓展','销售管理','增长项目负责人'],weights:{4:4,19:4,5:3,6:2,14:3,10:2,16:3}},
-  {id:'education_growth',title:'教育赋能与成长引导',core:'将经验转化为课程、训练与陪伴过程，帮助他人建立能力并看见自身潜力。',examples:['培训与课程研发','成长教练','教育项目'],weights:{8:4,1:3,11:3,17:3,5:2,3:2,19:2}},
-  {id:'strategy_operations',title:'策略规划与运营落地',core:'从目标、路径、风险和执行节奏出发，把复杂任务变成稳定可复制的成果。',examples:['战略与运营','项目管理','组织规划'],weights:{15:4,20:4,16:4,9:3,7:3,21:3,1:2}},
-  {id:'innovation_product',title:'创新产品与新业务创造',core:'从零发现机会、提出新方案，并通过快速试验把创意转化为产品或新业务。',examples:['产品创新','新业务孵化','创意创业'],weights:{0:4,1:3,4:3,10:3,13:2,16:3,19:2}},
-  {id:'international_resources',title:'跨文化连接与国际发展',core:'连接不同文化、语言与资源环境，在更广阔的市场中传播价值并促成合作。',examples:['国际项目','跨境业务','跨文化传播'],weights:{14:4,10:4,19:3,5:2,6:2,1:1}},
-  {id:'wellbeing_experience',title:'身心体验与生活方式服务',core:'运用细腻感知、陪伴能力与生活审美，为人创造更安心、更有品质的体验。',examples:['身心成长服务','生活方式品牌','健康体验项目'],weights:{18:4,2:3,3:3,7:3,8:2,12:2}}
-,
-  {id:'money_values',title:'金钱观念博主',core:'分享理财观念、金钱观重塑和价值认知提升。帮助粉丝建立健康的金钱关系，从"赚钱思维"到"管钱能力"全方位覆盖。金钱能量强的人天然适合这个赛道。',examples:['金钱观重塑','省钱技巧','收入复盘','消费观分析'],weights:{5:4,15:3,20:3,12:2,13:1}},
-,  {id:'personal_growth',title:'个人成长教练',core:'从自我觉察、习惯养成到认知升级，陪伴粉丝一起成长蜕变。与学习方法类的博主不同，个人成长教练更侧重内在动力、心理建设和行为改变。',examples:['自我觉察','习惯养成','认知升级','行动力提升'],weights:{8:4,17:3,13:3,10:3,11:2}},
-,{id:'goal_management',title:'目标管理博主',core:'分享目标设定、时间管理和效率提升的方法。从年度规划到每日执行，帮粉丝把宏大目标拆解为可落地的行动步骤。适合有计划力和执行力的人。',examples:['年度规划','OKR方法','时间管理','复盘技巧'],weights:{15:4,20:4,16:3,11:2,13:2}}
+// 职业大类库：5 个推荐来自这里；每个大类只归属到学习资料里明确对应的天赋
+// 来源：《天赋职业解读（完整版202605）》第二章「适合职业」+ 第三章「组合天赋」
+const CAREER_GROUPS=[
+  {id:"select_people_things",title:"选人选物",core:"凭眼光判断人、货与趋势，在招聘、买手、采购等场景里做精准选择。",examples:["人力资源","时尚买手","采购管理"],talents:{12:5},combos:["3+12+21"]},
+  {id:"talent_bridge",title:"人才与资源对接",core:"发现人才与资源的潜在价值，在供需双方之间做撮合与桥梁。",examples:["猎头","合伙人招募","资源对接"],talents:{17:5},combos:["8+17"]},
+  {id:"content_media",title:"内容与传播",core:"用内容、表达与传播建立影响力，把观点、品牌与产品价值传递给更多人。",examples:["内容创作","品牌策划","主持直播"],talents:{0:5,6:5,1:4,14:3},combos:["1+10+19","5+14","6+15"]},
+  {id:"business_consulting",title:"商业咨询与战略",core:"诊断商业问题，设计商业模式与战略路径，为企业提供决策支持。",examples:["管理咨询","商业模式咨询","战略规划"],talents:{9:5,15:5,1:3},combos:["2+11+20","6+15"]},
+  {id:"professional_practice",title:"专业执业",core:"凭专业资格与长期积累，在法律、医疗、心理等领域提供可信赖的专业服务。",examples:["律师","医师","心理咨询师"],talents:{11:5},combos:["2+11+20"]},
+  {id:"education_training",title:"教育与培养",core:"把知识、方法与经验转化为课程和训练，帮助他人成长。",examples:["教师","培训讲师","职业教练"],talents:{8:5,11:4,1:4,19:2},combos:["8+17","2+11+20"]},
+  {id:"aesthetic_design",title:"审美与设计",core:"把审美、趋势与细节感转化为可感知的产品、空间与视觉体验。",examples:["形象设计","艺术策展","室内设计"],talents:{3:5,7:4,18:3,2:2},combos:["3+12+21","7+16"]},
+  {id:"sales_business",title:"商业与销售",core:"面向目标争取客户与市场，用沟通、方案和资源整合推动业务增长。",examples:["销售管理","商务拓展","销售咨询"],talents:{4:5,5:4,6:4,19:4,16:3},combos:["6+15","1+10+19"]},
+  {id:"entrepreneurship",title:"创业与新业务",core:"从0到1发现机会、组织资源，把新业务或新项目做起来。",examples:["创业","新业务开拓","创业合伙人"],talents:{0:4,4:5,19:5,16:3,9:3},combos:["0+4+13","1+10+19"]},
+  {id:"health_wellbeing",title:"健康与疗愈",core:"用身体、感官与陪伴帮助他人改善状态，获得更健康、更安心的生活。",examples:["健身教练","运动康复","芳香疗愈"],talents:{18:5,2:4},combos:["9+18"]},
+  {id:"operations_execution",title:"运营与执行",core:"把计划拆成流程和任务，稳定推进并交付结果。",examples:["项目管理","运营管理","质量管理"],talents:{16:5,20:5,19:3,7:3,13:3,4:2},combos:["7+16"]},
+  {id:"compliance_rules",title:"规则与合规",core:"在规则、风险与秩序中守住底线，保障组织稳健运行。",examples:["法律合规","审计风控","行政管理"],talents:{13:4,21:5,9:3,20:4},combos:["2+11+20"]},
+  {id:"international_trade",title:"国际与贸易",core:"连接海外市场、语言与跨文化资源，推动跨境业务与合作。",examples:["外贸业务","跨境电商","海外项目管理"],talents:{14:5,10:5},combos:["5+14"]},
+  {id:"tech_product",title:"科技与产品",core:"从需求出发设计产品，并用技术研发把它做出来。",examples:["产品设计","技术研发","AI产品设计"],talents:{0:5,13:4,15:3,16:2},combos:["0+4+13","9+18"]},
+  {id:"finance",title:"金融与财务",core:"用数字、规划与风控管理资金与资产，让钱更有效率地运转。",examples:["金融理财","财务规划","风险控制"],talents:{5:5,20:5},combos:["2+11+20"]},
+  {id:"home_life",title:"家居与生活服务",core:"围绕衣食住行育乐提供产品与服务，让日常生活更舒适有序。",examples:["房地产经纪","家居生活服务","家庭教育"],talents:{7:5,16:2,3:2},combos:["7+16"]},
 ];
+
 const SIDE_ARCHETYPES=[
   {id:'daily_vlog',title:'日常Vlog博主',core:'记录真实日常生活，用你的独特视角和表达方式吸引同频观众。刘思毅说"生活方式型IP"的核心是真诚——分享你怎么生活，比任何精心策划的内容都更容易建立信任。',examples:['独居生活vlog','晨间例行','打工日常','城市生活日记'],weights:{18:4,7:3,3:2,6:2,2:2,16:2}},
   {id:'home_decor',title:'家装改造博主',core:'分享家居装修、房间改造和收纳整理，为想改善居住环境的人提供灵感和方案。家装赛道用户黏性高、客单价高、变现路径清晰。',examples:['装修全记录','出租屋改造','家居好物','收纳整理教程'],weights:{7:4,21:3,3:2,20:1}},
@@ -1944,7 +2243,7 @@ const SIDE_ARCHETYPES=[
   {id:'study_blogger',title:'学习成长博主',core:'分享学习方法、读书笔记和自律生活，成为他人成长路上的陪伴者和激励者。"陪你一起变好"是这个赛道的核心价值。',examples:['学习vlog','自律打卡','效率工具','目标管理'],weights:{11:4,15:3,10:3,13:3,20:3,9:3,1:3}},
   {id:'book_review',title:'读书博主',core:'深度阅读并分享书评、书单和读书感悟。在信息碎片化时代，深度阅读本身就是一种稀缺能力，知识类内容长尾效应极强。',examples:['书评分享','每月书单','读书方法','读后感'],weights:{11:4,9:4,1:3,5:2,3:1}},
   {id:'knowledge_science',title:'知识科普博主',core:'用通俗易懂的方式普及专业知识，让复杂内容变得有趣可理解。科普内容长尾效应极强，一篇优质内容可以持续带来流量。',examples:['冷知识','行业揭秘','社会现象分析','历史人文'],weights:{9:4,11:3,1:2,17:2,15:1}},
-  {id:'career_growth',title:'职场进阶博主',core:'分享职场经验、面试技巧和职业规划方法。职场焦虑是永恒话题，提供实用价值就能收获忠实读者。',examples:['职场干货','面试技巧','职业规划','效率提升'],weights:{15:4,4:3,8:3,16:2,12:3,1:1}},
+  {id:'career_growth',title:'职场进阶博主',core:'分享职场经验、面试技巧和职业规划方法。职场焦虑是永恒话题，提供实用价值就能收获忠实读者。',examples:['职场干货','面试技巧','职业规划','效率提升'],weights:{15:4,4:3,8:3,16:2,12:3,17:2,1:1}},
   {id:'finance_invest',title:'理财投资博主',core:'分享理财知识和投资策略。理财内容受众广、信任门槛高，一旦建立信任，变现价值极高。',examples:['理财科普','基金定投','存钱方法','财务规划'],weights:{5:4,15:3,20:3,12:2,13:1}},
   {id:'psychology_emotion',title:'心理情感博主',core:'分享心理学知识和情感关系感悟。在焦虑和内卷的时代，能让人感到被理解和被陪伴本身就是最稀缺的价值。',examples:['心理科普','情感故事','成长感悟','情绪管理'],weights:{2:4,17:3,18:3,8:1,11:1}},
   {id:'tech_digital',title:'数码科技博主',core:'分享数码产品测评和科技趋势解读。科技赛道粉丝精准、客单价高、内容可复用性强。',examples:['数码测评','APP推荐','科技趋势','效率工具'],weights:{9:4,12:3,10:3,16:2,0:1}},
@@ -1959,40 +2258,44 @@ const SIDE_ARCHETYPES=[
   {id:'photography',title:'摄影美学博主',core:'用镜头记录和创造美，分享摄影技巧和视觉故事。视觉内容时代，审美本身就是核心竞争力。',examples:['摄影教程','调色预设','街拍作品','人像摄影'],weights:{3:4,18:3,10:3,12:1,0:1}},
   {id:'art_painting',title:'画画艺术博主',core:'分享绘画创作过程和艺术思考。艺术内容独一无二、难以复制，是最能建立护城河的赛道之一。',examples:['绘画过程','水彩教程','速写日常','艺术分享'],weights:{0:4,13:3,3:2,10:1,18:2}},
   {id:'creative_design',title:'创意设计博主',core:'分享设计作品和创意理念。设计技能可以持续输出干货内容，同时本身也是最好的个人名片。',examples:['设计作品','创意过程','设计干货','审美分享'],weights:{0:4,3:2,10:3,12:2,1:1}},
-  {id:'entrepreneur',title:'创业博主',core:'分享创业经历和商业思考。真实的创业故事最有感染力，你的挫折和成功都是最好的内容素材。',examples:['创业日记','商业分析','行业思考','创业者访谈'],weights:{4:4,15:3,0:2,14:2}},
+  {id:'entrepreneur',title:'创业博主',core:'分享创业经历和商业思考。真实的创业故事最有感染力，你的挫折和成功都是最好的内容素材。',examples:['创业日记','商业分析','行业思考','创业者访谈'],weights:{4:4,15:3,19:2,0:2,14:2}},
   {id:'side_hustle',title:'副业探索博主',core:'分享副业思路和实操经验。副业是刚需，每个成年人都想多一份收入，提供真实可操作的方法就是最大的价值。',examples:['副业拆解','实操指南','收入复盘','信息差分享'],weights:{19:4,4:3,15:3,16:2,5:2,1:1}},
   {id:'sales_promotion',title:'带货/好物推荐博主',core:'发现优质产品并推荐给粉丝，帮他们省时间做消费决策。带货是内容变现最直接的路径，核心是建立"你推荐我放心"的信任感。',examples:['好物测评','开箱视频','避坑指南','性价比推荐'],weights:{6:4,12:3,16:3,10:3,19:2}},
-  {id:'resource_connector',title:'资源链接博主',core:'做信息和资源的连接者。刘思毅本人就是资源型IP的典型——你不一定什么都会，但你认识什么都会的人。',examples:['资源对接','行业报告','人脉推荐','渠道信息'],weights:{19:4,17:4,15:3,14:2,4:1}},
+  {id:'resource_connector',title:'资源链接博主',core:'做信息和资源的连接者。刘思毅本人就是资源型IP的典型——你不一定什么都会，但你认识什么都会的人。',examples:['资源对接','行业报告','人脉推荐','渠道信息'],weights:{19:4,17:4,15:3,14:2,10:2,4:1}},
   {id:'real_estate',title:'房产家居博主',core:'分享房产知识和居住空间改造。房产是中国人的核心资产话题，内容天然具有高关注度和高变现潜力。',examples:['看房vlog','房产知识','装修攻略','房价分析'],weights:{7:4,21:3,20:2,15:2,12:1}},
   {id:'rural_life',title:'三农/乡村生活博主',core:'记录乡村生活、农事劳作和乡土人情。三农内容是抖音等平台大力扶持的方向，真实质朴的乡村内容天然具有吸引力。',examples:['乡村日常','农事记录','乡土美食','田园生活'],weights:{21:4,7:3,3:2,18:2,13:1}},
   {id:'senior_lifestyle',title:'银发生活博主',core:'分享中老年生活智慧和退休生活日常。银发经济是未来十年最大的趋势之一，内容需求旺盛且竞争相对较小。',examples:['退休生活','中老年穿搭','广场舞/太极','养生感悟'],weights:{21:4,7:3,3:2,5:2,18:2}},
   {id:'auto_review',title:'汽车博主',core:'分享汽车测评、用车知识和行业资讯。汽车是仅次于房产的高客单价消费品，内容专业性强、粉丝黏性高。',examples:['新车测评','用车技巧','汽车文化','自驾攻略'],weights:{9:4,12:3,4:2,16:2,0:1}},
   {id:'gaming_esports',title:'游戏电竞博主',core:'分享游戏实况、电竞资讯和攻略教程。游戏受众基数巨大，直播和视频内容形式丰富，变现路径多元。',examples:['游戏实况','通关攻略','电竞赛事','游戏测评'],weights:{4:3,13:2,16:2,10:1}},
   {id:'ai_blogger',title:'AI博主',core:'分享AI工具使用技巧和AI行业前沿趋势，用AI提升效率、创造内容。AI赛道正处于爆发期，是最有增长潜力的新方向之一。适合有创意和技术敏感度的人先行布局。',examples:['AI工具测评','AI绘画教程','AI写作技巧','AI行业趋势'],weights:{0:5,9:3,12:2,10:2,16:1}}
+,
+{id:'money_values',title:'金钱观念博主',core:'分享理财观念、金钱观重塑和价值认知提升。帮助粉丝建立健康的金钱关系，从"赚钱思维"到"管钱能力"全方位覆盖。金钱能量强的人天然适合这个赛道。',examples:['金钱观重塑','省钱技巧','收入复盘','消费观分析'],weights:{5:4,15:3,20:3,12:2,13:1}},
+{id:'personal_growth',title:'个人成长教练',core:'从自我觉察、习惯养成到认知升级，陪伴粉丝一起成长蜕变。与学习方法类的博主不同，个人成长教练更侧重内在动力、心理建设和行为改变。',examples:['自我觉察','习惯养成','认知升级','行动力提升'],weights:{8:4,17:3,13:3,10:3,11:2}},
+{id:'goal_management',title:'目标管理博主',core:'分享目标设定、时间管理和效率提升的方法。从年度规划到每日执行，帮粉丝把宏大目标拆解为可落地的行动步骤。适合有计划力和执行力的人。',examples:['年度规划','OKR方法','时间管理','复盘技巧'],weights:{15:4,20:4,16:3,11:2,13:2}}
 ];
 // 沿用此前逐项确认过的副业清单。副业不再从全部赛道中“猜一个高分答案”，
 // 而是先查每项主天赋对应的可尝试方向，再按天赋强度与多天赋共同支持排序。
 const SIDE_TALENT_DIRECTION_IDS={
-  0:['ai_blogger','creative_design'],
+  0:['ai_blogger','creative_design','art_painting'],
   1:['study_blogger','book_review','knowledge_science'],
   2:['psychology_emotion','relationship_advice','daily_vlog'],
   3:['fashion_style','baby_parenting','photography'],
   4:['fitness_sport','entrepreneur','career_growth'],
   5:['finance_invest','money_values'],
-  6:['beauty_skincare','sales_promotion'],
-  7:['home_decor','real_estate'],
+  6:['beauty_skincare','sales_promotion','daily_vlog'],
+  7:['home_decor','real_estate','food_blogger'],
   8:['education_exam','career_growth','personal_growth'],
   9:['book_review','knowledge_science','tech_digital'],
-  10:['sales_promotion','personal_growth'],
+  10:['resource_connector','sales_promotion','personal_growth'],
   11:['study_blogger','book_review','knowledge_science'],
-  12:['sales_promotion','career_growth','fashion_style'],
-  13:['personal_growth','fitness_sport'],
+  12:['sales_promotion','fashion_style','career_growth'],
+  13:['personal_growth','fitness_sport','handcraft_diy'],
   14:['travel_blogger','language_learning'],
   15:['career_growth','goal_management','finance_invest'],
-  16:['multi_direction'],
-  17:['resource_connector','intermediary_connection'],
-  18:['spiritual_growth','food_blogger','pet_blogger'],
-  19:['resource_connector','sales_promotion'],
+  16:['side_hustle','fitness_sport','sales_promotion'],
+  17:['resource_connector','career_growth','psychology_emotion'],
+  18:['spiritual_growth','health_wellness','food_blogger'],
+  19:['resource_connector','sales_promotion','entrepreneur'],
   20:['goal_management','education_exam','finance_invest'],
   21:['health_wellness','rural_life','senior_lifestyle']
 };
@@ -2015,20 +2318,8 @@ const LEGACY_SIDE_DIRECTIONS=[
   {id:'spiritual_growth',title:'身心灵成长',core:'围绕自我觉察、情绪感受、身心平衡与成长体验进行记录、分享或陪伴式内容创作。',examples:['觉察成长记录','冥想与放松体验','身心平衡内容']}
 ];
 
-const CAREER_EXAMPLE_KEYWORDS={
-  public_expression:['主持','直播','演讲','内容','博主','品牌','公关','传播','培训','社群'],
-  expert_advisory:['顾问','咨询','教授','律师','医师','专家','研究','规划','法务','分析','审计'],
-  people_insight:['心理','情感','人才','猎头','用户','关系','教育','教练','资源对接','顾问'],
-  aesthetic_brand:['美育','美学','艺术','时尚','形象','品牌','策展','设计','珠宝','文创'],
-  business_growth:['创业','销售','商业拓展','市场','管理','负责人','业务','合伙人','贸易'],
-  education_growth:['教师','讲师','培训','教练','导师','教育','课程','教授','咨询'],
-  strategy_operations:['战略','策略','运营','项目','管理','规划','风控','合规','高管助理'],
-  innovation_product:['创意','创新','产品','创业','编剧','导演','研发','孵化','设计'],
-  international_resources:['海外','国际','跨境','外贸','外企','出海','多语言','贸易'],
-  wellbeing_experience:['心理','健康','康复','健身','芳香','手工','体验','生活','家庭','美育']
-};
-
 const AUX_TO_POTENTIAL={
+  0:{auxName:'灵感表达者',auxCore:'内在有丰富的想法与感受，把灵感及时说出来、做出来，会更容易被看见和理解。',auxPath:'给想法一个固定的输出渠道，比如写作、分享或小作品；先做出来，再慢慢打磨。',potential:null},
   1:{auxName:'内敛学习者',auxCore:'更习惯先充分吸收和理解，再把成果表达出来；当输出节奏清晰时，学习优势会更容易被看见。',auxPath:'将学习成果转化为可变现的作品；通过教学与复盘建立自信。',potential:{num:19,proto:'英雄原型',theme:'个人主义倾向',key:'学会在团队中借力，用合作代替独撑'}},
   10:{auxName:'独立奋斗者',auxCore:'重视独立完成与个人努力，也可以逐步把优质资源和可信赖的合作伙伴纳入成长路径。',auxPath:'主动对接高阶资源，与优秀者同行；建立个人知识库实现资源互换。',potential:null},
   4:{auxName:'蓄势待发者',auxCore:'对品质和表现有较高要求，充分准备能带来安全感；适时开始，会让潜力更快转化为成果。',auxPath:'先求有再求好，用行动代替过度准备；善用高度动能快速推进事业。',potential:{num:13,proto:'父亲原型',theme:'证明导向',key:'放下「对错执念」，允许他人有自己的答案'}},
@@ -2108,6 +2399,153 @@ Object.assign(ANNUAL_STRATEGY,{
   16:{type:'settle',title:'蜕变年 · 接受挑战与进化',state:'外部变动与内部挑战并行，适合接受「<strong>强制进化</strong>」，进行<strong>深度清理与习惯重建</strong>。',tips:['<strong>整理生活空间</strong>，以物理环境的清洁带动内在状态改变。','识别并放弃已不适用的<strong>固执信念与行为惯性</strong>。','以<strong>微习惯</strong>方式逐步建立新的健康行为系统，强化自律基础。','接受外部环境带来的<strong>强制性改变</strong>，理解这是进化的礼物。'],tip:'完成一轮完整的能量周期，<strong>彻底清理</strong>将为下一个新周期奠定坚实基础。'},
   17:{type:'expand',title:'焕新年 · 希望与灵感涌现',state:'<strong>重建信心</strong>、重新看见希望的一年。<strong>创意灵性丰收</strong>，直觉清晰，需避免理想化停滞。',tips:['怀抱希望的同时<strong>制定具体计划并付诸行动</strong>，让愿景逐步落地。','善用<strong>直觉与灵感</strong>，将创意体悟转化为可见的作品或成果。','在困难中发现<strong>「希望」</strong>，相信内在亮光或贵人的扶持。','避免理想化停滞，每天至少完成一件<strong>推动进展的具体小事</strong>。'],tip:'重新出发的起点，经历过沉淀后，<strong>希望与行动并行</strong>，开创全新局面。'}
 });
+
+// ==================== 职业解读码解析（紧凑三段式） ====================
+// 格式：主天赋-FZ…KT…-YYNDXX YYNDXX YYNDXX
+// 内部数字与 v1 的天赋数字对齐；人生课题 10～21（v1 里 10→0）、年度策略 5～17。
+// 第二段：FZ辅助在前（1～3项），KT课题在后（0～2项），合计1～3项；过渡数字15、19可没有课题。
+const CODE_TALENT_ROWS=[
+  ['CY','创意',0,'认知'],['ZH','整合',1,'认知'],['MR','敏锐',2,'情绪'],['MG','美感',3,'情绪'],
+  ['TZ','挑战',4,'行动'],['JZ','价值',5,'构建'],['MX','面相',6,'认知'],['JT','家庭',7,'情绪'],
+  ['JL','教练',8,'行动'],['CT','穿透',9,'构建'],['XH','显化',10,'构建'],['WX','悟性',11,'认知'],
+  ['QS','趋势',12,'情绪'],['ZZ','执着',13,'情绪'],['SW','涉外',14,'行动'],['CL','策略',15,'构建'],
+  ['ZX','执行',16,'行动'],['DC','洞察',17,'认知'],['GZ','感知',18,'情绪'],['ZY','资源',19,'行动'],
+  ['JH','计划',20,'认知'],['CHT','传统',21,'构建']
+];
+const CODE_LESSON_ROWS=[
+  ['YI','寻找意义',10],['YN','悦纳不完美',11],['AI','学会自爱',12],
+  ['FX','放下执念',13],['CZ','拥抱成长',14],['XQ','正视自我需求',15],
+  ['GT','直接沟通',16],['ZS','展露真实',17],['SJ','转化视角',18],
+  ['QZ','学会借力',19],['CR','从容前行',20],['JX','建立界限',21]
+];
+const CODE_STRATEGY_ROWS=[
+  ['JJ','精进',5,'开拓'],['XR','信任',6,'开拓'],['KC','开创',7,'开拓'],['NG','内观',8,'沉淀'],
+  ['XL','蓄力',9,'沉淀'],['QH','启航',10,'开拓'],['SH','收获',11,'开拓'],['ZY','滋养',12,'沉淀'],
+  ['GX','革新',13,'沉淀'],['ZF','绽放',14,'开拓'],['FS','丰盛',15,'开拓'],['TB','蜕变',16,'沉淀'],
+  ['HX','焕新',17,'开拓']
+];
+
+function parseTalentCode(input){
+  if(typeof input!=='string'||!input.trim()) throw new Error('请输入解读码');
+  const normalized=input.replace(/\s/g,'').toUpperCase();
+  // 旧版 ZT 开头 / ND2026 形式不兼容，直接提示重新生成。
+  if(/^ZT/.test(normalized)||/ND\d{4}/.test(normalized)) throw new Error('这是旧版解读码，当前只支持新版三段式解读码，请重新生成');
+  const parts=normalized.split('-');
+  if(parts.length!==3||parts.some(p=>!p)) throw new Error('解读码应包含三个非空部分，以两个半角连字符“-”分隔');
+  const talents=new Map(CODE_TALENT_ROWS.map(([code,name,number,energy])=>[code,{code,number,name:`${name}天赋`,energy:`${energy}能量`}]));
+  const lessons=new Map(CODE_LESSON_ROWS.map(([code,name,number])=>[code,{code,number,name}]));
+  lessons.set('BX',{code:'BX',number:13,name:'放下执念'}); // 兼容个别旧稿用 BX 表示放下执念
+  const readTalent=(text,offset)=>{
+    const code=text.startsWith('CHT',offset)?'CHT':text.slice(offset,offset+2);
+    const value=talents.get(code);
+    if(!value) throw new Error('无法识别天赋代码，位置：'+(offset+1));
+    return {value:{...value},next:offset+code.length};
+  };
+  const main=[];
+  for(let offset=0;offset<parts[0].length;){
+    const item=readTalent(parts[0],offset);
+    main.push(item.value);
+    offset=item.next;
+  }
+  if(main.length<6||main.length>7) throw new Error('主天赋应为6或7项，当前解析到'+main.length+'项');
+  const auxiliary=[];const lesson=[];let cursor=0;
+  while(cursor<parts[1].length&&parts[1].startsWith('FZ',cursor)){
+    if(parts[1].startsWith('KT',cursor+2)) throw new Error('辅助天赋应为1至3项');
+    const item=readTalent(parts[1],cursor+2);
+    auxiliary.push(item.value);
+    cursor=item.next;
+  }
+  while(cursor<parts[1].length&&parts[1].startsWith('KT',cursor)){
+    const code=parts[1].slice(cursor+2,cursor+4);
+    const value=lessons.get(code);
+    if(!value) throw new Error('无法识别人生课题代码，位置：'+(cursor+3));
+    lesson.push({...value});
+    cursor+=4;
+  }
+  if(cursor<parts[1].length) throw new Error('辅助与课题天赋必须以FZ或KT开头');
+  if(auxiliary.length<1||auxiliary.length>3) throw new Error('辅助天赋应为1至3项');
+  // 过渡数字15、19时整个数字族被辅助占满，可以没有人生课题（KT段整段省略）。
+  if(lesson.length>2) throw new Error('人生课题应为0至2项');
+  if(auxiliary.length+lesson.length>3) throw new Error('辅助与课题天赋合计应为1至3项');
+  if(!/^(?:\d{2}ND[A-Z]{2})+$/.test(parts[2])) throw new Error('年度部分应为连续的多项“年份两位＋ND＋策略两位”');
+  const annual=[];
+  for(let offset=0;offset<parts[2].length;offset+=6){
+    const year=2000+Number(parts[2].slice(offset,offset+2));
+    const code=parts[2].slice(offset+4,offset+6);
+    const row=CODE_STRATEGY_ROWS.find(item=>item[0]===code);
+    if(!row) throw new Error('无法识别年度策略代码：'+code);
+    annual.push({year,code,number:row[2],name:`${row[1]}年`,rhythm:`${row[3]}能量年`});
+  }
+  if(annual.length!==3) throw new Error('年度策略应为3项');
+  if(annual.some((item,index)=>index>0&&item.year!==annual[index-1].year+1)) throw new Error('多个年度必须依次连续');
+  return {normalized,main,auxiliary,lesson,annual};
+}
+
+function toV1Fields(parsed){
+  const counts=new Map();
+  for(const item of parsed.main) counts.set(item.number,(counts.get(item.number)||0)+1);
+  return {
+    mainRows:[...counts.entries()].map(([num,multiplier])=>({num,multiplier})),
+    mainItemCount:parsed.main.length,
+    auxNums:parsed.auxiliary.map(item=>item.number),
+    potentialV1Nums:parsed.lesson.map(item=>item.number===10?0:item.number),
+    annual:parsed.annual.map(item=>({year:item.year,number:item.number,name:item.name}))
+  };
+}
+
+function getCodePeriods(){return Array.isArray(window._codeAnnual)&&window._codeAnnual.length===3?window._codeAnnual:null;}
+
+function setTalentCodeStatus(text,type){
+  const el=document.getElementById('talentCodeStatus');
+  if(!el) return;
+  el.textContent=text||'';
+  el.classList.toggle('is-error',type==='error');
+  el.classList.toggle('is-ok',type==='ok');
+}
+
+// 解读码 → collectStructuredTalent 同结构，供 buildAnalysis 直接使用（不再依赖手选表单）
+function buildStructuredFromParsed(parsed){
+  const f=toV1Fields(parsed);
+  const talents=f.mainRows.map(row=>({num:row.num,name:TALENT_NAMES[row.num],multiplier:row.multiplier,role:'main',source:'select'}));
+  talents.push(...f.auxNums.map(num=>({num,name:TALENT_NAMES[num],multiplier:.5,role:'aux',source:'select'})));
+  return {talents,potentialNums:f.potentialV1Nums,combos:findCombos(talents)};
+}
+
+function applyTalentCode(){
+  const input=document.getElementById('talentCodeInput');
+  const text=(input?.value||'').trim();
+  if(!text){setTalentCodeStatus('请先粘贴解读码','error');return;}
+  let parsed;
+  try{
+    parsed=parseTalentCode(text);
+  }catch(error){
+    // 解析失败不改动当前已生成的结果
+    setTalentCodeStatus('解读码解析失败：'+error.message+'。请检查后重新复制解读码。','error');
+    return;
+  }
+  const f=toV1Fields(parsed);
+  window._codeAnnual=f.annual;
+  window._codeParsed=parsed;
+  queueInputDraftSave();
+  setTalentCodeStatus('','ok'); // 解析成功不再显示摘要状态行，直接出结果
+  runAnalysis();
+}
+
+function clearTalentCode(silent){
+  const input=document.getElementById('talentCodeInput');
+  if(input) input.value='';
+  window._codeAnnual=null;
+  window._codeParsed=null;
+  window._analysis=null;
+  window._analysisDirty=false;
+  if(!silent){
+    setTalentCodeStatus('已清空解读码，请粘贴新的解读码。','');
+    const results=document.getElementById('results');
+    if(results) results.innerHTML='<div class="placeholder-banner"><p>请先粘贴解读码并点击「解析并解读」</p></div>';
+    updateAnalysisFreshUI();
+    queueInputDraftSave();
+  }
+}
 
 // ==================== 解析 ====================
 function talentOptions(selected=''){
@@ -2193,6 +2631,7 @@ function syncResonance(prefix){syncAuxResonance(prefix);}
 
 function getStructuredDraft(prefix){
   const mainRows=[...document.querySelectorAll(`#${prefix}MainRows .main-row`)];
+
   const mains=mainRows.map(row=>({num:row.querySelector('.main-talent').value,multiplier:Number(row.querySelector('.main-multiplier').value)})).filter(x=>x.num!=='');
   const auxs=[...document.querySelectorAll(`#${prefix}AuxRows .auxiliary-talent`)].map(s=>s.value).filter(v=>v!=='');
   const potentials=[...document.querySelectorAll(`#${prefix}PotentialRows .potential-talent`)].map(s=>s.value).filter(v=>v!=='');
@@ -2221,12 +2660,7 @@ function saveInputDraft(){
   if(!panel)return;
   const draft={
     clientName:document.getElementById('clientName')?.value||'',
-    birth:document.getElementById('birthDate')?.value||'',
-    clientTalent:readTalentDraftForStorage('client'),
-    partnerName:document.getElementById('partnerName')?.value||'',
-    partnerBirth:document.getElementById('partnerBirth')?.value||'',
-    partnerTalent:readTalentDraftForStorage('partner'),
-    synastryOpen:document.getElementById('synastryPanel')?.style.display!=='none'
+    talentCode:document.getElementById('talentCodeInput')?.value||''
   };
   try{localStorage.setItem(INPUT_DRAFT_STORAGE_KEY,JSON.stringify(draft));}catch(error){}
 }
@@ -2277,16 +2711,25 @@ function restoreInputDraft(){
   try{draft=JSON.parse(localStorage.getItem(INPUT_DRAFT_STORAGE_KEY)||'null');}catch(error){}
   if(!draft)return false;
   const clientName=document.getElementById('clientName');if(clientName)clientName.value=draft.clientName||'';
-  const partnerName=document.getElementById('partnerName');if(partnerName)partnerName.value=draft.partnerName||'';
-  restoreChineseDateSelect('birth',draft.birth);
-  restoreChineseDateSelect('partner',draft.partnerBirth);
-  restoreTalentDraft('client',draft.clientTalent);
-  restoreTalentDraft('partner',draft.partnerTalent);
-  if(draft.synastryOpen){
-    const panel=document.getElementById('synastryPanel');if(panel)panel.style.display='block';
-    const heading=document.querySelector('#inputPanel h2[onclick]');if(heading)heading.textContent='合盘分析 ▾ 点击收起';
-  }
+  restoreTalentCodeDraft(draft.talentCode||'');
   return true;
+}
+
+function restoreTalentCodeDraft(code){
+  const input=document.getElementById('talentCodeInput');
+  if(!input||!code) return;
+  input.value=code;
+  try{
+    const parsed=parseTalentCode(code);
+    const f=toV1Fields(parsed);
+    window._codeAnnual=f.annual;
+    window._codeParsed=parsed;
+    setTalentCodeStatus('已恢复上次的解读码，点「解析并解读」可直接重新出结果。','ok');
+  }catch(error){
+    window._codeAnnual=null;
+    window._codeParsed=null;
+    setTalentCodeStatus('上次保存的解读码已无法解析，请重新粘贴。','error');
+  }
 }
 
 function markAnalysisDirty(source='client'){
@@ -2303,13 +2746,11 @@ function updateAnalysisFreshUI(){
   const mainStale=Boolean(window._analysis&&window._analysisDirty);
   const partnerStale=Boolean(window._partnerAnalysis&&window._partnerAnalysisDirty);
   const notice=document.getElementById('analysisStateNotice');
-  const imageButton=document.getElementById('exportCareerBtn');
   const pdfButton=document.getElementById('reportBtn');
   if(notice){
     notice.classList.toggle('show',mainStale||partnerStale);
-    notice.textContent=mainStale?'客户信息已经修改，请重新点击“开始解读”后再导出。':'合盘信息已经修改，请重新生成合盘后再导出完整PDF。';
+    notice.textContent='输入信息已经修改，请重新点击“解析并解读”后再导出。';
   }
-  if(imageButton)imageButton.disabled=mainStale;
   if(pdfButton)pdfButton.disabled=mainStale||partnerStale;
 }
 
@@ -2317,40 +2758,24 @@ function enableInputDraftAutosave(){
   const panel=document.getElementById('inputPanel');if(!panel)return;
   const handleChange=event=>{
     queueInputDraftSave();
-    markAnalysisDirty(event.target.closest('#synastryPanel')?'partner':'client');
+    // 解读码文本变化不算“结果过期”，点「解析并解读」后会重新生成
+    if(event.target&&event.target.id==='talentCodeInput') return;
+    markAnalysisDirty('client');
   };
   panel.addEventListener('input',handleChange);
   panel.addEventListener('change',handleChange);
-  panel.addEventListener('click',event=>{
-    queueInputDraftSave();
-    if(event.target.closest('.add-row-btn,.icon-btn'))markAnalysisDirty(event.target.closest('#synastryPanel')?'partner':'client');
-  });
 }
 
 function startNewClient(){
-  if(!confirm('确定开始新客户吗？当前输入、解读结果和合盘信息将从本机清除。'))return;
+  if(!confirm('确定开始新客户吗？当前输入与解读结果将从本机清除。'))return;
   clearTimeout(inputDraftSaveTimer);
   try{localStorage.removeItem(INPUT_DRAFT_STORAGE_KEY);}catch(error){}
-  window._analysis=null;window._partnerAnalysis=null;
-  window._analysisDirty=false;window._partnerAnalysisDirty=false;
+  window._analysis=null;window._analysisDirty=false;
+  window._partnerAnalysis=null;window._partnerAnalysisDirty=false;
+  clearTalentCode(true);
+  setTalentCodeStatus('');
   const clientName=document.getElementById('clientName');if(clientName)clientName.value='';
-  const partnerName=document.getElementById('partnerName');if(partnerName)partnerName.value='';
-  for(const [prefix,hiddenId] of [['birth','birthDate'],['partner','partnerBirth']]){
-    const year=document.getElementById(prefix+'Year');
-    const month=document.getElementById(prefix+'Month');
-    const day=document.getElementById(prefix+'Day');
-    const hidden=document.getElementById(hiddenId);
-    if(year){year.value='';year.dispatchEvent(new Event('change',{bubbles:true}));}
-    if(month)month.value='';
-    if(day){day.innerHTML='<option value="">日</option>';day.disabled=true;}
-    if(hidden)hidden.value='';
-  }
-  updateAutoYears();
-  renderStructuredTalentForm('client');
-  renderStructuredTalentForm('partner');
-  const synastryPanel=document.getElementById('synastryPanel');if(synastryPanel)synastryPanel.style.display='none';
-  const synastryHeading=document.querySelector('#inputPanel h2[onclick]');if(synastryHeading)synastryHeading.textContent='合盘分析 ▸ 点击展开';
-  const results=document.getElementById('results');if(results)results.innerHTML='<div class="placeholder-banner"><p>请先输入天赋信息并点击「开始解读」</p></div>';
+  const results=document.getElementById('results');if(results)results.innerHTML='<div class="placeholder-banner"><p>请先粘贴解读码并点击「解析并解读」</p></div>';
   updateAnalysisFreshUI();saveInputDraft();
   window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -2362,23 +2787,29 @@ function updateBuilderSummary(prefix){
   const comboDisplay=document.getElementById(prefix+'ComboDisplay');
   const comboMode=document.getElementById(prefix+'ComboMode');
   const comboName=d.combos.length?d.combos.map(combo=>combo.name).join('、'):'无';
+  const mainItemCount=d.mains.reduce((sum,item)=>sum+(Number(item.multiplier)||1),0);
   if(comboMode){
-    comboMode.innerHTML=`<option>${d.mains.length<5?'待确认：请完成主天赋':(d.combos.length?'已确认：有组合天赋':'已确认：无组合天赋')}</option>`;
+    comboMode.innerHTML=`<option>${mainItemCount<5?'待确认：请完成主天赋':(d.combos.length?'已确认：有组合天赋':'已确认：无组合天赋')}</option>`;
   }
   if(comboDisplay){
-    const comboText=d.mains.length<5
+    const comboText=mainItemCount<5
       ?'完成5—7个主天赋选择后，系统会自动判断。'
       :(d.combos.length?`已识别：${d.combos.map(combo=>`${combo.nums.map(num=>TALENT_NAMES[num]).join('＋')} · ${combo.name}`).join('；')}`:'自动识别结果：无组合天赋');
     comboDisplay.innerHTML=`<option>${comboText}</option>`;
     comboDisplay.classList.toggle('has-combo',d.combos.length>0);
   }
-  el.textContent=`已选主天赋 ${d.mains.length}/5—7 · 辅助天赋 ${d.auxs.length}/1—2 · 人生课题 ${d.potentials.length}/1—2 · 组合天赋：${comboName}`;
+  el.textContent=`已选主天赋 ${mainItemCount}/5—7 · 辅助天赋 ${d.auxs.length}/1—2 · 人生课题 ${d.potentials.length}/1—2 · 组合天赋：${comboName}`;
 }
 
 function collectStructuredTalent(prefix,showAlert=true){
   const d=getStructuredDraft(prefix);
   const fail=msg=>{if(showAlert) alert(msg);return null;};
-  if(d.mains.length<5||d.mains.length>7) return fail('请选择5—7个主天赋');
+  const useCode=prefix==='client'&&Boolean(getCodePeriods());
+  if(useCode){
+    // 解读码模式：主天赋重复已合并为乘数，行数可能少于5，按总项数 Σ乘数 = 6 或 7 校验。
+    const total=d.mains.reduce((sum,item)=>sum+(Number(item.multiplier)||1),0);
+    if(total<6||total>7) return fail('解读码模式的主天赋总项数应为6或7项，请重新解析解读码');
+  }else if(d.mains.length<5||d.mains.length>7) return fail('请选择5—7个主天赋');
   const mainNums=d.mains.map(x=>Number(x.num));
   if(new Set(mainNums).size!==mainNums.length) return fail('主天赋不能重复，请检查选择');
   if(d.auxs.length<1||d.auxs.length>2) return fail('请选择1—2个辅助天赋');
@@ -2468,8 +2899,18 @@ function updateAutoYears(){
   const birth=document.getElementById('birthDate')?.value||'';
   const display=document.getElementById('autoYearsDisplay');
   if(!display)return;
-  const years=getAutoYears(birth);
   const d=parseBirthDate(birth);
+  const periods=getCodePeriods();
+  if(periods){
+    display.innerHTML='<strong>三年年度策略（来自解读码）</strong>'+periods.map((item,index)=>{
+      const strategy=ANNUAL_STRATEGY[item.number];
+      const cls=strategy?.type==='expand'?'yr-expand':'yr-settle';
+      const range=d?`${formatDate(anniversaryDate(item.year,d.month,d.day))} 至 ${formatDate(anniversaryDate(item.year+1,d.month,d.day))}`:`${item.year}年阳历生日~${item.year+1}年阳历生日`;
+      return `<span class="yr-badge ${cls}">${ANNUAL_NAMES[item.number]||item.name}<small>${range}</small></span>`;
+    }).join('');
+    return;
+  }
+  const years=getAutoYears(birth);
   if(!d||!years.length){
     display.innerHTML='<strong>三年年度策略</strong><span>请选择完整出生日期，系统将自动计算。</span>';
     return;
@@ -2517,49 +2958,28 @@ function getEnergyRanking(talents,combos,potentialNums){
 }
 
 // ==================== 渲染引擎 ====================
-function renderEnergySection(counts,zeros){
+function renderEnergySection(counts,zeros,talents=[]){
   const total=Object.values(counts).reduce((a,b)=>a+b,0)||1;
-  let h='<div class="energy-section"><h3>四类能力占比</h3>';
+  // 每个能量里包含哪些天赋（名称×乘数，辅助天赋标注×0.5·辅助），方便一眼对上号
+  const byEnergy={wind:[],fire:[],water:[],earth:[]};
+  (talents||[]).forEach(t=>{
+    if(t.absorbedByResonance) return;
+    const k=TALENT_DETAIL[t.num]?.energy;
+    if(!k||!byEnergy[k]) return;
+    byEnergy[k].push(t.role==='aux'?`${t.name}×0.5·辅助`:`${t.name}×${t.multiplier||1}`);
+  });
+  let h='<div class="energy-section"><h3>四类能量占比</h3>';
   h+='<div class="energy-grid">';
   for(let key of ['wind','fire','water','earth']){
     const et=ENERGY_TYPES[key],count=counts[key],pct=Math.round(count/total*100),isZero=count===0;
-    h+=`<div class="energy-item ${key}${isZero?' zero':''}"><div class="energy-name" style="color:${et.color}">${et.name}</div><div style="font-size:1.3rem;font-weight:700;color:${isZero?'#ccc':et.color}">${pct}%</div><div class="energy-bar-wrap"><div class="energy-bar ${key}-bar" style="width:${Math.max(pct,4)}%"></div></div></div>`;
+    const list=byEnergy[key]||[];
+    const include=list.length?`<span class="energy-includes">（包含${list.join('、')}）</span>`:'';
+    // 能量说明直接放进各自的彩色卡片里，占比与解读一一对应
+    const zeroNote=isZero?`<div class="energy-zero-note"><strong class="energy-zero-title">⚠ 零能量 · 重点关注</strong><span>${emphasizePhrases(et.zeroMsg,ZERO_KEYWORDS[key])}</span></div>`:'';
+    h+=`<div class="energy-item ${key}${isZero?' zero':''}"><div class="energy-name" style="color:${et.color}">${et.name}${include}</div><div class="energy-percent" style="color:${isZero?'#b9b0a2':et.color}">${pct}%</div><div class="energy-bar-wrap"><div class="energy-bar ${key}-bar" style="width:${Math.max(pct,4)}%"></div></div><p class="energy-item-desc">${et.desc}</p>${zeroNote}</div>`;
   }
   h+='</div>';
-  h+='<div class="energy-explanation-section"><h4>四类能力说明</h4><div class="energy-explanation-grid">';
-  for(let key of ['wind','fire','water','earth']){
-    const et=ENERGY_TYPES[key];
-    h+=`<article class="energy-explanation-card ${key}"><strong>${et.name}</strong><p>${et.desc}</p></article>`;
-  }
-  h+='</div></div>';
-  if(zeros.length>0){
-    h+='<div class="energy-zero-alert" style="margin-top:20px"><h4 style="color:var(--accent);margin-bottom:10px">⚠ 零能量区域 · 特别关注</h4>';
-    for(let z of zeros){const et=ENERGY_TYPES[z];h+=`<p style="margin-bottom:6px;line-height:1.7"><strong>${et.name}：</strong>${et.zeroMsg}</p>`;}
-    h+='</div>';
-  }
   return h+'</div>';
-}
-
-function renderRankingSection(ranking,potentialNums=[]){
-  let h='<div class="ranking-section"><h3>能量强弱排序</h3>';
-  const fmt=items=>items.length?items.map(t=>`${t.name}×${t.multiplier||1}${ranking.resonantNums?.has(t.num)?'（主辅共振）':''}`).join('、'):'无';
-  const fmtAux=items=>items.length?items.map(t=>`${AUX_TO_POTENTIAL[t.num]?.auxName||t.name}（${t.name}的辅助面向）×${t.multiplier}`).join('、'):'无';
-  const comboText=ranking.combos.length?ranking.combos.map(c=>`${c.name}（${c.nums.map(n=>TALENT_NAMES[n]+'×1').join('＋')}）`).join('；'):'无';
-  const lines=[
-    `1 共振天赋：${fmt(ranking.core)}`,
-    `2 组合天赋：${comboText}`,
-    `3 重叠天赋：${fmt(ranking.overlap)}`,
-    `4 单个主天赋：${fmt(ranking.single)}`,
-    `5 单个辅助天赋：${fmtAux(ranking.aux)}`
-  ];
-  h+='<div style="padding:16px;background:#fafcfb;border-radius:10px;font-size:.9rem;line-height:2.2">';
-  for(let l of lines) h+=`<div style="padding:4px 0;border-bottom:1px solid #f0ece6">${l}</div>`;
-  for(const potentialNum of potentialNums){
-    const p=POTENTIAL_DIRECT[potentialNum]; if(!p) continue;
-    h+=`<div style="padding:8px 12px;margin-top:10px;background:#fff8f3;border-radius:8px;font-size:.85rem;line-height:1.8">💡 人生课题（重点突破）：<strong>${p.name}</strong><br><strong>突破方式：</strong>${p.key}</div>`;
-  }
-  h+='</div></div>';
-  return h;
 }
 
 function renderTalentDetail(talents){
@@ -2569,7 +2989,7 @@ function renderTalentDetail(talents){
     const t=ordered[i];
     const d=TALENT_DETAIL[t.num]; if(!d) continue;
     const et=ENERGY_TYPES[d.energy];
-    h+=`<article class="talent-reading-card" style="--talent-accent:${et.color};--talent-wash:${et.light}"><span class="talent-reading-card-no">${String(i+1).padStart(2,'0')}</span><div class="talent-reading-rows"><div class="talent-reading-row talent-reading-primary-row"><span class="talent-reading-primary-label">${d.name}<span class="talent-reading-multiplier">×${t.multiplier||1}</span></span><span class="talent-reading-inline-value">${d.core}</span></div><div class="talent-reading-row"><span class="talent-reading-inline-label">职业方向</span><span class="talent-reading-inline-value talent-reading-career-value">${d.careers.slice(0,3).join(' · ')}</span></div><div class="talent-reading-row"><span class="talent-reading-inline-label">培养路径</span><span class="talent-reading-inline-value">${d.path}</span></div></div></article>`;
+    h+=`<article class="talent-reading-card" style="--talent-accent:${et.color};--talent-wash:${et.light}"><span class="talent-reading-card-no">${String(i+1).padStart(2,'0')}</span><div class="talent-reading-rows"><div class="talent-reading-row talent-reading-primary-row"><span class="talent-reading-primary-label">${d.name}<span class="talent-reading-multiplier">×${t.multiplier||1}</span><span class="talent-reading-energy">（${et.name}）</span></span><span class="talent-reading-inline-value">${talentCoreHtml(t.num)}</span></div><div class="talent-reading-row"><span class="talent-reading-inline-label">如何发挥</span><span class="talent-reading-inline-value">${talentPathHtml(t.num)}</span></div></div></article>`;
   }
   return h+'</div></div>';
 }
@@ -2596,56 +3016,73 @@ function renderComboDetail(combos){
 function renderAuxiliaryDetail(talents){
   const auxs=talents.filter(t=>t.role==='aux');
   if(!auxs.length) return '';
-  const mainCount=talents.filter(t=>t.role!=='aux').length;
+  const mains=talents.filter(t=>t.role!=='aux');
+  const isResonant=aux=>mains.some(m=>m.num===aux.num);
+  const resonant=auxs.filter(isResonant);
+  const standalone=auxs.filter(a=>!isResonant(a));
+  const mainCount=mains.length;
   let h='<div class="talent-detail"><h3>辅助天赋解读</h3><div class="talent-reading-list">';
-  auxs.forEach((aux,i)=>{
+  // 主辅共振：同一项天赋已在「天赋详细解读」里展开过，这里只留一句说明，不再重复整张卡
+  if(resonant.length){
+    const names=resonant.map(a=>`${TALENT_NAMES[a.num]}×${a.multiplier}`).join('、');
+    h+=`<article class="talent-reading-card talent-resonance-brief" style="--talent-accent:var(--sj-gold);--talent-wash:var(--sj-gold-soft)"><div class="talent-reading-rows"><div class="talent-reading-row"><span class="talent-reading-inline-value"><strong>${names}</strong> 与主天赋一致，主辅共振能量最强，详情见上方主天赋解读。</span></div></div></article>`;
+  }
+  standalone.forEach((aux,i)=>{
     const d=TALENT_DETAIL[aux.num],data=AUX_TO_POTENTIAL[aux.num];
     if(!d||!data)return;
     const et=ENERGY_TYPES[d.energy];
-    const main=talents.find(t=>t.role!=='aux'&&t.num===aux.num);
     const idx=1+mainCount+i;
-    const heading=main?`${main.name}（主）＋${data.auxName}（辅）`:`${data.auxName}`;
-    const relation=main
-      ?`主天赋呈现的是较自然、容易被看见的${main.name}优势；辅助天赋呈现的是同一内核中仍可继续发展的「${data.auxName}」面向。两者同名共振，因此会成为整份天赋结构中最强的动力。`
-      :`「${data.auxName}」是${d.name}在辅助层面的呈现——主天赋代表自然外显的优势，辅助天赋代表尚待培养、用于补足整体结构的内在潜力。`;
-    h+=`<article class="talent-reading-card" style="--talent-accent:${et.color};--talent-wash:${et.light}"><span class="talent-reading-card-no">${String(idx).padStart(2,'0')}</span><div class="talent-reading-rows"><div class="talent-reading-row talent-reading-primary-row"><span class="talent-reading-primary-label">${d.name}<span class="talent-reading-multiplier">×${aux.multiplier}</span></span><span class="talent-reading-inline-value"><strong>${heading}</strong><br>${relation}</span></div><div class="talent-reading-row"><span class="talent-reading-inline-label">职业方向</span><span class="talent-reading-inline-value talent-reading-career-value">${d.careers.slice(0,3).join(' · ')}</span></div><div class="talent-reading-row"><span class="talent-reading-inline-label">发展建议</span><span class="talent-reading-inline-value">${data.auxPath}</span></div><div class="talent-reading-row"><span class="talent-reading-inline-label">需要觉察</span><span class="talent-reading-inline-value">${data.auxCore}</span></div></div></article>`;
+    const relation=`「${data.auxName}」是${d.name}在辅助层面的呈现——主天赋代表自然外显的优势，辅助天赋代表尚待培养、用于补足整体结构的内在潜力。`;
+    h+=`<article class="talent-reading-card" style="--talent-accent:${et.color};--talent-wash:${et.light}"><span class="talent-reading-card-no">${String(idx).padStart(2,'0')}</span><div class="talent-reading-rows"><div class="talent-reading-row talent-reading-primary-row"><span class="talent-reading-primary-label">${d.name}<span class="talent-reading-multiplier">×${aux.multiplier}</span><span class="talent-reading-energy">（${et.name}）</span></span><span class="talent-reading-inline-value"><strong>${data.auxName}</strong><br>${relation}</span></div><div class="talent-reading-row"><span class="talent-reading-inline-label">发展建议</span><span class="talent-reading-inline-value">${data.auxPath}</span></div><div class="talent-reading-row"><span class="talent-reading-inline-label">需要觉察</span><span class="talent-reading-inline-value">${data.auxCore}</span></div></div></article>`;
   });
   return h+'</div></div>';
 }
 
+// 人生课题的重点词（用于加粗；原句仍用 POTENTIAL_DIRECT 原文）
+const POTENTIAL_KEYWORDS={
+  0:{pattern:["反复寻找方向"],impact:["沉淀成能力与作品"],key:["与你有关的小意义"]},
+  11:{pattern:["把同样严格的标准用在自己身上"],impact:["非黑即白"],key:["确认事实、修正一小步"]},
+  12:{pattern:["不一定直接表达自己的需要"],impact:["持续牺牲会透支情绪"],key:["直接提出请求"]},
+  13:{pattern:["证明自己的判断与存在价值"],impact:["把不同意见理解成否定自己"],key:["共同验证什么有效"]},
+  14:{pattern:["迟疑、反复确认"],impact:["把错误等同于能力不足"],key:["允许小范围犯错"]},
+  15:{pattern:["先忍耐、迎合或交换"],impact:["模糊边界"],key:["承认欲望并不等于自私"]},
+  16:{pattern:["不习惯及时说出来"],impact:["无法理解你的边界"],key:["说清事实、感受、边界和下一步"]},
+  17:{pattern:["怀疑自己的能力与成果"],impact:["削弱自我信任"],key:["我此刻的感受"]},
+  18:{pattern:["反复推测对方动机"],impact:["主动选择变少"],key:["可核实的事实"]},
+  19:{pattern:["一个人扛"],impact:["掏空精力"],key:["资源协作而非示弱"]},
+  20:{pattern:["反复检查、挑剔细节"],impact:["忽略关系中的感受"],key:["先完成可用版本"]},
+  21:{pattern:["拖延决定"],impact:["缺少界限与结构"],key:["主动选择值得承担的责任"]},
+};
+function potentialPatternHtml(num){const p=POTENTIAL_DIRECT[num];return p?emphasizePhrases(p.pattern,POTENTIAL_KEYWORDS[num]?.pattern):"";}
+function potentialImpactHtml(num){const p=POTENTIAL_DIRECT[num];return p?emphasizePhrases(p.impact,POTENTIAL_KEYWORDS[num]?.impact):"";}
+function potentialKeyHtml(num){const p=POTENTIAL_DIRECT[num];return p?emphasizePhrases(p.key,POTENTIAL_KEYWORDS[num]?.key):"";}
+
 function renderPotentialBreakthrough(potentialNums=[],talents){
-  if(!potentialNums.length) return '';
+  if(!potentialNums.length) return '<div class="talent-detail"><h3>人生课题 · 重点突破指引</h3><div class="talent-reading-list"><article class="talent-reading-card" style="--talent-accent:var(--earth);--talent-wash:var(--earth-ghost)"><div class="talent-reading-rows"><div class="talent-reading-row"><span class="talent-reading-inline-label">本次无</span><span class="talent-reading-inline-value">没有单独的人生课题，说明没有需要重点攻克的重大卡点，是好事。可以把注意力放在上面的辅助天赋——它们是还没充分发展的潜力，用来补足短板，值得有意识地培养。</span></div></div></article></div></div>';
   const idxBase=1+talents.filter(t=>t.role!=='aux').length+talents.filter(t=>t.role==='aux').length; // 编号接在全部辅助后面
   let h='<div class="talent-detail"><h3>人生课题 · 重点突破指引</h3><div class="talent-reading-list">';
   for(let i=0;i<potentialNums.length;i++){
     const potentialNum=potentialNums[i];
     const p=POTENTIAL_DIRECT[potentialNum]; if(!p) continue;
-    // 找到对应的辅助天赋信息获取更多上下文
-    const auxContexts=[];
-    for(let t of talents.filter(t=>t.role==='aux')){
-      const ad=AUX_TO_POTENTIAL[t.num];
-      if(ad&&ad.potential&&ad.potential.num===potentialNum){
-        auxContexts.push(`该人生课题与<strong>${ad.auxName}</strong>（${TALENT_NAMES[t.num]}的辅助面向）相关联。${ad.auxCore}`);
-      }
-    }
-    const auxContext=auxContexts.join('<br>');
-    h+=`<article class="talent-reading-card" style="--talent-accent:var(--earth);--talent-wash:var(--earth-ghost)"><span class="talent-reading-card-no">${String(idxBase+i).padStart(2,'0')}</span><div class="talent-reading-rows"><div class="talent-reading-row talent-reading-primary-row"><span class="talent-reading-primary-label">${p.name}</span><span class="talent-reading-inline-value"><strong>${p.theme}</strong><br>${p.pattern}</span></div><div class="talent-reading-row"><span class="talent-reading-inline-label">需要留意</span><span class="talent-reading-inline-value">${p.impact}</span></div><div class="talent-reading-row"><span class="talent-reading-inline-label">突破关键</span><span class="talent-reading-inline-value">${p.key}</span></div>${auxContext?`<div class="talent-reading-row"><span class="talent-reading-inline-label">关联辅助</span><span class="talent-reading-inline-value">${auxContext}</span></div>`:''}</div></article>`;
+    h+=`<article class="talent-reading-card" style="--talent-accent:var(--earth);--talent-wash:var(--earth-ghost)"><span class="talent-reading-card-no">${String(idxBase+i).padStart(2,'0')}</span><div class="talent-reading-rows"><div class="talent-reading-row talent-reading-primary-row"><span class="talent-reading-primary-label">${p.name}</span><span class="talent-reading-inline-value"><strong>${p.theme}</strong><br>${potentialPatternHtml(potentialNum)}</span></div><div class="talent-reading-row"><span class="talent-reading-inline-label">需要留意</span><span class="talent-reading-inline-value">${potentialImpactHtml(potentialNum)}</span></div><div class="talent-reading-row"><span class="talent-reading-inline-label">突破关键</span><span class="talent-reading-inline-value">${potentialKeyHtml(potentialNum)}</span></div></div></article>`;
   }
   return h+'</div></div>';
 }
 
-function renderAnnualCard(years,birth){
+function renderAnnualCard(years,birth,periods){
   const nowY=new Date().getFullYear();
-  let month=1,day=1;
-  if(birth){const d=parseBirthDate(birth);month=d.month;day=d.day;}
-  let h=`<div class="card"><div class="card-header"><div class="card-icon" style="background:var(--primary-light)">📅</div><div><div class="card-title">三年年度策略</div><div class="card-client">行动节奏参考（${nowY}-${nowY+2}年）</div></div></div><div class="energy-zero-alert"><strong>重要说明：</strong>年度策略依据固定规则生成，是帮助安排学习、行动与休整的节奏参考，<strong>不是对未来事件、运气或结果的预测</strong>。实际选择仍需结合个人处境、资源、目标和外部变化灵活调整。</div><div class="annual-grid">`;
+  const birthInfo=parseBirthDate(birth);
+  const month=birthInfo?birthInfo.month:1,day=birthInfo?birthInfo.day:1;
+  const periodYears=(Array.isArray(periods)&&periods.length)?periods.map(p=>p.year):null;
+  const headRange=periodYears?`${periodYears[0]}-${periodYears[periodYears.length-1]}年`:`${nowY}-${nowY+2}年`;
+  let h=`<div class="card"><div class="card-header"><div class="card-icon" style="background:var(--primary-light)">📅</div><div><div class="card-title">三年年度策略</div><div class="card-client">行动节奏参考（${headRange}）</div></div></div><div class="energy-zero-alert"><strong>重要说明：</strong>年度策略依据固定规则生成，是帮助安排学习、行动与休整的节奏参考，<strong>不是对未来事件、运气或结果的预测</strong>。实际选择仍需结合个人处境、资源、目标和外部变化灵活调整。</div><div class="annual-grid">`;
   const labels=['本生日年度','下一生日年度','第三生日年度'];
   for(let i=0;i<years.length;i++){
     const y=years[i]; if(!y||!ANNUAL_STRATEGY[y]) continue;
     const s=ANNUAL_STRATEGY[y];
     const typeLabel=s.type==='expand'?'开拓能量年':'沉淀能量年';
-    const sy=nowY+i;
-    const dr=`${formatDate(anniversaryDate(sy,month,day))} 至 ${formatDate(anniversaryDate(sy+1,month,day))}`;
+    const py=periodYears?periodYears[i]:nowY+i;
+    const dr=birthInfo?`${formatDate(anniversaryDate(py,month,day))} 至 ${formatDate(anniversaryDate(py+1,month,day))}`:`${py}年阳历生日~${py+1}年阳历生日`;
     h+=`<article class="annual-card annual-${s.type}"><div class="card-head"><span class="year-label">${labels[i]}</span><span class="type-tag tag-${s.type}">${typeLabel}</span></div><h3 class="year-name">${ANNUAL_NAMES[y]} · ${s.title.replace(/^[^·]+·\s*/,'')}</h3><p class="year-state">${s.state}</p><span class="year-range">${dr}</span><div class="year-key"><strong>年度重点</strong><p>${s.tip}</p></div><div class="year-tips"><strong>行动建议</strong><ul>${s.tips.map(t=>`<li>${t}</li>`).join('')}</ul></div></article>`;
   }
   h+='</div>';
@@ -2656,42 +3093,12 @@ function renderAnnualCompare(){
   return `<div class="annual-compare"><h4 style="margin-bottom:12px">开拓能量年 vs 沉淀能量年</h4><div class="annual-compare-grid"><div class="annual-compare-panel expand"><strong>开拓能量年</strong><ul style="margin-top:8px;padding-left:16px"><li>主动扩张：拓展人脉、开拓新市场</li><li>大胆决策：抓住机遇、签约合作</li><li>提升曝光：增加公开露出与品牌建设</li><li>加快执行：集中推进核心项目</li><li>财务规划：适当增加有明确目标的投入</li></ul></div><div class="annual-compare-panel settle"><strong>沉淀能量年</strong><ul style="margin-top:8px;padding-left:16px"><li>向内蓄力：学习、沉淀、觉察</li><li>清理旧模式：断舍离、戒断不良习惯</li><li>稳健保守：减少风险决策</li><li>情绪管理：建立稳定的情绪出口</li><li>修复关系：处理未了的情感课题</li></ul></div></div></div>`;
 }
 
-function getDirectionCareerExamples(direction,contributors){
-  const keywords=CAREER_EXAMPLE_KEYWORDS[direction.id]||[];
-  const candidates=[];
-  for(const contributor of contributors){
-    const careers=TALENT_DETAIL[contributor.num]?.careers||[];
-    for(const career of careers){
-      const matched=keywords.some(keyword=>career.includes(keyword));
-      candidates.push({career,matched,score:contributor.value+(matched?20:0)});
-    }
-  }
-  candidates.sort((a,b)=>b.score-a.score||Number(b.matched)-Number(a.matched));
-  const result=[];
-  for(const item of candidates){if(!result.includes(item.career)) result.push(item.career);if(result.length===3) break;}
-  for(const fallback of direction.examples){if(result.length<3&&!result.includes(fallback))result.push(fallback);}
-  return result.slice(0,3);
-}
-
 function getTalentEnergyTier(talent,combos=[]){
   if(talent.role==='aux')return .5;
   if(talent.resonance)return 4;
   if(combos.some(combo=>combo.nums.includes(talent.num)))return 3;
   if((talent.multiplier||1)>1)return 2;
   return 1;
-}
-
-function getTalentPriority(talents,combos=[]){
-  const active=talents.filter(t=>!t.absorbedByResonance);
-  const mains=active.filter(t=>t.role!=='aux').sort((a,b)=>getTalentEnergyTier(b,combos)-getTalentEnergyTier(a,combos)||(b.multiplier||1)-(a.multiplier||1));
-  const maxTier=Math.max(...mains.map(t=>getTalentEnergyTier(t,combos)),1);
-  return new Map(active.map(t=>{
-    const energyTier=getTalentEnergyTier(t,combos);
-    const energy=energyTier/maxTier;
-    const role=t.role==='aux'?.28:1;
-    const rank=t.role==='aux'?0:Math.max(0,1-mains.findIndex(x=>x===t)*.12);
-    return [t.num,{energy,energyTier,role,rank,isLeading:t.role!=='aux'&&energyTier===maxTier}];
-  }));
 }
 
 const TALENT_APPLICATION_ROLES={
@@ -2714,81 +3121,112 @@ function describeTalentCollaboration(direction,talents,formalCombo=false){
   return `${leadText}${supportText}${comboText}，共同完成${direction.title}相关工作。`;
 }
 
-function scoreTalentDirection(direction,talents,combos){
-  const priority=getTalentPriority(talents,combos);
-  const contributors=[];
-  for(const t of talents){
-    if(t.absorbedByResonance)continue;
-    const fit=direction.weights[t.num]||0;
-    if(!fit)continue;
-    const p=priority.get(t.num);
-    const value=fit*(.55+1.45*p.energy)*p.role*p.rank;
-    contributors.push({num:t.num,name:t.name,value,fit,role:t.role,energy:p.energy,energyTier:p.energyTier,isLeading:p.isLeading});
-  }
-  contributors.sort((a,b)=>b.value-a.value);
-  const mainContributors=contributors.filter(x=>x.role!=='aux');
-  const leading=mainContributors[0];
-  if(!leading)return {score:0,contributors:[],synergy:'',synergyCount:0};
-
-  // 一个方向必须先承接最强天赋，再奖励第二、第三项主天赋形成的实际协同。
-  const leadScore=leading.value*1.9;
-  const support=mainContributors.slice(1,3).reduce((sum,x,index)=>sum+x.value*(index===0?.72:.42),0);
-  const auxiliary=contributors.filter(x=>x.role==='aux').slice(0,1).reduce((sum,x)=>sum+x.value*.35,0);
-  const leadingCoverage=mainContributors.filter(x=>x.isLeading).length;
-  const synergyCount=mainContributors.filter(x=>x.fit>=2).length;
-  const coverageBonus=leadingCoverage>1?1+(leadingCoverage-1)*.18:1;
-  const practicalSynergyBonus=synergyCount>=2?1.2:1;
-  const formalCombo=combos.some(combo=>combo.nums.filter(num=>mainContributors.some(x=>x.num===num&&x.fit>=2)).length>=2);
-  const comboBonus=formalCombo?1.12:1;
-  const weakLeadPenalty=leading.isLeading?1:.72;
-  const score=(leadScore+support+auxiliary)*coverageBonus*practicalSynergyBonus*comboBonus*weakLeadPenalty;
-  const shown=mainContributors.slice(0,3);
-  const synergy=describeTalentCollaboration(direction,shown,formalCombo);
-  return {score,contributors,synergy,synergyCount,formalCombo,usesHighestEnergy:leadingCoverage>0,highestTierUsed:Math.max(...mainContributors.map(x=>x.energyTier),0)};
-}
-
 function getCareerDirections(talents,combos){
-  const mainPool=talents.filter(t=>t.role!=='aux'&&!t.absorbedByResonance).sort((a,b)=>(b.multiplier||1)-(a.multiplier||1));
-  const scored=CAREER_ARCHETYPES.map(direction=>{
-    const result=scoreTalentDirection(direction,talents,combos);
-    const collaborators=[...result.contributors.filter(x=>x.role!=='aux')];
-    for(const talent of mainPool){
-      if(collaborators.length>=3)break;
-      if(!collaborators.some(item=>item.num===talent.num))collaborators.push(talent);
+  // 统一按天赋编号排序，保证同一份解读码无论输入顺序如何都得到完全相同的结果
+  talents=[...(talents||[])].sort((a,b)=>a.num-b.num);
+  combos=combos||[];
+  const mains=talents.filter(t=>t.role!=='aux'&&!t.absorbedByResonance).sort((a,b)=>getTalentEnergyTier(b,combos)-getTalentEnergyTier(a,combos)||(b.multiplier||1)-(a.multiplier||1)||a.num-b.num);
+  const auxs=talents.filter(t=>t.role==='aux'&&!t.absorbedByResonance).sort((a,b)=>a.num-b.num);
+  const maxTier=Math.max(...mains.map(t=>getTalentEnergyTier(t,combos)),1);
+
+  const scored=CAREER_GROUPS.map((group,order)=>{
+    const matchedMains=[];
+    for(const t of mains){
+      const fit=group.talents[t.num]||0;
+      if(!fit)continue;
+      const tier=getTalentEnergyTier(t,combos);
+      const strength=tier/maxTier;
+      matchedMains.push({num:t.num,name:t.name,fit,tier,strength,value:(fit/5)*(.5+1.5*strength),role:'main'});
     }
-    const formalCombo=combos.some(combo=>combo.nums.filter(num=>collaborators.some(t=>t.num===num)).length>=2);
-    return {...direction,...result,synergy:describeTalentCollaboration(direction,collaborators,formalCombo),
-      examples:getDirectionCareerExamples(direction,result.contributors),contributors:collaborators.slice(0,3).map((x,i)=>`${i===0?'主导':'协同'}：${x.name}`)};
-  }).sort((a,b)=>b.highestTierUsed-a.highestTierUsed||b.score-a.score||a.title.localeCompare(b.title,'zh-CN'));
-  const selected=scored.filter(direction=>direction.score>0).slice(0,5);
-  const leadingTalents=[...talents].filter(t=>t.role!=='aux'&&!t.absorbedByResonance).sort((a,b)=>getTalentEnergyTier(b,combos)-getTalentEnergyTier(a,combos)||(b.multiplier||1)-(a.multiplier||1));
-  const sourceNames=leadingTalents.slice(0,3).map(t=>t.name);
-  const usedExamples=new Set(selected.flatMap(direction=>direction.examples));
-  const evidenceCareers=leadingTalents.flatMap(t=>TALENT_DETAIL[t.num]?.careers||[]).filter(career=>{
-    if(usedExamples.has(career))return false;
-    usedExamples.add(career);return true;
-  });
-  const fallbackBlueprints=[
-    {title:'核心优势的跨场景应用',core:`围绕${sourceNames.join('、')}等核心天赋，把已经具备的能力迁移到不同产业、项目或服务场景中。`},
-    {title:'个人经验的专业化转化',core:`将${sourceNames.join('、')}带来的经验沉淀为作品、方法或服务，在实践中逐步形成清晰定位。`},
-    {title:'多天赋协同的项目实践',core:`以${sourceNames.join('、')}为能力支点，通过真实项目验证最适合自己的工作方式与发展路径。`}
-  ];
-  let fallbackIndex=0;
-  while(selected.length<5){
-    const blueprint=fallbackBlueprints[fallbackIndex%fallbackBlueprints.length];
-    const start=fallbackIndex*3;
-    const examples=evidenceCareers.slice(start,start+3);
-    while(examples.length<3)examples.push(...leadingTalents.flatMap(t=>TALENT_DETAIL[t.num]?.careers||[]).filter(c=>!examples.includes(c)).slice(0,3-examples.length));
-    selected.push({id:`evidence_extension_${fallbackIndex}`,title:blueprint.title,core:blueprint.core,examples:examples.slice(0,3),contributors:sourceNames,score:.01,derivedFromEvidence:true});
-    fallbackIndex++;
+    if(!matchedMains.length)return null;
+    const matchedAuxs=[];
+    for(const t of auxs){
+      const fit=group.talents[t.num]||0;
+      if(!fit)continue;
+      const tier=getTalentEnergyTier(t,combos);
+      const strength=tier/maxTier;
+      matchedAuxs.push({num:t.num,name:t.name,fit,tier,strength,value:(fit/5)*(.5+1.5*strength)*.35,role:'aux'});
+    }
+    matchedMains.sort((a,b)=>b.value-a.value||a.num-b.num);
+    matchedAuxs.sort((a,b)=>b.value-a.value||a.num-b.num);
+    const lead=matchedMains[0];
+    const support=matchedMains.slice(1,3).reduce((sum,x,index)=>sum+x.value*(index===0?.55:.3),0);
+    const auxiliary=matchedAuxs.slice(0,1).reduce((sum,x)=>sum+x.value*.4,0);
+    const comboHit=combos.find(combo=>{
+      const key=[...combo.nums].sort((a,b)=>a-b).join('+');
+      return (group.combos||[]).includes(key);
+    });
+    const multiBonus=1+.1*Math.max(0,matchedMains.length-1);
+    const comboBonus=comboHit?1.22:1;
+    const score=(lead.value*2+support+auxiliary)*multiBonus*comboBonus;
+
+    // 搭配方式：主导天赋 + 其他参与该大类的天赋；不足 3 个时用组合里的其他主天赋补齐
+    const collaborators=[...matchedMains,...matchedAuxs].map(x=>({num:x.num,name:x.name}));
+    for(const t of mains){
+      if(collaborators.length>=3)break;
+      if(!collaborators.some(x=>x.num===t.num))collaborators.push({num:t.num,name:t.name});
+    }
+    const formalCombo=!!comboHit||combos.some(combo=>combo.nums.filter(num=>matchedMains.some(x=>x.num===num&&x.fit>=3)).length>=2);
+    let synergy=describeTalentCollaboration(group,collaborators.slice(0,3),formalCombo);
+    if(comboHit)synergy+=` 这与组合天赋「${comboHit.name}」的方向一致。`;
+    return {...group,order,score,comboHit,
+      leadNum:lead.num,leadTier:lead.tier,
+      sources:matchedMains.map(x=>x.num),
+      synergy,
+      contributors:collaborators.slice(0,3).map((x,index)=>`${index===0?'主导':'协同'}：${x.name}`)};
+  }).filter(Boolean);
+
+  scored.sort((a,b)=>b.score-a.score||b.leadTier-a.leadTier||a.order-b.order);
+
+  const selected=[];
+  const leadCount={};
+  const add=d=>{selected.push(d);leadCount[d.leadNum]=(leadCount[d.leadNum]||0)+1;};
+  // 1. 组合天赋契合的大类优先（最多 2 个）
+  for(const d of scored){
+    if(selected.length>=2)break;
+    if(d.comboHit&&!selected.includes(d))add(d);
   }
+  // 2. 每个主天赋先找自己最能承接的大类，再按大类分数从高到低补齐，避免弱天赋被挤掉
+  const talentPicks=[];
+  for(const t of mains){
+    const pick=scored.find(d=>!selected.includes(d)&&d.sources.includes(t.num)&&(leadCount[d.leadNum]||0)<3);
+    if(pick)talentPicks.push(pick);
+  }
+  talentPicks.sort((a,b)=>b.score-a.score||b.leadTier-a.leadTier||a.order-b.order);
+  for(const pick of talentPicks){
+    if(selected.length>=5)break;
+    if(selected.includes(pick))continue;
+    if((leadCount[pick.leadNum]||0)>=3)continue;
+    add(pick);
+  }
+  // 3. 剩余名额按分数补齐
+  for(const d of scored){
+    if(selected.length>=5)break;
+    if(selected.includes(d))continue;
+    if((leadCount[d.leadNum]||0)>=3)continue;
+    add(d);
+  }
+  // 4. 极端情况（天赋组合很少、大类不够 5 个）才补通用方向
+  const fallbackGroups=[
+    {id:'cross_apply',title:'核心优势的跨场景应用',core:'把已经具备的核心能力迁移到不同行业、项目或服务场景。',examples:['跨行业转岗','项目制合作','自由职业']},
+    {id:'personal_brand',title:'个人经验的专业化转化',core:'把经验沉淀为作品、方法或服务，逐步形成清晰定位。',examples:['个人品牌','知识产品','咨询服务']},
+    {id:'multi_talent_project',title:'多天赋协同的项目实践',core:'通过真实项目验证最适合自己的工作方式与发展路径。',examples:['复合型岗位','跨部门项目','创业项目']}
+  ];
+  let fi=0;
+  while(selected.length<5&&fi<fallbackGroups.length){
+    const f=fallbackGroups[fi++];
+    if(!selected.some(x=>x.id===f.id))selected.push({...f,order:999+fi,score:0.01,leadTier:0,synergy:'',contributors:mains.slice(0,2).map(t=>t.name),derivedFromEvidence:true});
+  }
+  selected.sort((a,b)=>b.score-a.score||b.leadTier-a.leadTier||a.order-b.order);
   return selected.slice(0,5);
 }
 
 function getSideDirections(talents,combos){
-  const catalog=new Map([...SIDE_ARCHETYPES,...CAREER_ARCHETYPES,...LEGACY_SIDE_DIRECTIONS].filter(Boolean).map(direction=>[direction.id,direction]));
-  const mains=talents.filter(t=>t.role!=='aux'&&!t.absorbedByResonance).sort((a,b)=>getTalentEnergyTier(b,combos)-getTalentEnergyTier(a,combos)||(b.multiplier||1)-(a.multiplier||1));
-  const auxs=talents.filter(t=>t.role==='aux'&&!t.absorbedByResonance);
+  const catalog=new Map([...SIDE_ARCHETYPES,...LEGACY_SIDE_DIRECTIONS].filter(Boolean).map(direction=>[direction.id,direction]));
+  // 统一按天赋编号排序，保证同一份解读码每次得到完全相同的副业方向
+  talents=[...(talents||[])].sort((a,b)=>a.num-b.num);
+  const mains=talents.filter(t=>t.role!=='aux'&&!t.absorbedByResonance).sort((a,b)=>getTalentEnergyTier(b,combos)-getTalentEnergyTier(a,combos)||(b.multiplier||1)-(a.multiplier||1)||a.num-b.num);
+  const auxs=talents.filter(t=>t.role==='aux'&&!t.absorbedByResonance).sort((a,b)=>a.num-b.num);
   const maxTier=Math.max(...mains.map(t=>getTalentEnergyTier(t,combos)),1);
   const candidates=new Map();
 
@@ -2810,10 +3248,10 @@ function getSideDirections(talents,combos){
   mains.forEach(talent=>addTalent(talent,true));
   auxs.forEach(talent=>addTalent(talent,false));
 
-  return [...candidates.values()].map(candidate=>{
+  const scored=[...candidates.values()].map(candidate=>{
     const direction=catalog.get(candidate.id);
-    const sources=candidate.sources.sort((a,b)=>(b.multiplier||1)-(a.multiplier||1));
-    // 排名仍只依据旧版清单；搭配层则允许其他强主天赋参与真实工作流程。
+    const sources=candidate.sources.sort((a,b)=>getTalentEnergyTier(b,combos)-getTalentEnergyTier(a,combos)||(b.multiplier||1)-(a.multiplier||1)||a.num-b.num);
+    // 搭配层允许其他强主天赋参与真实工作流程。
     const collaborators=[...sources];
     const lead=sources[0];
     const leadCombo=combos.find(combo=>combo.nums.includes(lead.num));
@@ -2831,17 +3269,50 @@ function getSideDirections(talents,combos){
     const displayDirection={...direction,title:SIDE_DIRECTION_TITLES[candidate.id]||direction.title};
     const synergy=describeTalentCollaboration(displayDirection,collaborators,formalCombo)+` 可先从${direction.examples[0]}等低成本形式开始验证。`;
     return {...displayDirection,score:candidate.score,bestTier:candidate.bestTier,bestListIndex:candidate.bestListIndex,synergy,
+      sources:sources.map(t=>t.num),
+      leadNum:lead.num,
       contributors:collaborators.slice(0,3).map((t,index)=>`${index===0?'主导':'协同'}：${t.name}`)};
-  }).sort((a,b)=>b.bestTier-a.bestTier||b.score-a.score||a.bestListIndex-b.bestListIndex).slice(0,5);
+  }).sort((a,b)=>b.score-a.score||b.bestTier-a.bestTier||a.bestListIndex-b.bestListIndex||String(a.id).localeCompare(String(b.id),'en'));
+
+  const selected=[];
+  const leadCount={};
+  const add=d=>{selected.push(d);leadCount[d.leadNum]=(leadCount[d.leadNum]||0)+1;};
+  // 1. 先让每个主天赋各有一个对应的副业方向，体现整组天赋
+  for(const t of mains){
+    if(selected.length>=5)break;
+    const pick=scored.find(d=>!selected.includes(d)&&d.sources.includes(t.num)&&(leadCount[d.leadNum]||0)<2);
+    if(pick)add(pick);
+  }
+  // 2. 剩余名额按分数补齐
+  for(const d of scored){
+    if(selected.length>=5)break;
+    if(selected.includes(d))continue;
+    if((leadCount[d.leadNum]||0)>=2)continue;
+    add(d);
+  }
+  selected.sort((a,b)=>b.score-a.score||b.bestTier-a.bestTier||a.bestListIndex-b.bestListIndex||String(a.id).localeCompare(String(b.id),'en'));
+  return selected.slice(0,5);
+}
+
+// 把职业/副业文案里的天赋名称（如「创意天赋」）加粗，便于一眼看到天赋来源；仅用于网页渲染，不改动原始文案（PDF 报告仍用纯文本）。
+function boldTalentNamesInText(text,talents=[]){
+  if(!text) return text;
+  const names=[...new Set((talents||[]).map(t=>t&&t.name).filter(Boolean))].sort((a,b)=>b.length-a.length);
+  if(!names.length) return text;
+  let out=String(text);
+  names.forEach(name=>{
+    out=out.split(name).join(`<strong class="career-talent-name">${name}</strong>`);
+  });
+  return out;
 }
 
 function renderCareerSummary(talents,combos){
-  let h='<section class="career-summary"><div class="career-summary-head"><span class="career-summary-seal">职业归向</span><span class="career-summary-kicker">TALENT · CAREER</span><h3>综合职业方向推荐</h3></div>';
+  let h='<section class="career-summary"><div class="career-summary-head"><span class="career-summary-seal">职业归向</span><span class="career-summary-kicker">TALENT · CAREER</span><h3>综合职业大类推荐</h3></div>';
   const ranked=getCareerDirections(talents,combos);
   h+='<div class="career-direction-list">';
-  h+=ranked.map((d,i)=>`<article class="career-direction"><div class="career-direction-no">${String(i+1).padStart(2,'0')}</div><div class="career-direction-body"><div class="career-direction-title">${d.title}</div><p class="career-direction-core">${d.core}</p><p class="career-direction-core"><strong>搭配方式：</strong>${d.synergy}</p><div class="career-direction-meta"><span class="career-direction-label">职业案例</span><div class="career-examples">${d.examples.slice(0,3).map(example=>`<span class="career-example">${example}</span>`).join('')}</div><span class="career-direction-label">天赋来源</span><div class="career-sources">${d.contributors.map(source=>`<span class="career-source">${source}</span>`).join('')}</div></div></div></article>`).join('');
+  h+=ranked.map((d,i)=>`<article class="career-direction"><div class="career-direction-no">${String(i+1).padStart(2,'0')}</div><div class="career-direction-body"><div class="career-direction-title">${d.title}</div><p class="career-direction-core">${d.core}</p><p class="career-direction-core"><strong>搭配方式：</strong>${boldTalentNamesInText(d.synergy,talents)}</p><div class="career-direction-meta"><span class="career-direction-label">代表职业</span><div class="career-examples">${d.examples.slice(0,3).map(example=>`<span class="career-example">${example}</span>`).join('')}</div><span class="career-direction-label">天赋来源</span><div class="career-sources">${d.contributors.map(source=>`<span class="career-source">${boldTalentNamesInText(source,talents)}</span>`).join('')}</div></div></div></article>`).join('');
   h+='</div>';
-  h+='<p class="career-summary-advice">建议先选择最有兴趣的两个内核方向，再结合既有经验、教育背景和市场机会缩小到具体行业与岗位。</p>';
+  h+='<p class="career-summary-advice">以上大类按你的天赋组合推荐：每个大类先由最匹配的天赋主导，再由其他天赋协同支持。建议先选最有兴趣的两个大类，再结合经验、教育背景与市场机会缩小到具体行业与岗位。</p>';
   h+='<div class="disclaimer">本测评属于趣味性自我探索工具，结论仅供参考。免责声明：以上内容基于识己天赋体系生成，仅供个人成长与职业探索参考，不构成职业、心理、医疗、法律或投资决策依据。请结合个人经历、教育背景、现实条件与专业意见综合判断。</div>';
   h+='</section>';
   return h;
@@ -2852,16 +3323,175 @@ function renderSideSummary(talents,combos){
   const ranked=getSideDirections(talents,combos);
   if(!ranked.length) return "";
   const icon="<div class=\"card-icon\" style=\"background:var(--primary-light)\">\u{1F3D6}</div>";
-  let h="<div class=\"card\" style=\"margin-top:16px\"><div class=\"card-header\">"+icon+"<div><div class=\"card-title\">副业方向推荐</div><div class=\"card-client\">按照此前确认的天赋—副业清单，从高能量主天赋依次匹配，并优先保留多项天赋共同支持的方向</div></div></div><div class=\"career-direction-list\">";
-  h+=ranked.map((d,i)=>"<article class=\"career-direction\"><div class=\"career-direction-no\">"+String(i+1).padStart(2,"0")+"</div><div class=\"career-direction-body\"><div class=\"career-direction-title\">"+d.title+"</div><p class=\"career-direction-core\">"+d.core+"</p><p class=\"career-direction-core\"><strong>搭配方式：</strong>"+d.synergy+"</p><div class=\"career-direction-meta\"><span class=\"career-direction-label\">方向案例</span><div class=\"career-examples\">"+d.examples.slice(0,3).map(ex=>"<span class=\"career-example\">"+ex+"</span>").join("")+"</div><span class=\"career-direction-label\">天赋来源</span><div class=\"career-sources\">"+d.contributors.map(s=>"<span class=\"career-source\">"+s+"</span>").join("")+"</div></div></div></article>").join("");
+  let h="<div class=\"card\" style=\"margin-top:16px\"><div class=\"card-header\">"+icon+"<div><div class=\"card-title\">副业方向推荐</div><div class=\"card-client\">按天赋组合匹配：先看主天赋对应的方向，再由其他天赋共同支持；多项天赋同时支持的方向会排在前面</div></div></div><div class=\"career-direction-list\">";
+  h+=ranked.map((d,i)=>"<article class=\"career-direction\"><div class=\"career-direction-no\">"+String(i+1).padStart(2,"0")+"</div><div class=\"career-direction-body\"><div class=\"career-direction-title\">"+d.title+"</div><p class=\"career-direction-core\">"+d.core+"</p><p class=\"career-direction-core\"><strong>搭配方式：</strong>"+boldTalentNamesInText(d.synergy,talents)+"</p><div class=\"career-direction-meta\"><span class=\"career-direction-label\">方向案例</span><div class=\"career-examples\">"+d.examples.slice(0,3).map(ex=>"<span class=\"career-example\">"+ex+"</span>").join("")+"</div><span class=\"career-direction-label\">天赋来源</span><div class=\"career-sources\">"+d.contributors.map(s=>"<span class=\"career-source\">"+boldTalentNamesInText(s,talents)+"</span>").join("")+"</div></div></div></article>").join("");
   h+="</div></div>";
   return h;
 }
+// 零能量说明里的重点词（用于加粗；原句仍用 ENERGY_TYPES.zeroMsg，canvas 导出不受影响）
+const ZERO_KEYWORDS={
+  wind:['广阔的思维空间','多肯定自己的贡献与价值'],
+  fire:['深思熟虑后的精准出击','行动力强的伙伴搭档'],
+  water:['理性内敛','理性与感性相得益彰'],
+  earth:['创意和灵感是天然优势','结构化工具辅助执行落地']
+};
+
+// 四大能量的一句话概括：trait 用于速览里概括重点能力，zero 用于 0 能量的简短概览（源自学习资料的能量说明与「能量为0时」条目）
+const ENERGY_BRIEF={
+  wind:{trait:'学得快、表达清晰',zero:'容易低估自己，需要多肯定自己的贡献。'},
+  fire:{trait:'干劲足、敢决断',zero:'更需要外部目标来带动行动。'},
+  water:{trait:'同理心强、擅长连接人',zero:'感受偏理智，不太主动追求情感连接。'},
+  earth:{trait:'重结构、有计划能落地',zero:'想法多、落地偏弱，可以借工具和伙伴补位。'}
+};
+
+// 「天赋解读」开头的速览：能量分配、天赋强弱、人生课题、职业/副业方向
+function renderTalentSummary(name,talents,counts,zeros,ranking,combos,potentialNums=[]){
+  const energyMeta=[['wind','认知能量'],['fire','行动能量'],['water','情感能量'],['earth','构建能量']];
+  const total=Object.values(counts||{}).reduce((a,b)=>a+b,0)||1;
+  const energies=energyMeta.map(([k,n])=>({k,n,pct:Math.round((counts?.[k]||0)/total*100),count:counts?.[k]||0}));
+  const sorted=[...energies].sort((a,b)=>b.count-a.count);
+  const rows=[];
+  const addRow=(label,html)=>{ if(html) rows.push(`<div class="talent-summary-row"><dt>${label}</dt><dd>${html}</dd></div>`); };
+
+  // 1. 能量分配（每个能量后面带上包含的天赋×倍数，方便一眼对上号）
+  const active=sorted.filter(e=>e.count>0), zerosList=sorted.filter(e=>e.count===0);
+  let eLine='';
+  if(active.length){
+    const talentsByEnergy={wind:[],fire:[],water:[],earth:[]};
+    (talents||[]).forEach(t=>{
+      if(t.absorbedByResonance) return;
+      const k=TALENT_DETAIL[t.num]?.energy;
+      if(!k||!talentsByEnergy[k]) return;
+      talentsByEnergy[k].push(t.role==='aux'?`${t.name}×0.5·辅助`:`${t.name}×${t.multiplier||1}`);
+    });
+    const groups=[];
+    active.forEach(e=>{ const g=groups.find(item=>item.count===e.count); if(g) g.items.push(e); else groups.push({count:e.count,items:[e]}); });
+    // 每个能量统一写成「能量（占比，包含天赋×倍数；一句能力概括）」，一眼能对上号
+    const fmtItem=e=>{
+      const list=talentsByEnergy[e.k]||[];
+      const trait=ENERGY_BRIEF[e.k]?.trait||'';
+      const inner=[`占比 ${e.pct}%`];
+      if(list.length) inner.push(`包含${list.join('、')}`);
+      if(trait) inner.push(trait);
+      return `<strong>${e.n}</strong>（${inner.join('，')}）`;
+    };
+    const fmtGroup=g=>g.items.map(fmtItem).join('、');
+    if(groups.length===1){
+      eLine=`你的能量几乎都落在${fmtGroup(groups[0])}上。`;
+    }else{
+      eLine=`你的能量主要集中在${fmtGroup(groups[0])}`;
+      if(groups[1]) eLine+=`，其次是${fmtGroup(groups[1])}`;
+      const tail=groups.slice(2);
+      if(tail.length) eLine+=`，${tail.map(g=>fmtGroup(g)).join('、')}`;
+      eLine+='。';
+    }
+  }
+  if(zerosList.length){
+    // 零能量只做一句概览（细版见下方「零能量区域」）
+    // 0 能量单独加粗 + ⚠ 提示，引起重视（细版见对应能量卡片里的「零能量 · 重点关注」）
+    eLine+=zerosList.map(e=>`<strong class="talent-summary-zero">⚠ ${e.n}是 0%</strong>，${ENERGY_BRIEF[e.k]?.zero||''}`).join('');
+  }
+  addRow('能量分配',eLine);
+
+  // 2. 天赋强弱（乘数已体现强弱，不再解释同名共振；辅以一行乘数备注）
+  const core=(ranking?.core||[]), overlap=(ranking?.overlap||[]), single=(ranking?.single||[]);
+  const strength=[];
+  if(core.length) strength.push(`最突出的是<strong>${core.map(t=>`${t.name}×${t.multiplier}`).join('、')}</strong>`);
+  if(overlap.length) strength.push(`其次是<strong>${overlap.map(t=>`${t.name}×${t.multiplier}`).join('、')}</strong>`);
+  if(single.length) strength.push(`${single.map(t=>`${t.name}×${t.multiplier}`).join('、')} 稳定发挥`);
+  let tLine=strength.length?`${strength.join('，')}。`:'';
+  if(combos&&combos.length){
+    tLine+=`「${combos.map(c=>c.name).join('」「')}」是已经成型的组合天赋，这几项天赋之间会协同增效，职业价值往往超过单一天赋。`;
+  }
+  if(tLine) tLine+='<span class="talent-summary-note">（天赋后的乘数表示强弱：×3 最强，×2 次强，×1 稳定发挥）</span>';
+  addRow('天赋强弱',tLine);
+
+  // 3. 人生课题
+  let pLine='';
+  if(potentialNums&&potentialNums.length){
+    pLine=potentialNums.map(n=>{
+      const p=POTENTIAL_DIRECT[n];
+      return p?`<strong>${p.name}</strong>——${p.theme}`:'';
+    }).filter(Boolean).join('；');
+    pLine=`你的课题是${pLine}。这是需要持续面对、重点突破的方向，具体做法见下方。`;
+  }else{
+    pLine='这次没有单独的人生课题，说明没有需要重点攻克的重大卡点，是好事。可以把注意力放在辅助天赋上——它们还没充分发展，能补足短板。';
+  }
+  addRow('人生课题',pLine);
+
+  // 4. 职业 / 副业
+  let cLine='';
+  try{
+    const career=getCareerDirections(talents||[],combos||[]).slice(0,3).map(d=>d.title);
+    const side=(typeof getSideDirections==='function'?getSideDirections(talents||[],combos||[]):[]).slice(0,3).map(d=>d.title);
+    if(career.length) cLine+=`可以先从<strong>${career.map(t=>`「${t}」`).join('')}</strong>入手`;
+    if(side.length) cLine+=`${cLine?'；':''}副业方向可以看看<strong>${side.map(t=>`「${t}」`).join('')}</strong>`;
+    if(cLine) cLine+='。';
+  }catch(err){ cLine=''; }
+  addRow('职业方向',cLine);
+
+  const who=name?`${escapeHtml(name)}的`:'';
+  return `<section class="talent-summary"><div class="talent-summary-head"><span class="talent-summary-seal">速览</span><span class="talent-summary-kicker">OVERVIEW</span></div><dl class="talent-summary-list">${rows.join('')}</dl><p class="talent-summary-more">以上是${who}天赋速览，往下看是每一项的详细解读；完整的职业与副业方向在「天赋职业」板块。</p></section>`;
+}
+
 function renderCareerCard(name,talents,counts,zeros,ranking,combos,potentialNums=[]){
   let h='<div class="card"><div class="card-header"><div class="card-icon" style="background:var(--primary-light)">💼</div><div><div class="card-title">天赋能力解读</div>';
-  h+=name?`<div class="card-client">为 <strong>${escapeHtml(name)}</strong> 定制的天赋职业分析</div>`:'';
-  h+='</div></div>'+renderEnergySection(counts,zeros)+renderRankingSection(ranking,potentialNums)+renderComboDetail(combos)+renderTalentDetail(talents)+renderAuxiliaryDetail(talents)+renderPotentialBreakthrough(potentialNums,talents)+renderCareerSummary(talents,combos)+renderSideSummary(talents,combos)+'</div>';
+  h+=name?`<div class="card-client">为 <strong>${escapeHtml(name)}</strong> 定制的天赋能力解读</div>`:'';
+  h+='</div></div>'+renderTalentSummary(name,talents,counts,zeros,ranking,combos,potentialNums)+renderEnergySection(counts,zeros,talents)+renderComboDetail(combos)+renderTalentDetail(talents)+renderAuxiliaryDetail(talents)+renderPotentialBreakthrough(potentialNums,talents)+'</div>';
   return h;
+}
+
+// 给 AI 的标准提示词：网页「天赋职业」提示条复制按钮与 PDF 报告末尾共用同一份文案
+const AI_PROMPT_TEXT=`我会提供一份《天赋能力解读报告》和我的个人简历。请把报告当作自我探索参考，不要当成固定结论，也不要只复述原文。
+
+我的补充信息：
+当前行业/岗位：【请填写】　工作年限：【请填写】　教育背景：【请填写】
+目前收入与三年收入目标：【请填写】　所在城市/可接受地点：【请填写】
+期待的生活方式与不能接受的条件：【请填写】　当前最想解决的问题：【请填写】
+
+请结合报告和简历，重点帮我判断适合自己的方向：
+1. 用简历里的真实经历，指出我已经被证明的3—5项优势能力，并对照报告里的天赋，说明哪些已经用出来、哪些还没用出来。
+2. 推荐3—5个现实可行的岗位或职业方向，分别说明适合我的理由、需要补的门槛、主要风险和不适配的情况；再给1—3个可低成本验证的副业或项目，不要建议我在验证前辞职。
+3. 结合我的人生课题，指出我在求职和合作中最容易重复的行为模式，以及可以怎么练。
+4. 给出未来90天的行动清单和未来三年的阶段目标，每一步都要具体、可执行、可检查。
+
+请用日常、客观的语言。资料不足时，先问我最多5个关键问题；不要编造经历、证书、收入或市场数据。`;
+
+function toggleAiPrompt(btn){
+  const panel=document.getElementById('aiPromptPanel');
+  if(!panel) return;
+  const open=panel.hasAttribute('hidden');
+  if(open){
+    if(!panel.textContent) panel.textContent=AI_PROMPT_TEXT||'';
+    panel.removeAttribute('hidden');
+  }else{
+    panel.setAttribute('hidden','');
+  }
+  if(btn){ btn.classList.toggle('is-open',open); btn.setAttribute('aria-expanded',open?'true':'false'); }
+}
+
+function copyAiPrompt(btn){
+  const text=AI_PROMPT_TEXT||'';
+  const done=()=>{ if(!btn) return; const old=btn.textContent; btn.textContent='已复制，去粘贴给 AI'; btn.classList.add('is-copied'); setTimeout(()=>{ btn.textContent=old; btn.classList.remove('is-copied'); },2200); };
+  const fallback=()=>{
+    try{
+      const ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.left='-9999px';
+      document.body.appendChild(ta); ta.select(); const ok=document.execCommand('copy'); document.body.removeChild(ta);
+      if(ok){ done(); return; }
+    }catch(e){}
+    alert('当前浏览器不支持一键复制，请到导出的 PDF 报告末尾复制提示词。');
+  };
+  if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(text).then(done).catch(fallback); }
+  else fallback();
+}
+
+// 「天赋职业」独立板块：适合的职业方向 + 副业方向推荐
+function renderCareerDirectionsCard(name,talents,combos){
+  const career=renderCareerSummary(talents,combos);
+  const side=renderSideSummary(talents,combos);
+  if(!career&&!side) return '<div class="placeholder-banner"><p>暂无职业方向数据</p></div>';
+  const aiTip=`<div class="career-ai-tip"><div class="career-ai-tip-head"><strong>想让方向更具体？</strong><span>点上方「生成详细报告」导出 PDF，把报告连同你的学历、工作经历一起发给 AI，可以得到更贴合你现实条件的岗位、行业与转型路径建议；提示词可在上方「进阶使用」里一键复制。</span></div></div>`;
+  return `<div class="career-directions-panel">${name?`<div class="career-directions-lead">为 <strong>${escapeHtml(name)}</strong> 按天赋组合匹配的职业方向与副业方向</div>`:''}${aiTip}${career}${side}</div>`;
 }
 
 // ==================== 关系模块 ====================
@@ -2871,7 +3501,7 @@ function renderRelationRows(talents,dimension){
 
 function renderLoveCard(name,counts,talents,waterCount){
   const top=[...talents].filter(t=>t.role!=='aux'&&t.source!=='combo').sort((a,b)=>b.multiplier-a.multiplier);
-  const base=waterCount>0?'您善于感知关系中的细微变化，真诚回应与清晰边界能让这份细腻成为稳定的连接力。':'您更习惯用思考、行动与承诺表达爱，清晰直接的沟通能让彼此更容易读懂这份在意。';
+  const base=waterCount>0?'你善于感知关系中的细微变化，真诚回应与清晰边界能让这份细腻成为稳定的连接力。':'你更习惯用思考、行动与承诺表达爱，清晰直接的沟通能让彼此更容易读懂这份在意。';
   return `<div class="card"><div class="card-header"><div class="card-icon" style="background:#fdf0eb">💕</div><div><div class="card-title">亲密关系解读</div>${name?`<div class="card-client">属于 <strong>${escapeHtml(name)}</strong> 的情感画像</div>`:''}</div></div><p style="font-size:.87rem;line-height:1.8;margin-bottom:16px">${base}</p><h4 style="color:var(--accent);margin-bottom:8px">天赋在关系中的表达</h4>${renderRelationRows(top,'love')}<div style="margin-top:16px;padding:14px 16px;background:#fff8f3;border-radius:10px;font-size:.84rem;line-height:1.8"><strong>关系练习：</strong>把期待说清楚、把欣赏说出来，并为彼此保留独立成长的空间。</div></div>`;
 }
 
@@ -2895,7 +3525,7 @@ function renderParentCard(name,talents,counts,birth){
 
 function renderMoneyCard(name,talents,counts){
   const top=[...talents].filter(t=>t.role!=='aux'&&t.source!=='combo').sort((a,b)=>b.multiplier-a.multiplier);
-  const stable=(counts.earth||0)>0?'您具备把想法转化为计划并持续积累的能力，适合用长期视角管理收入与支出。':'您的财富路径更偏向创意、人际或行动驱动，加入自动储蓄与定期复盘会让成果更稳定。';
+  const stable=(counts.earth||0)>0?'你具备把想法转化为计划并持续积累的能力，适合用长期视角管理收入与支出。':'你的财富路径更偏向创意、人际或行动驱动，加入自动储蓄与定期复盘会让成果更稳定。';
   return `<div class="card"><div class="card-header"><div class="card-icon" style="background:#f5efe6">💰</div><div><div class="card-title">金钱关系解读</div>${name?`<div class="card-client">属于 <strong>${escapeHtml(name)}</strong> 的财富画像</div>`:''}</div></div><p style="font-size:.87rem;line-height:1.8;margin-bottom:16px">${stable}</p><h4 style="color:var(--earth);margin-bottom:8px">天赋带来的价值路径</h4>${renderRelationRows(top,'money')}<div style="margin-top:16px;padding:14px 16px;background:#f5efe6;border-radius:10px;font-size:.84rem;line-height:1.8"><strong>财富练习：</strong>明确年度目标、保留安全储备、定期复盘，并让每一笔重要投入服务于长期价值。</div><div class="disclaimer">金钱关系内容仅用于自我觉察，不构成任何投资或理财建议。</div></div>`;
 }
 
@@ -2963,8 +3593,11 @@ function escapeHtml(value){
   return String(value||'').replace(/[&<>'"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[ch]));
 }
 
-function buildAnalysis(name,birth='',structured){
+function buildAnalysis(name,birth='',structured,codePeriods=undefined){
   if(!structured||structured.talents.length===0) return null;
+  const periods=codePeriods===undefined?getCodePeriods():codePeriods;
+  const years=periods?periods.map(item=>item.number):getAutoYears(birth);
+  const annualPeriods=periods?periods.map(item=>({year:item.year,number:item.number})):null;
   const auxNums=new Set(structured.talents.filter(t=>t.role==='aux').map(t=>t.num));
   const resonantNums=new Set(structured.talents.filter(t=>t.role!=='aux'&&auxNums.has(t.num)).map(t=>t.num));
   const talents=structured.talents.map(t=>{
@@ -2976,88 +3609,43 @@ function buildAnalysis(name,birth='',structured){
   });
   const combos=findCombos(talents);
   const energy=analyzeEnergy(talents);
-  return {name,birth,talents,potentialNums:structured.potentialNums,counts:energy.counts,zeros:energy.zeros,combos,ranking:getEnergyRanking(talents,combos,structured.potentialNums),years:getAutoYears(birth)};
+  return {name,birth,talents,potentialNums:structured.potentialNums,counts:energy.counts,zeros:energy.zeros,combos,ranking:getEnergyRanking(talents,combos,structured.potentialNums),years,annualPeriods};
 }
 
 function runAnalysis(){
   const name=document.getElementById('clientName').value.trim();
-  const birth=document.getElementById('birthDate').value;
-  if(!birth){alert('请选择完整的阳历出生年月日');return;}
-  const structured=collectStructuredTalent('client');
-  if(!structured) return;
-  window._analysis=buildAnalysis(name,birth,structured);
-  window._analysisDirty=false;
-  if(window._partnerAnalysis)window._partnerAnalysisDirty=true;
-  updateAnalysisFreshUI();
-  switchTab('career');
-}
-
-function renderSynastryCard(a,b){
-  const sy=analyzeSynastry(a,b);
-  if(!sy) return '<div class="placeholder-banner"><p>无法完成合盘分析</p></div>';
-  const nameA=a.name||'甲方',nameB=b.name||'乙方';
-  let h=`<div class="card"><div class="card-header"><div class="card-icon" style="background:#fdf8f3">🔗</div><div><div class="card-title">亲密与亲子合盘</div><div class="card-client">${escapeHtml(nameA)} &amp; ${escapeHtml(nameB)}</div></div></div><div class="match-level ${sy.levelClass}">${sy.level}<p style="font-size:.82rem;margin-top:8px;font-weight:400">综合共振参考：${sy.score}</p></div><p style="font-size:.87rem;line-height:1.8;margin-bottom:20px">${sy.desc}</p>`;
-  for(const r of sy.reasons){
-    h+=`<div style="margin-bottom:16px;padding:16px;background:#fdfcf9;border-radius:10px;border:1px solid #f0ece6"><h4 style="color:var(--accent);margin-bottom:8px">${r.title}</h4><p style="font-size:.84rem;line-height:1.7">${r.detail}</p>`;
-    if(r.pairs) h+='<ul style="padding-left:20px;font-size:.82rem;line-height:1.8;margin-top:8px">'+r.pairs.map(p=>'<li>'+p+'</li>').join('')+'</ul>';
-    if(r.combos) h+='<div style="margin-top:8px;font-size:.82rem">'+r.combos.map(c=>'<span class="tag tag-earth">'+c.name+'</span>').join(' ')+'</div>';
-    if(r.sharedMains) h+='<ul style="padding-left:20px;font-size:.82rem;line-height:1.8;margin-top:8px">'+r.sharedMains.map(item=>'<li><strong>'+item.name+'：</strong>'+item.relation+'</li>').join('')+'</ul>';
-    h+='</div>';
+  const parsed=window._codeParsed;
+  if(!parsed){
+    setTalentCodeStatus('请先粘贴解读码并点击「解析并解读」','error');
+    return;
   }
-  h+='<div class="disclaimer">合盘用于理解互动优势与沟通方向，不用于判定关系好坏。关系质量仍取决于尊重、沟通、边界与共同投入。</div></div>';
-  return h;
-}
-
-function runSynastry(){
-  if(!window._analysis||window._analysisDirty){
-    const mainName=document.getElementById('clientName').value.trim();
-    const mainBirth=document.getElementById('birthDate').value;
-    if(!mainBirth){alert('请选择客户完整的阳历出生年月日');return;}
-    const mainStructured=collectStructuredTalent('client');
-    if(!mainStructured) return;
-    window._analysis=buildAnalysis(mainName,mainBirth,mainStructured);
-  }
-  const pname=document.getElementById('partnerName').value.trim();
-  const partnerBirth=document.getElementById('partnerBirth').value;
-  if(!partnerBirth){alert('请选择对方完整的阳历出生年月日');return;}
-  const partnerStructured=collectStructuredTalent('partner');
-  if(!partnerStructured) return;
-  window._partnerAnalysis=buildAnalysis(pname,partnerBirth,partnerStructured);
+  const structured=buildStructuredFromParsed(parsed);
+  const periods=getCodePeriods();
+  window._analysis=buildAnalysis(name,'',structured,periods);
   window._analysisDirty=false;
-  window._partnerAnalysisDirty=false;
   updateAnalysisFreshUI();
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  document.getElementById('results').innerHTML=renderSynastryCard(window._analysis,window._partnerAnalysis);
-  document.getElementById('results').scrollIntoView({behavior:'smooth',block:'start'});
+  switchTab('talent');
 }
 
 function switchTab(tab){
-  document.querySelectorAll('.tab').forEach(t=>{t.classList.remove('active');});
-  const tabMap={career:'天赋职业',annual:'年度策略',relations:'关系综合'};
-  document.querySelectorAll('.tab').forEach(t=>{if(t.textContent.includes(tabMap[tab]))t.classList.add('active');});
+  document.querySelectorAll('.tab').forEach(t=>{t.classList.toggle('active',t.dataset.tab===tab);});
   
   const results=document.getElementById('results');
   const a=window._analysis;
-  if(!a){results.innerHTML='<div class="placeholder-banner"><p>请先输入天赋信息并点击「开始解读」</p></div>';return;}
+  if(!a){results.innerHTML='<div class="placeholder-banner"><p>请先粘贴解读码并点击「解析并解读」</p></div>';return;}
   
-  if(tab==='career'){results.innerHTML=renderCareerCard(a.name,a.talents,a.counts,a.zeros,a.ranking,a.combos,a.potentialNums);}
+  if(tab==='talent'){results.innerHTML=renderCareerCard(a.name,a.talents,a.counts,a.zeros,a.ranking,a.combos,a.potentialNums);}
+  else if(tab==='career'){results.innerHTML=renderCareerDirectionsCard(a.name,a.talents,a.combos);}
   else if(tab==='relations'){
     results.innerHTML=renderLoveCard(a.name,a.counts,a.talents,a.counts.water||0)+renderParentCard(a.name,a.talents,a.counts,a.birth)+renderMoneyCard(a.name,a.talents,a.counts);
   }
-  else if(tab==='annual'){results.innerHTML=a.years.length?renderAnnualCard(a.years,a.birth):'<div class="placeholder-banner"><p>请先选择完整的阳历出生年月日并重新解读。</p></div>';}
-}
-
-function toggleSynastry(){
-  const p=document.getElementById('synastryPanel');
-  const h2=document.querySelector('#inputPanel h2[onclick]');
-  if(p.style.display==='none'){p.style.display='block';if(h2)h2.textContent='合盘分析 ▾ 点击收起';}
-  else{p.style.display='none';if(h2)h2.textContent='合盘分析 ▸ 点击展开';}
+  else if(tab==='annual'){results.innerHTML=a.years.length?renderAnnualCard(a.years,a.birth,a.annualPeriods):'<div class="placeholder-banner"><p>请先粘贴解读码并重新解读。</p></div>';}
 }
 
 function generateReport(){
   const a=window._analysis;
   if(!a){alert('请先进行天赋解读');return;}
-  if(window._analysisDirty){alert('客户信息已经修改，请重新点击"开始解读"后再生成报告');return;}
+  if(window._analysisDirty){alert('客户信息已经修改，请重新点击"解析并解读"后再生成报告');return;}
   if(isWeChatBrowser()){
     alert('微信内无法直接保存PDF报告。请点击右上角“…”并选择“在浏览器打开”，再生成和下载详细报告。');
     return;
@@ -3110,7 +3698,7 @@ function buildReportHTML(a){
   const pcts={};
   for(let k of ['wind','fire','water','earth']) pcts[k]=Math.round(a.counts[k]/totalEnergy*100);
   
-  const energyOrder=[{k:'wind',n:'认知能力'},{k:'fire',n:'行动能力'},{k:'water',n:'情感能力'},{k:'earth',n:'构建能力'}];
+  const energyOrder=[{k:'wind',n:'认知能量'},{k:'fire',n:'行动能量'},{k:'water',n:'情感能量'},{k:'earth',n:'构建能量'}];
   
   // 主天赋摘要
   const mainNames=orderedMains.map(t=>`${t.name}×${t.multiplier}倍`).join(' + ');
@@ -3118,7 +3706,7 @@ function buildReportHTML(a){
   let maxE='wind',maxV=a.counts.wind;
   for(let e of energyOrder){if(a.counts[e.k]>maxV){maxV=a.counts[e.k];maxE=e.k;}}
   const maxEName=ENERGY_TYPES[maxE].name;
-  const potentialSummary=a.potentialNums&&a.potentialNums.length?a.potentialNums.map(n=>POTENTIAL_NAMES[n]||'').filter(Boolean).join('、'):'暂未设置';
+  const potentialSummary=a.potentialNums&&a.potentialNums.length?a.potentialNums.map(n=>POTENTIAL_NAMES[n]||'').filter(Boolean).join('、'):'无';
   const birthInfo=parseBirthDate(a.birth);
   let html=`<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>识己天赋测评报告 - ${esc(displayName)}</title><style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -4386,24 +4974,24 @@ p,li,td{font-size:13pt!important;line-height:1.78!important}
 </style></head><body>`;
 
   // ══ 封面 ══
-  html+=`<div class="cover report-cover"><div class="cover-seal">识己</div><div class="cover-kicker">SHI JI · TALENT REPORT</div><h1>天赋能力解读报告</h1><p class="cover-edition">个人专属版</p><div class="cover-person"><strong>${esc(displayName)}</strong><span>${esc(formatBirthValue(a.birth))}</span></div><div class="cover-meta"><div><span>核心天赋</span><strong>${esc(mainNames)||'—'}</strong></div><div><span>辅助天赋</span><strong>${esc(auxNames)||'无'}</strong></div><div><span>人生课题 · 重点突破</span><strong>${esc(potentialSummary)}</strong></div></div><div class="cover-foot">识己天赋测评体系 · 报告生成日期：${dateStr}</div><p style="margin-top:24px;font-size:10pt;color:var(--report-muted);letter-spacing:.04em">本测评属于趣味性自我探索工具，结论仅供参考。</p></div>`;
+  html+=`<div class="cover report-cover"><div class="cover-seal">识己</div><div class="cover-kicker">SHI JI · TALENT REPORT</div><h1>天赋能力解读报告</h1><p class="cover-edition">个人专属版</p><div class="cover-person"><strong>${esc(displayName)}</strong>${a.birth?`<span>${esc(formatBirthValue(a.birth))}</span>`:''}</div><div class="cover-meta"><div><span>核心天赋</span><strong>${esc(mainNames)||'—'}</strong></div><div><span>辅助天赋</span><strong>${esc(auxNames)||'无'}</strong></div><div><span>人生课题 · 重点突破</span><strong>${esc(potentialSummary)}</strong></div></div><div class="cover-foot">识己天赋测评体系 · 报告生成日期：${dateStr}</div><p style="margin-top:24px;font-size:10pt;color:var(--report-muted);letter-spacing:.04em">本测评属于趣味性自我探索工具，结论仅供参考。</p></div>`;
 
   // ══ 目录 ══
-  html+=`<nav class="report-toc" aria-label="报告目录"><div class="toc-kicker">CONTENTS</div><h2>目录</h2><p class="toc-intro">点击目录标题可在电子版报告中跳转。</p><div class="toc-list"><a class="toc-item" href="#chapter-1"><b>一</b><span>天赋总览<small>四类能力与整体结构</small></span></a><a class="toc-item" href="#chapter-2"><b>二</b><span>核心天赋深度解读<small>共振、组合与主天赋优势</small></span></a><a class="toc-item" href="#chapter-3"><b>三</b><span>辅助天赋解读<small>补充视角与协同方式</small></span></a><a class="toc-item" href="#chapter-4"><b>四</b><span>人生课题 · 重点突破<small>重大课题与突破方向</small></span></a><a class="toc-item" href="#chapter-5"><b>五</b><span>三年年度策略<small>阶段节奏与行动重点</small></span></a><a class="toc-item" href="#chapter-6"><b>六</b><span>职业方向推荐<small>能力依据与职业案例</small></span></a><a class="toc-item" href="#chapter-7"><b>七</b><span>副业方向推荐<small>天赋延伸与适配赛道</small></span></a><a class="toc-item" href="#chapter-8"><b>八</b><span>关系综合<small>亲密关系、天赋培养与金钱关系</small></span></a><a class="toc-item" href="#chapter-9"><b>九</b><span>总结寄语<small>整合优势与成长方向</small></span></a></div></nav>`;
+  html+=`<nav class="report-toc" aria-label="报告目录"><div class="toc-kicker">CONTENTS</div><h2>目录</h2><p class="toc-intro">点击目录标题可在电子版报告中跳转。</p><div class="toc-list"><a class="toc-item" href="#chapter-1"><b>一</b><span>天赋总览<small>四类能量与整体结构</small></span></a><a class="toc-item" href="#chapter-2"><b>二</b><span>核心天赋深度解读<small>共振、组合与主天赋优势</small></span></a><a class="toc-item" href="#chapter-3"><b>三</b><span>辅助天赋解读<small>补充视角与协同方式</small></span></a><a class="toc-item" href="#chapter-4"><b>四</b><span>人生课题 · 重点突破<small>重大课题与突破方向</small></span></a><a class="toc-item" href="#chapter-5"><b>五</b><span>三年年度策略<small>阶段节奏与行动重点</small></span></a><a class="toc-item" href="#chapter-6"><b>六</b><span>职业方向推荐<small>能力依据与职业案例</small></span></a><a class="toc-item" href="#chapter-7"><b>七</b><span>副业方向推荐<small>天赋延伸与适配赛道</small></span></a><a class="toc-item" href="#chapter-8"><b>八</b><span>关系综合<small>亲密关系、天赋培养与金钱关系</small></span></a><a class="toc-item" href="#chapter-9"><b>九</b><span>总结寄语<small>整合优势与成长方向</small></span></a></div></nav>`;
 
   // ══ 阅读摘要 ══
   html+=`<section class="executive-summary"><div class="summary-kicker">REPORT SUMMARY</div><h2>报告摘要</h2><p class="summary-lead">你的能力表现以<strong>${maxEName}</strong>为主。优先能力集中在<strong>${esc(orderedMains.slice(0,3).map(t=>t.name).join('、'))}</strong>。建议先选择一个最有现实基础的职业方向，持续形成作品、案例与专业成果。</p><div class="summary-grid"><div class="summary-item"><span>主要能力</span><strong>${maxEName}</strong><small>占比 ${pcts[maxE]}%</small></div><div class="summary-item"><span>优先能力</span><strong>${esc(orderedMains.slice(0,3).map(t=>t.name).join('、'))||'—'}</strong><small>先形成可见成果</small></div><div class="summary-item"><span>人生课题</span><strong>${esc(potentialSummary)}</strong><small>需要重点突破</small></div></div>`;
   html+=`<p class="report-growth-reminder"><strong>阅读提示：</strong>成长环境与人生经历，会影响天赋的发挥。发展好任一项天赋，人生会更加顺流。</p>`;
-  html+=`<div class="summary-energy-chart"><h3>四类能力速览</h3>${energyOrder.map(e=>`<div class="report-energy-row"><span>${e.n}</span><div class="report-energy-track"><i style="width:${pcts[e.k]}%"></i></div><strong>${pcts[e.k]}%</strong></div>`).join('')}</div>`;
+  html+=`<div class="summary-energy-chart"><h3>四类能量速览</h3>${energyOrder.map(e=>`<div class="report-energy-row"><span>${e.n}</span><div class="report-energy-track"><i style="width:${pcts[e.k]}%"></i></div><strong>${pcts[e.k]}%</strong></div>`).join('')}</div>`;
   html+=`<div class="reading-guide"><strong>阅读顺序</strong><span>先看“天赋总览”和“核心天赋深度解读”，理解自己的优势结构；再看辅助天赋、人生课题、年度策略、职业方向与关系综合；最后结合个人简历、教育背景和真实经历做进一步分析。</span></div></section>`;
 
   // ══ 一、天赋总览 ══
   html+=`<div class="section" id="chapter-1"><h2>一、天赋总览</h2>`;
   html+=`<p class="section-lead">你的天赋组合呈现出「${maxEName}主导」格局。成长环境与人生经历，会影响天赋的发挥。发展好任一项天赋，人生会更加顺流。</p>`;
-  html+=`<h3>1.1 四类能力分布</h3><div class="energy-profile-grid">`;
+  html+=`<h3>1.1 四类能量分布</h3><div class="energy-profile-grid">`;
   for(let e of energyOrder){
-    const ts=allTs.filter(t=>TALENT_DETAIL[t.num]?.energy===e.k);
-    const names=ts.map(t=>t.name+(t.multiplier>1?'×'+t.multiplier:'')).join(' + ')||'—';
+    const ts=allTs.filter(t=>!t.absorbedByResonance&&TALENT_DETAIL[t.num]?.energy===e.k);
+    const names=ts.map(t=>t.role==='aux'?`${t.name}×0.5·辅助`:(t.name+(t.multiplier>1?'×'+t.multiplier:''))).join(' + ')||'—';
     const isZeroEnergy=a.counts[e.k]===0;
     html+=`<article class="energy-profile-card"><div class="energy-profile-head"><strong>${e.n}</strong><b>${pcts[e.k]}%</b></div><div class="report-energy-track"><i style="width:${pcts[e.k]}%"></i></div><p><span>包含天赋</span>${esc(names)}</p><p><span>能力描述</span>${ENERGY_TYPES[e.k].desc}</p>${isZeroEnergy?'<p class="zero-energy-note"><span>零能量提示</span>详解见下方「1.2 零能量提醒」。</p>':''}</article>`;
   }
@@ -4413,10 +5001,10 @@ p,li,td{font-size:13pt!important;line-height:1.78!important}
   html+=`<h3>1.2 零能量提醒</h3>`;
   if(a.zeros.length>0){
     for(let z of a.zeros){
-      html+=`<div class="zero-box"><strong>${ENERGY_TYPES[z].name}能量为零：</strong>${ENERGY_TYPES[z].zeroMsg}</div>`;
+      html+=`<div class="zero-box"><strong>${ENERGY_TYPES[z].name}能量为零：</strong>${emphasizePhrases(ENERGY_TYPES[z].zeroMsg,ZERO_KEYWORDS[z])}</div>`;
     }
   }else{
-    html+=`<div class="zero-box"><strong>四类能力均有分布：</strong>本次天赋组合中没有占比为零的能力类型，可继续结合各项占比与天赋结构理解自己的优势侧重。</div>`;
+    html+=`<div class="zero-box"><strong>四类能量均有分布：</strong>本次天赋组合中没有占比为零的能力类型，可继续结合各项占比与天赋结构理解自己的优势侧重。</div>`;
   }
 
   const structureRows=[
@@ -4439,8 +5027,8 @@ p,li,td{font-size:13pt!important;line-height:1.78!important}
       ?`参与「${relatedCombos.map(c=>c.name).join('、')}」组合，可与其他天赋形成更完整的协同能力。`
       :(sameEnergy.length?`与${sameEnergy.map(ot=>ot.name).join('、')}同属${e.name}，适合一起发展。`:'适合通过真实任务持续验证和积累。');
     let block=`<article class="report-block talent-block"><div class="report-block-heading"><h3>${number} ${d.name} ×${t.multiplier}倍</h3><span>${stageLabel} · ${e.name}</span></div>`;
-    block+=`<p class="talent-core-statement"><strong>具备能力：</strong>${d.core}</p>`;
-    block+=`<div class="report-fact-grid"><div><span>职业价值</span><p>适合把这项能力用于${d.careers.slice(0,3).join('、')}等工作场景，形成清晰、可见的专业成果。</p></div><div><span>联动优势</span><p>${synergy}</p></div><div class="fact-wide"><span>培养路径</span><p>${d.path}</p></div></div>`;
+    block+=`<p class="talent-core-statement"><strong>具备能力：</strong>${talentCoreHtml(t.num)}</p>`;
+    block+=`<div class="report-fact-grid"><div><span>职业价值</span><p>适合把这项能力用于${d.careers.slice(0,3).join('、')}等工作场景，形成清晰、可见的专业成果。</p></div><div><span>联动优势</span><p>${synergy}</p></div><div class="fact-wide"><span>培养路径</span><p>${talentPathHtml(t.num)}</p></div></div>`;
     block+=`<div class="report-chip-row"><strong>适合职业</strong>${d.careers.slice(0,3).map(c=>`<span>${esc(c)}</span>`).join('')}</div></article>`;
     return block;
   };
@@ -4508,42 +5096,43 @@ p,li,td{font-size:13pt!important;line-height:1.78!important}
   if(a.potentialNums&&a.potentialNums.length){
     a.potentialNums.forEach((pn,index)=>{
       const pd=POTENTIAL_DIRECT[pn]; if(!pd) return;
-      html+=`<article class="report-block potential-block"><div class="report-block-heading"><h3>4.${index+1} ${pd.name}</h3><span>${pd.proto}</span></div><p class="talent-core-statement"><strong>核心课题：</strong>${pd.theme}</p><div class="potential-detail-grid"><div class="potential-wide"><span>常见表现</span><p>${pd.pattern}</p></div><div class="potential-wide"><span>长期需要留意</span><p>${pd.impact}</p></div></div><div class="note"><strong>突破关键：</strong>${pd.key}</div></article>`;
+      html+=`<article class="report-block potential-block"><div class="report-block-heading"><h3>4.${index+1} ${pd.name}</h3><span>${pd.proto}</span></div><p class="talent-core-statement"><strong>核心课题：</strong>${pd.theme}</p><div class="potential-detail-grid"><div class="potential-wide"><span>常见表现</span><p>${potentialPatternHtml(pn)}</p></div><div class="potential-wide"><span>长期需要留意</span><p>${potentialImpactHtml(pn)}</p></div></div><div class="note"><strong>突破关键：</strong>${potentialKeyHtml(pn)}</div></article>`;
     });
   }else{
-    html+=`<div class="report-empty-state"><strong>本次未设置人生课题</strong><span>补充人生课题后，可获得对应的重点突破指引。</span></div>`;
+    html+=`<div class="report-empty-state"><strong>本次没有单独的人生课题</strong><span>没有需要重点攻克的重大卡点，是好事。部分生日的可用位置会被辅助天赋占满，因此解读码里不含人生课题，属于正常情况。可以重点阅读第三章「辅助天赋解读」——辅助天赋是还没充分发展的潜力，用来补足短板，值得有意识地培养。</span></div>`;
   }
   html+=`</div>`;
 
   // ══ 五、三年年度策略 ══
   html+=`<div class="section annual-report-section" id="chapter-5"><div class="section-opening"><h2>五、三年年度策略</h2><p class="section-intro">年度策略从本年度生日开始计算，到下一年度生日结束。它用于提示每一阶段更适合的行动节奏，不代表好坏或高低。</p><p class="annual-reference-note"><strong>重要说明：</strong>本部分依据固定规则生成，是帮助安排学习、行动与休整的节奏参考，<strong>不是对未来事件、运气或结果的预测</strong>。实际选择仍需结合个人处境、资源、目标和外部变化灵活调整。</p></div>`;
-  if(a.years.length&&birthInfo){
+  if(a.years.length){
     const annualLabels=['本生日年度','下一生日年度','第三生日年度'];
     const currentYear=new Date().getFullYear();
     a.years.forEach((year,index)=>{
       const strategy=ANNUAL_STRATEGY[year];
       if(!strategy)return;
       const typeLabel=strategy.type==='expand'?'开拓能量年':'沉淀能量年';
-      const range=`${formatDate(anniversaryDate(currentYear+index,birthInfo.month,birthInfo.day))} 至 ${formatDate(anniversaryDate(currentYear+index+1,birthInfo.month,birthInfo.day))}`;
+      const py=(a.annualPeriods&&a.annualPeriods[index])?a.annualPeriods[index].year:(currentYear+index);
+      const range=birthInfo?`${formatDate(anniversaryDate(py,birthInfo.month,birthInfo.day))} 至 ${formatDate(anniversaryDate(py+1,birthInfo.month,birthInfo.day))}`:`${py}年阳历生日~${py+1}年阳历生日`;
       html+=`<article class="report-block year-block year-${strategy.type}"><div class="report-block-heading"><h3>5.${index+1} ${annualLabels[index]} · ${ANNUAL_NAMES[year]}</h3><span>${typeLabel}</span></div><p class="direction-statement"><strong>${strategy.title}</strong>　${strategy.state}</p><div class="report-fact-grid"><div><span>时间范围</span><p>${range}</p></div><div><span>年度重点</span><p>${strategy.tip}</p></div><div class="fact-wide"><span>行动建议</span><ul>${strategy.tips.slice(0,4).map(tip=>`<li>${tip}</li>`).join('')}</ul></div></div></article>`;
     });
   }else{
-    html+=`<div class="report-empty-state"><strong>暂未生成年度策略</strong><span>请选择完整的阳历出生年月日后重新生成报告。</span></div>`;
+    html+=`<div class="report-empty-state"><strong>暂未生成年度策略</strong><span>请粘贴解读码，或选择完整的阳历出生年月日后重新生成报告。</span></div>`;
   }
   html+=`</div>`;
 
   // ══ 六、职业方向推荐 ══
-  html+=`<div class="section career-report-section" id="chapter-6"><div class="section-opening"><h2>六、职业方向推荐</h2><p class="section-intro">以下方向仅供参考，天赋能力才是你的核心优势。每个方向都给出能力依据和职业案例，便于结合个人简历、经验与现实机会进一步筛选。</p><p class="universal-career-note"><strong>适用范围说明：</strong>这里呈现的是基于本测评体系的<strong>普适性方向建议</strong>，尚未结合实时招聘市场、学历、所在地域、行业经验和个人履历。建议后续将本解读报告与个人简历一起提交给 AI，再筛选更符合现实条件的岗位、职业路径与行动方案。</p></div>`;
+  html+=`<div class="section career-report-section" id="chapter-6"><div class="section-opening"><h2>六、职业方向推荐</h2><p class="section-intro">以下大类按你的天赋组合推荐：每个大类先看主导天赋，再看其他天赋如何协同支持；每个大类列出 3 个代表性职业，便于结合个人简历、经验与现实机会进一步筛选。</p><p class="universal-career-note"><strong>适用范围说明：</strong>这里呈现的是基于本测评体系的<strong>普适性方向建议</strong>，尚未结合实时招聘市场、学历、所在地域、行业经验和个人履历。建议后续将本解读报告与个人简历一起提交给 AI，再筛选更符合现实条件的岗位、职业路径与行动方案。</p></div>`;
   const maxDirectionScore=Math.max(...careerDirections.map(d=>d.score||0),1);
   careerDirections.forEach((direction,index)=>{
     const fit=Math.round(72+Math.min(1,(direction.score||0)/maxDirectionScore)*23);
-    html+=`<article class="report-block career-block"><div class="report-block-heading"><h3>方向${['一','二','三','四','五'][index]}：${esc(direction.title)}</h3><span>建议优先度 ${fit}%</span></div><p class="direction-statement">${direction.core}</p><div class="career-fit-row"><span>天赋适配参考</span><div><i style="width:${fit}%"></i></div><strong>${fit}%</strong></div><div class="career-evidence-grid"><div><span>职业案例</span><p>${direction.examples.slice(0,3).map(esc).join('、')}</p></div><div><span>天赋依据</span><p>${direction.contributors.map(esc).join('、')}</p></div><div class="fact-wide"><span>天赋搭配</span><p>${esc(direction.synergy)}</p></div><div class="fact-wide"><span>选择建议</span><p>优先寻找能够持续使用上述能力的岗位，再结合个人行业经验、教育背景、收入目标与生活方式做最终选择。</p></div></div></article>`;
+    html+=`<article class="report-block career-block"><div class="report-block-heading"><h3>方向${['一','二','三','四','五'][index]}：${esc(direction.title)}</h3><span>建议优先度 ${fit}%</span></div><p class="direction-statement">${direction.core}</p><div class="career-fit-row"><span>天赋适配参考</span><div><i style="width:${fit}%"></i></div><strong>${fit}%</strong></div><div class="career-evidence-grid"><div><span>代表职业</span><p>${direction.examples.slice(0,3).map(esc).join('、')}</p></div><div><span>天赋依据</span><p>${direction.contributors.map(esc).join('、')}</p></div><div class="fact-wide"><span>天赋搭配</span><p>${esc(direction.synergy)}</p></div><div class="fact-wide"><span>选择建议</span><p>优先寻找能够持续使用上述能力的岗位，再结合个人行业经验、教育背景、收入目标与生活方式做最终选择。</p></div></div></article>`;
   });
   html+=`</div>`;
 
   // ══ 七、副业方向推荐 ══
   const sideDirections=getSideDirections(a.talents,a.combos);
-  html+='<div class="section career-report-section" id="chapter-7"><div class="section-opening"><h2>七、副业方向推荐</h2><p class="section-intro">以下方向沿用此前确认的天赋—副业清单：先按高能量主天赋匹配，再优先保留能够同时发挥多项天赋的方向，不再从全部赛道中仅凭通用权重猜测。</p><p class="universal-career-note"><strong>适用范围说明：</strong>以下属于普适性起步建议，未直接纳入你的履历基础、所在地域、时间投入、平台条件、市场需求或专业资质。涉及投资、心理、健康等专业内容时，仍需具备相应知识与合规条件；建议先用低成本内容或小项目验证兴趣。</p></div>';
+  html+='<div class="section career-report-section" id="chapter-7"><div class="section-opening"><h2>七、副业方向推荐</h2><p class="section-intro">以下方向按你的天赋组合匹配：先看主天赋对应的方向，再由其他天赋共同支持；多项天赋同时支持的方向会排在前面，便于先用低成本内容或小项目验证兴趣。</p><p class="universal-career-note"><strong>适用范围说明：</strong>以下属于普适性起步建议，未直接纳入你的履历基础、所在地域、时间投入、平台条件、市场需求或专业资质。涉及投资、心理、健康等专业内容时，仍需具备相应知识与合规条件；建议先用低成本内容或小项目验证兴趣。</p></div>';
   sideDirections.forEach((direction,index)=>{
     html+='<article class="report-block career-block"><div class="report-block-heading"><h3>'+(index+1)+'. '+direction.title+'</h3><span>'+direction.contributors.join("、")+'</span></div><p>'+direction.core+'</p><p><strong>天赋搭配：</strong>'+direction.synergy+'</p><div class="report-chip-row"><strong>方向案例</strong>'+direction.examples.slice(0,3).map(ex=>'<span>'+ex+'</span>').join("")+'</div></article>';
   });
@@ -4670,22 +5259,7 @@ p,li,td{font-size:13pt!important;line-height:1.78!important}
   html+=`</div><div class="signature">—— 识己天赋测评体系 · 专属报告</div>`;
   html+=`</div>`;
 
-  html+=`<div class="report-next-step"><strong>重要提醒｜请务必完成下一步分析</strong><p><strong style="display:inline!important;font-size:inherit!important">请将本 PDF 报告和个人简历一起提交给 AI</strong>，并补充行业、工作年限、教育背景、收入目标和生活方式偏好，结合真实经历进一步筛选优势能力、适配岗位、职业选择与行动方案。</p></div><div class="ai-prompt-template ai-prompt-page"><strong>可直接复制给 AI 的标准提示词</strong><p>我会提供一份《天赋能力解读报告》和我的个人简历。请把测评内容视为自我探索参考，不要把其中的描述当成固定结论，也不要只重复报告原文。
-
-我的补充信息：
-当前行业/岗位：【请填写】　工作年限：【请填写】　教育背景：【请填写】
-目前收入与三年收入目标：【请填写】　所在城市/可接受地点：【请填写】
-期待的生活方式与不能接受的条件：【请填写】　当前最想解决的问题：【请填写】
-
-请结合报告、简历和以上现实条件完成分析：
-1. 提炼我已经被真实经历证明的3—5项优势能力，并指出简历中的证据。
-2. 区分“测评显示的倾向”和“目前已经具备的能力”，说明两者一致或存在差距的地方。
-3. 推荐3—5个现实可行的岗位或职业方向，分别说明匹配依据、进入门槛、主要风险和不适配条件。
-4. 给出1—3个可低成本验证的副业或项目方向，不要建议我在没有验证前贸然离职。
-5. 结合人生课题，指出我在求职、合作和职业发展中最需要留意的行为模式，并给出具体练习。
-6. 制定未来90天行动计划，以及未来三年的阶段目标；每一步都要具体、可执行、可检查。
-
-请使用日常、客观的语言。如果资料不足，请先向我提出最多5个关键问题；不要编造经历、证书、收入或市场数据。</p><p class="report-disclaimer">本测评属于趣味性自我探索工具，结论仅供参考。※ 以上解读基于识己天赋体系生成，仅供个人成长与职业探索参考，不构成职业、心理、医疗、法律或投资决策依据。请结合个人经历、现实条件与专业意见综合判断。</p></div>`;
+  html+=`<div class="report-next-step"><strong>重要提醒｜请务必完成下一步分析</strong><p><strong style="display:inline!important;font-size:inherit!important">请将本 PDF 报告和个人简历一起提交给 AI</strong>，并补充行业、工作年限、教育背景、收入目标和生活方式偏好，结合真实经历进一步筛选优势能力、适配岗位、职业选择与行动方案。</p></div><div class="ai-prompt-template ai-prompt-page"><strong>可直接复制给 AI 的标准提示词</strong><p>${AI_PROMPT_TEXT}</p><p class="report-disclaimer">本测评属于趣味性自我探索工具，结论仅供参考。※ 以上解读基于识己天赋体系生成，仅供个人成长与职业探索参考，不构成职业、心理、医疗、法律或投资决策依据。请结合个人经历、现实条件与专业意见综合判断。</p></div>`;
   html+=`<div class="report-footer">本测评属于趣味性自我探索工具，结论仅供参考。</div>`;
   html+=`</body></html>`;
   return html;
@@ -4694,404 +5268,18 @@ p,li,td{font-size:13pt!important;line-height:1.78!important}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 if(typeof escapeHtml==='undefined'){var escapeHtml=esc;}
 
-function canvasRoundRect(ctx,x,y,w,h,r,fill,stroke){
-  ctx.beginPath();
-  if(ctx.roundRect){ctx.roundRect(x,y,w,h,r);}
-  else{
-    // fallback for browsers without roundRect
-    ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.arcTo(x+w,y,x+w,y+r,r);
-    ctx.lineTo(x+w,y+h-r);ctx.arcTo(x+w,y+h,x+w-r,y+h,r);
-    ctx.lineTo(x+r,y+h);ctx.arcTo(x,y+h,x,y+h-r,r);
-    ctx.lineTo(x,y+r);ctx.arcTo(x,y,x+r,y,r);ctx.closePath();
-  }
-  if(fill){ctx.fillStyle=fill;ctx.fill();}
-  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();}
-}
-
-function canvasWrappedText(ctx,text,x,y,maxWidth,lineHeight,maxLines=2){
-  const chars=String(text).split('');let line='',lines=[];
-  for(const ch of chars){
-    const test=line+ch;
-    if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=ch;}else line=test;
-  }
-  if(line) lines.push(line);
-  if(lines.length>maxLines){lines=lines.slice(0,maxLines);let last=lines[maxLines-1];while(ctx.measureText(last+'…').width>maxWidth)last=last.slice(0,-1);lines[maxLines-1]=last+'…';}
-  lines.forEach((l,i)=>ctx.fillText(l,x,y+i*lineHeight));
-  return lines.length*lineHeight;
-}
-
-function canvasSectionTitle(ctx,title,x,y,color='#a33d36'){
-  canvasRoundRect(ctx,x,y+2,9,29,2,'#a33d36');
-  ctx.fillStyle=color;ctx.font='400 24px "Microsoft YaHei"';ctx.fillText(title,x+23,y);
-  const textWidth=ctx.measureText(title).width;
-  ctx.fillStyle='#c7aa70';ctx.fillRect(x+31+textWidth,y+18,850-textWidth,1);
-}
-
-function canvasBrandSeal(ctx,x,y){
-  canvasRoundRect(ctx,x,y,54,64,3,'#a33d36','#8f312b');
-  ctx.strokeStyle='rgba(255,247,232,.72)';ctx.lineWidth=1;ctx.strokeRect(x+5,y+5,44,54);
-  ctx.fillStyle='#fff8ea';ctx.font='400 16px "Microsoft YaHei"';ctx.textAlign='center';
-  ctx.fillText('识',x+27,y+10);ctx.fillText('己',x+27,y+34);ctx.textAlign='left';
-}
-
-const EXPORT_SIDE_MAP={
-  0:["AI工具分享","创意设计"],1:["学习成长","读书分享","知识整理"],2:["成长感悟","情绪日记","日常Vlog"],
-  3:["穿搭时尚","生活美学","摄影记录"],4:["运动打卡","行动成长","职场经验"],5:["消费观分享","存钱打卡","好物测评"],
-  6:["美妆护肤","好物推荐"],7:["家装改造","收纳整理"],8:["学习成长","职场经验","目标管理"],
-  9:["读书分享","知识整理","数码科技"],10:["好物推荐","资源整理"],11:["学习成长","读书分享","知识整理"],
-  12:["好物推荐","职场经验","穿搭时尚"],13:["自律打卡","运动记录"],14:["旅行探店","语言学习"],
-  15:["职场经验","目标管理","读书分享"],16:["多方向实践"],17:["资源整理","信息分享"],
-  18:["生活方式","美食探店","宠物日常"],19:["资源整理","好物推荐"],20:["目标管理","读书分享","效率工具"],
-  21:["传统文化","乡村生活","银发生活"]
-};
-
-function exportTalentImage(mode="career"){
-  try{
-    const a=window._analysis;
-    if(!a){alert("请先进行天赋能力解读");return;}
-    if(window._analysisDirty){alert("客户信息已经修改，请重新点击\"开始解读\"后再导出");return;}
-    const mains=[...a.talents].filter(t=>t.role!=="aux").sort((x,y)=>y.multiplier-x.multiplier);
-    const auxs=a.talents.filter(t=>t.role==="aux");
-    const potentials=a.potentialNums||[];
-    const isSide=mode==="side";
-    const directions=(isSide?getSideDirections(a.talents,a.combos):getCareerDirections(a.talents,a.combos)).slice(0,5);
-    if(!isSide){
-      for(const fallback of CAREER_ARCHETYPES){
-        if(directions.length>=5)break;
-        if(!directions.some(item=>item.id===fallback.id))directions.push({...fallback,contributors:mains.slice(0,2).map(t=>t.name)});
-      }
-    }
-    const displayName=a.name||"未署名";
-    const cardTitle=displayName+(isSide?" · 副业方向推荐":" · 天赋能力全览");
-    const birthLine=formatBirthValue(a.birth);
-    const C={paper:"#faf6ed",sheet:"#fffdf9",ink:"#332f29",ink2:"#5f5950",ink3:"#8a8175",red:"#a33d36",gold:"#96702f",goldDeep:"#795821",goldSoft:"#fbf4e2",redSoft:"#fcece6",line:"#e1d3be"};
-    const total=Object.values(a.counts).reduce((s,n)=>s+n,0)||1;
-    const energyKeys=["wind","fire","water","earth"];
-    const now=new Date();
-    const dateText=now.getFullYear()+"年"+(now.getMonth()+1)+"月"+now.getDate()+"日";
-
-    // 1080px逻辑版式以2倍像素导出：手机查看字体更大，放大后依然清晰。
-    const SCALE=2;
-    const px=value=>Math.round(value*SCALE);
-    const font=(size,weight=400)=>`${weight} ${px(size)}px "Microsoft YaHei","PingFang SC",sans-serif`;
-    const PAGE_W=1080,LEFT=72,CONTENT_W=936;
-    const sectionTitleHeight=46,headerHeight=180,mainStep=170,auxStep=202,potentialStep=250,careerStep=122;
-    let logicalHeight=LEFT+headerHeight+34;
-    logicalHeight+=sectionTitleHeight+104+34;
-    if(a.zeros.length)logicalHeight+=sectionTitleHeight+a.zeros.length*76+20;
-    logicalHeight+=24+sectionTitleHeight+mains.length*mainStep+24;
-    if(auxs.length||potentials.length)logicalHeight+=sectionTitleHeight+auxs.length*auxStep+potentials.length*potentialStep+30;
-    const recommendationNoteHeight=88;
-    logicalHeight+=34+sectionTitleHeight+recommendationNoteHeight+directions.length*(careerStep+35)+112;
-
-    const canvas=document.createElement("canvas");
-    canvas.width=px(PAGE_W);canvas.height=px(logicalHeight);
-    const ctx=canvas.getContext("2d");ctx.textBaseline="top";
-    const wrapped=(text,x,y,width,lineHeight,maxLines=2)=>canvasWrappedText(ctx,text,px(x),px(y),px(width),px(lineHeight),maxLines);
-    const card=(x,y,w,h,fill,accent=C.gold,stroke=null)=>{
-      canvasRoundRect(ctx,px(x),px(y),px(w),px(h),px(7),fill,stroke);
-      ctx.fillStyle=accent;ctx.fillRect(px(x),px(y),px(4),px(h));
-    };
-    const sectionTitle=(title,y)=>{
-      canvasRoundRect(ctx,px(LEFT),px(y+5),px(9),px(31),px(2),C.red);
-      ctx.fillStyle=C.ink;ctx.font=font(32,600);ctx.fillText(title,px(LEFT+24),px(y));
-      const titleWidth=ctx.measureText(title).width;
-      ctx.fillStyle=C.line;ctx.fillRect(px(LEFT+36)+titleWidth,px(y+23),Math.max(px(20),px(CONTENT_W-52)-titleWidth),px(1));
-    };
-
-    ctx.fillStyle=C.paper;ctx.fillRect(0,0,canvas.width,canvas.height);
-    ctx.fillStyle="rgba(51,47,41,.008)";for(let py=0;py<logicalHeight;py+=8)ctx.fillRect(0,px(py),canvas.width,px(1));
-    ctx.fillStyle=C.red;ctx.fillRect(0,0,canvas.width,px(4));
-    ctx.fillStyle=C.gold;ctx.fillRect(px(PAGE_W*.35),0,px(PAGE_W*.3),px(4));
-    ctx.shadowColor="rgba(48,40,28,.08)";ctx.shadowBlur=px(28);ctx.shadowOffsetY=px(8);
-    canvasRoundRect(ctx,px(LEFT-16),px(24),px(PAGE_W-(LEFT-16)*2),px(logicalHeight-48),px(10),C.sheet);
-    ctx.shadowColor="transparent";ctx.shadowBlur=0;ctx.shadowOffsetY=0;
-    ctx.strokeStyle=C.line;ctx.lineWidth=px(.7);ctx.strokeRect(px(LEFT-16),px(24),px(PAGE_W-(LEFT-16)*2),px(logicalHeight-48));
-    ctx.strokeStyle="rgba(150,112,47,.20)";ctx.strokeRect(px(LEFT),px(40),px(CONTENT_W),px(logicalHeight-80));
-
-    let y=LEFT;
-    let titleSize=56;
-    ctx.font=font(titleSize,600);
-    while(titleSize>38&&ctx.measureText(cardTitle).width>px(820)){titleSize-=2;ctx.font=font(titleSize,600);}
-    ctx.fillStyle=C.red;ctx.fillText(cardTitle,px(LEFT),px(y));
-    const headingWidth=ctx.measureText(cardTitle).width;
-    ctx.fillStyle=C.red;ctx.fillRect(px(LEFT),px(y+66),headingWidth,px(3));
-    ctx.fillStyle=C.ink2;ctx.font=font(26);ctx.fillText([birthLine,"生成日期："+dateText].filter(Boolean).join("  ·  "),px(LEFT),px(y+82));
-    canvasRoundRect(ctx,px(918),px(y),px(66),px(78),px(4),C.red,"#8f312b");
-    ctx.strokeStyle="rgba(255,247,232,.72)";ctx.lineWidth=px(1);ctx.strokeRect(px(924),px(y+6),px(54),px(66));
-    ctx.fillStyle="#fff8ea";ctx.font=font(21,600);ctx.textAlign="center";ctx.fillText("识",px(951),px(y+12));ctx.fillText("己",px(951),px(y+42));ctx.textAlign="left";
-    ctx.fillStyle=C.gold;ctx.fillRect(px(LEFT),px(y+126),px(CONTENT_W),px(1));
-    ctx.fillStyle=C.ink3;ctx.font=font(20);ctx.fillText("成长环境与人生经历，会影响天赋的发挥。发展好任一项天赋，人生会更加顺流。",px(LEFT),px(y+140));
-    y+=headerHeight+34;
-
-    sectionTitle("四类能力占比",y);y+=sectionTitleHeight;
-    const energyGap=8,energyWidth=(CONTENT_W-energyGap*3)/4;
-    energyKeys.forEach((key,index)=>{
-      const pct=Math.round((a.counts[key]||0)/total*100),x=LEFT+index*(energyWidth+energyGap);
-      card(x,y,energyWidth,94,"#faf6ed",C.gold);
-      ctx.fillStyle=C.ink;ctx.font=font(27,600);ctx.fillText(ENERGY_TYPES[key].name,px(x+15),px(y+14));
-      ctx.textAlign="right";ctx.fillText(pct+"%",px(x+energyWidth-15),px(y+14));ctx.textAlign="left";
-      canvasRoundRect(ctx,px(x+15),px(y+59),px(energyWidth-30),px(8),px(4),"rgba(51,47,41,.07)");
-      if(pct>0)canvasRoundRect(ctx,px(x+15),px(y+59),Math.max(px(8),px((energyWidth-30)*pct/100)),px(8),px(4),C.red);
-    });
-    y+=104+34;
-
-    if(a.zeros.length){
-      sectionTitle("关注区域",y);y+=sectionTitleHeight;
-      a.zeros.forEach(key=>{
-        const energy=ENERGY_TYPES[key];card(LEFT,y,CONTENT_W,66,C.redSoft,C.red,"#edc9bd");
-        ctx.fillStyle=C.red;ctx.font=font(27,600);ctx.fillText(energy.name+"：",px(LEFT+16),px(y+16));
-        ctx.fillStyle=C.ink2;ctx.font=font(24);wrapped(energy.zeroMsg,LEFT+125,y+15,CONTENT_W-145,30,2);y+=76;
-      });
-      y+=20;
-    }
-
-    y+=24;sectionTitle("主天赋",y);y+=sectionTitleHeight;
-    const grade=talent=>a.ranking.core.some(item=>item.num===talent.num)?"核心天赋":a.ranking.overlap.some(item=>item.num===talent.num)?"重叠天赋":"主天赋";
-    mains.forEach(talent=>{
-      const detail=TALENT_DETAIL[talent.num];card(LEFT,y,CONTENT_W,158,"#fdfbf7",C.gold);
-      ctx.fillStyle=C.ink;ctx.font=font(32,600);ctx.fillText(talent.name+"  ×"+talent.multiplier+"  ·  "+grade(talent),px(LEFT+17),px(y+14));
-      ctx.fillStyle=C.red;ctx.font=font(30,600);wrapped(detail.core,LEFT+17,y+55,CONTENT_W-34,38,2);
-      const mainDirection=isSide?(EXPORT_SIDE_MAP[talent.num]||[]):detail.careers.slice(0,3);
-      const mainLabel=isSide?"▸ 副业方向推荐：":"▸ 适合职业方向：";
-      ctx.fillStyle=C.ink3;ctx.font=font(26);wrapped(mainLabel+mainDirection.join("、"),LEFT+17,y+126,CONTENT_W-34,34,1);
-      y+=mainStep;
-    });
-    y+=24;
-
-    if(auxs.length||potentials.length){
-      sectionTitle("辅助天赋与人生课题",y);y+=sectionTitleHeight;
-      auxs.forEach(aux=>{
-        const detail=AUX_TO_POTENTIAL[aux.num];if(!detail)return;
-        const resonant=a.ranking.resonantNums?.has(aux.num),careerText=TALENT_DETAIL[aux.num].careers.slice(0,3).join("、");
-        card(LEFT,y,CONTENT_W,190,"#fdfbf7",C.goldDeep);
-        ctx.fillStyle=C.ink;ctx.font=font(32,600);ctx.fillText(aux.name+" ×"+aux.multiplier+"  ·  辅助天赋"+(resonant?"（主辅共振）":""),px(LEFT+17),px(y+14));
-        ctx.fillStyle=C.red;ctx.font=font(29,600);wrapped(detail.auxCore,LEFT+17,y+55,CONTENT_W-34,37,2);
-        const auxDirection=isSide?(EXPORT_SIDE_MAP[aux.num]||[]):TALENT_DETAIL[aux.num].careers.slice(0,3);
-        ctx.fillStyle=C.ink3;ctx.font=font(26);wrapped((isSide?"▸ 副业方向：":"▸ 职业方向：")+auxDirection.join("、"),LEFT+17,y+127,CONTENT_W-34,33,1);
-        ctx.fillStyle=C.goldDeep;ctx.font=font(25);wrapped("发展建议："+detail.auxPath,LEFT+17,y+158,CONTENT_W-34,31,1);y+=auxStep;
-      });
-      potentials.forEach(num=>{
-        const potential=POTENTIAL_DIRECT[num];if(!potential)return;
-        card(LEFT,y,CONTENT_W,238,C.goldSoft,C.gold);
-        ctx.fillStyle=C.ink;ctx.font=font(31,600);ctx.fillText("人生课题（重点突破）："+potential.name+"  ·  "+potential.proto,px(LEFT+17),px(y+15));
-        ctx.fillStyle=C.red;ctx.font=font(26,600);wrapped("核心课题："+potential.theme,LEFT+17,y+58,CONTENT_W-34,33,1);
-        ctx.fillStyle=C.ink2;ctx.font=font(24);wrapped("常见表现："+potential.pattern,LEFT+17,y+94,CONTENT_W-34,31,2);
-        ctx.fillStyle=C.goldDeep;ctx.font=font(24,600);wrapped("突破关键："+potential.key,LEFT+17,y+158,CONTENT_W-34,31,2);
-        y+=potentialStep;
-      });
-      y+=30;
-    }
-
-    y+=34;
-sectionTitle(isSide?"副业方向推荐":"五种综合职业选择",y);y+=sectionTitleHeight;
-    card(LEFT,y,CONTENT_W,74,C.goldSoft,C.gold);
-    ctx.fillStyle=C.ink2;ctx.font=font(22);
-    wrapped("普适性建议：本卡未结合实时招聘市场、学历、地域与个人履历。建议将解读报告和简历一起交给 AI，进一步筛选更适配的现实方向。",LEFT+17,y+13,CONTENT_W-34,29,2);
-    y+=recommendationNoteHeight;
-    directions.forEach((direction,index)=>{
-      card(LEFT,y,CONTENT_W,110,"#fdfbf7",C.gold);
-      ctx.fillStyle=C.red;ctx.font=font(30,600);ctx.fillText(String(index+1).padStart(2,"0"),px(LEFT+17),px(y+14));
-      ctx.fillStyle=C.ink;ctx.font=font(31,600);ctx.fillText(direction.title,px(LEFT+66),px(y+14));
-      ctx.fillStyle=C.ink2;ctx.font=font(29);wrapped((isSide?"方向案例：":"职业示例：")+(direction.examples||[]).slice(0,3).join("、"),LEFT+66,y+59,CONTENT_W-92,36,1);y+=careerStep;
-    });
-
-    y+=28;ctx.fillStyle=C.gold;ctx.fillRect(px(LEFT+40),px(y),px(CONTENT_W-80),px(1));
-    ctx.fillStyle=C.ink3;ctx.font=font(22);ctx.textAlign="center";
-    ctx.fillText("本测评属于趣味性自我探索工具，结论仅供参考。",px(PAGE_W/2),px(y+24));ctx.textAlign="left";
-
-    const fileName="识己-"+displayName+(isSide?"-副业方向推荐.png":"-天赋能力全览.png");
-    var link=document.createElement("a");link.download=fileName;link.href=canvas.toDataURL("image/png");link.click();
-  }catch(e){alert("导出出错: "+e.message);console.error(e);}
-}
-
-function exportCareerImage(){return exportTalentImage("career");}
-
-function exportSideImage(){
-  return exportTalentImage("side");
-}
-
-function exportSideImageLegacy(){
-  try{
-    const a=window._analysis;
-    if(!a){alert("请先进行天赋能力解读");return;}
-    if(window._analysisDirty){alert("客户信息已经修改，请重新点击\"开始解读\"后再导出");return;}
-    const mains=[...a.talents].filter(t=>t.role!=="aux").sort((x,y)=>y.multiplier-x.multiplier);
-    const auxs=a.talents.filter(t=>t.role==="aux");
-    const potentials=a.potentialNums||[];
-    const directions=getSideDirections(a.talents,a.combos).slice(0,5);
-    const displayName=a.name||"未署名";
-    const cardTitle=displayName+" · 副业方向推荐";
-    const birthLine=formatBirthValue(a.birth);
-    const C={paper:"#faf6ed",sheet:"#fffdf9",ink:"#332f29",ink2:"#5f5950",ink3:"#8a8175",red:"#a33d36",gold:"#96702f",goldDeep:"#795821",goldSoft:"#fbf4e2",redSoft:"#fcece6",line:"#e1d3be"};
-    const total=Object.values(a.counts).reduce((s,n)=>s+n,0)||1;
-    const energyKeys=["wind","fire","water","earth"];
-    const now=new Date();
-    const dateText=now.getFullYear()+"年"+(now.getMonth()+1)+"月"+now.getDate()+"日";
-
-    // 1080px逻辑版式以2倍像素导出：手机查看字体更大，放大后依然清晰。
-    const SCALE=2;
-    const px=value=>Math.round(value*SCALE);
-    const font=(size,weight=400)=>`${weight} ${px(size)}px "Microsoft YaHei","PingFang SC",sans-serif`;
-    const PAGE_W=1080,LEFT=72,CONTENT_W=936;
-    const sectionTitleHeight=46,headerHeight=180,mainStep=170,auxStep=202,potentialStep=250,careerStep=122;
-    let logicalHeight=LEFT+headerHeight+34;
-    logicalHeight+=sectionTitleHeight+104+34;
-    if(a.zeros.length)logicalHeight+=sectionTitleHeight+a.zeros.length*76+20;
-    logicalHeight+=24+sectionTitleHeight+mains.length*mainStep+24;
-    if(auxs.length||potentials.length)logicalHeight+=sectionTitleHeight+auxs.length*auxStep+potentials.length*potentialStep+30;
-    logicalHeight+=34+sectionTitleHeight+directions.length*(careerStep+35)+112;
-
-    const canvas=document.createElement("canvas");
-    canvas.width=px(PAGE_W);canvas.height=px(logicalHeight);
-    const ctx=canvas.getContext("2d");ctx.textBaseline="top";
-    const wrapped=(text,x,y,width,lineHeight,maxLines=2)=>canvasWrappedText(ctx,text,px(x),px(y),px(width),px(lineHeight),maxLines);
-    const card=(x,y,w,h,fill,accent=C.gold,stroke=null)=>{
-      canvasRoundRect(ctx,px(x),px(y),px(w),px(h),px(7),fill,stroke);
-      ctx.fillStyle=accent;ctx.fillRect(px(x),px(y),px(4),px(h));
-    };
-    const sectionTitle=(title,y)=>{
-      canvasRoundRect(ctx,px(LEFT),px(y+5),px(9),px(31),px(2),C.red);
-      ctx.fillStyle=C.ink;ctx.font=font(32,600);ctx.fillText(title,px(LEFT+24),px(y));
-      const titleWidth=ctx.measureText(title).width;
-      ctx.fillStyle=C.line;ctx.fillRect(px(LEFT+36)+titleWidth,px(y+23),Math.max(px(20),px(CONTENT_W-52)-titleWidth),px(1));
-    };
-
-    ctx.fillStyle=C.paper;ctx.fillRect(0,0,canvas.width,canvas.height);
-    ctx.fillStyle="rgba(51,47,41,.008)";for(let py=0;py<logicalHeight;py+=8)ctx.fillRect(0,px(py),canvas.width,px(1));
-    ctx.fillStyle=C.red;ctx.fillRect(0,0,canvas.width,px(4));
-    ctx.fillStyle=C.gold;ctx.fillRect(px(PAGE_W*.35),0,px(PAGE_W*.3),px(4));
-    ctx.shadowColor="rgba(48,40,28,.08)";ctx.shadowBlur=px(28);ctx.shadowOffsetY=px(8);
-    canvasRoundRect(ctx,px(LEFT-16),px(24),px(PAGE_W-(LEFT-16)*2),px(logicalHeight-48),px(10),C.sheet);
-    ctx.shadowColor="transparent";ctx.shadowBlur=0;ctx.shadowOffsetY=0;
-    ctx.strokeStyle=C.line;ctx.lineWidth=px(.7);ctx.strokeRect(px(LEFT-16),px(24),px(PAGE_W-(LEFT-16)*2),px(logicalHeight-48));
-    ctx.strokeStyle="rgba(150,112,47,.20)";ctx.strokeRect(px(LEFT),px(40),px(CONTENT_W),px(logicalHeight-80));
-
-    let y=LEFT;
-    let titleSize=56;
-    ctx.font=font(titleSize,600);
-    while(titleSize>38&&ctx.measureText(cardTitle).width>px(820)){titleSize-=2;ctx.font=font(titleSize,600);}
-    ctx.fillStyle=C.red;ctx.fillText(cardTitle,px(LEFT),px(y));
-    const headingWidth=ctx.measureText(cardTitle).width;
-    ctx.fillStyle=C.red;ctx.fillRect(px(LEFT),px(y+66),headingWidth,px(3));
-    ctx.fillStyle=C.ink2;ctx.font=font(26);ctx.fillText([birthLine,"生成日期："+dateText].filter(Boolean).join("  ·  "),px(LEFT),px(y+82));
-    canvasRoundRect(ctx,px(918),px(y),px(66),px(78),px(4),C.red,"#8f312b");
-    ctx.strokeStyle="rgba(255,247,232,.72)";ctx.lineWidth=px(1);ctx.strokeRect(px(924),px(y+6),px(54),px(66));
-    ctx.fillStyle="#fff8ea";ctx.font=font(21,600);ctx.textAlign="center";ctx.fillText("识",px(951),px(y+12));ctx.fillText("己",px(951),px(y+42));ctx.textAlign="left";
-    ctx.fillStyle=C.gold;ctx.fillRect(px(LEFT),px(y+126),px(CONTENT_W),px(1));
-    ctx.fillStyle=C.ink3;ctx.font=font(20);ctx.fillText("成长环境与人生经历，会影响天赋的发挥。发展好任一项天赋，人生会更加顺流。",px(LEFT),px(y+140));
-    y+=headerHeight+34;
-
-    sectionTitle("四类能力占比",y);y+=sectionTitleHeight;
-    const energyGap=8,energyWidth=(CONTENT_W-energyGap*3)/4;
-    energyKeys.forEach((key,index)=>{
-      const pct=Math.round((a.counts[key]||0)/total*100),x=LEFT+index*(energyWidth+energyGap);
-      card(x,y,energyWidth,94,"#faf6ed",C.gold);
-      ctx.fillStyle=C.ink;ctx.font=font(27,600);ctx.fillText(ENERGY_TYPES[key].name,px(x+15),px(y+14));
-      ctx.textAlign="right";ctx.fillText(pct+"%",px(x+energyWidth-15),px(y+14));ctx.textAlign="left";
-      canvasRoundRect(ctx,px(x+15),px(y+59),px(energyWidth-30),px(8),px(4),"rgba(51,47,41,.07)");
-      if(pct>0)canvasRoundRect(ctx,px(x+15),px(y+59),Math.max(px(8),px((energyWidth-30)*pct/100)),px(8),px(4),C.red);
-    });
-    y+=104+34;
-
-    if(a.zeros.length){
-      sectionTitle("关注区域",y);y+=sectionTitleHeight;
-      a.zeros.forEach(key=>{
-        const energy=ENERGY_TYPES[key];card(LEFT,y,CONTENT_W,66,C.redSoft,C.red,"#edc9bd");
-        ctx.fillStyle=C.red;ctx.font=font(27,600);ctx.fillText(energy.name+"：",px(LEFT+16),px(y+16));
-        ctx.fillStyle=C.ink2;ctx.font=font(24);wrapped(energy.zeroMsg,LEFT+125,y+15,CONTENT_W-145,30,2);y+=76;
-      });
-      y+=20;
-    }
-
-    y+=24;sectionTitle("主天赋",y);y+=sectionTitleHeight;
-        const grade=talent=>a.ranking.core.some(item=>item.num===talent.num)?"核心天赋":a.ranking.overlap.some(item=>item.num===talent.num)?"重叠天赋":"主天赋";
-    const talentSideMap={};
-    talentSideMap[0]=["AI博主","创意设计博主"];
-    talentSideMap[1]=["学习成长","读书","知识科普"];
-    talentSideMap[2]=["心理情感","婚恋情感咨询","日常Vlog"];
-    talentSideMap[3]=["穿搭时尚","母婴育儿","摄影美学"];
-    talentSideMap[4]=["健身运动","创业","职场进阶"];
-    talentSideMap[5]=["理财投资","金钱观念"];
-    talentSideMap[6]=["美妆护肤","带货推荐"];
-    talentSideMap[7]=["家装改造","房产家居"];
-    talentSideMap[8]=["教育升学","职场进阶","个人成长教练"];
-    talentSideMap[9]=["读书","知识科普","数码科技"];
-    talentSideMap[10]=["带货推荐","个人成长教练"];
-    talentSideMap[11]=["学习成长","读书","知识科普"];
-    talentSideMap[12]=["带货推荐","职场进阶","穿搭时尚"];
-    talentSideMap[13]=["个人成长教练","健身运动"];
-    talentSideMap[14]=["旅行探店","语言学习"];
-    talentSideMap[15]=["职场进阶","目标管理","理财投资"];
-    talentSideMap[16]=["多方向适配"];
-    talentSideMap[17]=["资源链接","中介对接"];
-    talentSideMap[18]=["身心灵成长","美食探店","宠物"];
-    talentSideMap[19]=["资源链接","带货推荐"];
-    talentSideMap[20]=["目标管理","教育升学","理财投资"];
-    talentSideMap[21]=["健康养生","三农乡村","银发生活"];
-    mains.forEach(talent=>{
-      const detail=TALENT_DETAIL[talent.num];card(LEFT,y,CONTENT_W,158,"#fdfbf7",C.gold);
-      ctx.fillStyle=C.ink;ctx.font=font(32,600);ctx.fillText(talent.name+"  ×"+talent.multiplier+"  ·  "+grade(talent),px(LEFT+17),px(y+14));
-      ctx.fillStyle=C.red;ctx.font=font(30,600);wrapped(detail.core,LEFT+17,y+55,CONTENT_W-34,38,2);
-      var sn=talentSideMap[talent.num];if(sn&&sn.length){ctx.fillStyle=C.ink3;ctx.font=font(26);wrapped("▸ 副业方向推荐："+sn.join("、"),LEFT+17,y+126,CONTENT_W-34,34,1);}
-      y+=mainStep;
-    });
-    y+=24;
-
-    if(auxs.length||potentials.length){
-      sectionTitle("辅助天赋与人生课题",y);y+=sectionTitleHeight;
-      auxs.forEach(aux=>{
-        const detail=AUX_TO_POTENTIAL[aux.num];if(!detail)return;
-        const resonant=a.ranking.resonantNums?.has(aux.num),careerText=TALENT_DETAIL[aux.num].careers.slice(0,3).join("、");
-        card(LEFT,y,CONTENT_W,190,"#fdfbf7",C.goldDeep);
-        ctx.fillStyle=C.ink;ctx.font=font(32,600);ctx.fillText(aux.name+" ×"+aux.multiplier+"  ·  辅助天赋"+(resonant?"（主辅共振）":""),px(LEFT+17),px(y+14));
-        ctx.fillStyle=C.red;ctx.font=font(29,600);wrapped(detail.auxCore,LEFT+17,y+55,CONTENT_W-34,37,2);
-        if(talentSideMap[aux.num]&&talentSideMap[aux.num].length){ctx.fillStyle=C.ink3;ctx.font=font(26);wrapped("▸ 副业方向："+talentSideMap[aux.num].join("、"),LEFT+17,y+127,CONTENT_W-34,33,1);}
-        ctx.fillStyle=C.goldDeep;ctx.font=font(25);wrapped("发展建议："+detail.auxPath,LEFT+17,y+158,CONTENT_W-34,31,1);y+=auxStep;
-      });
-      potentials.forEach(num=>{
-        const potential=POTENTIAL_DIRECT[num];if(!potential)return;
-        card(LEFT,y,CONTENT_W,238,C.goldSoft,C.gold);
-        ctx.fillStyle=C.ink;ctx.font=font(31,600);ctx.fillText("人生课题（重点突破）："+potential.name+"  ·  "+potential.proto,px(LEFT+17),px(y+15));
-        ctx.fillStyle=C.red;ctx.font=font(26,600);wrapped("核心课题："+potential.theme,LEFT+17,y+58,CONTENT_W-34,33,1);
-        ctx.fillStyle=C.ink2;ctx.font=font(24);wrapped("常见表现："+potential.pattern,LEFT+17,y+94,CONTENT_W-34,31,2);
-        ctx.fillStyle=C.goldDeep;ctx.font=font(24,600);wrapped("突破关键："+potential.key,LEFT+17,y+158,CONTENT_W-34,31,2);
-        y+=potentialStep;
-      });
-      y+=30;
-    }
-
-    y+=34;
-sectionTitle("副业方向推荐",y);y+=sectionTitleHeight;
-    directions.forEach((direction,index)=>{
-      card(LEFT,y,CONTENT_W,110,"#fdfbf7",C.gold);
-      ctx.fillStyle=C.red;ctx.font=font(30,600);ctx.fillText(String(index+1).padStart(2,"0"),px(LEFT+17),px(y+14));
-      ctx.fillStyle=C.ink;ctx.font=font(31,600);ctx.fillText(direction.title,px(LEFT+66),px(y+14));
-      ctx.fillStyle=C.ink2;ctx.font=font(29);wrapped("方向案例："+(direction.examples||[]).slice(0,3).join("、"),LEFT+66,y+59,CONTENT_W-92,36,1);y+=careerStep;
-    });
-
-    y+=28;ctx.fillStyle=C.gold;ctx.fillRect(px(LEFT+40),px(y),px(CONTENT_W-80),px(1));
-    ctx.fillStyle=C.ink3;ctx.font=font(22);ctx.textAlign="center";
-    ctx.fillText("本测评属于趣味性自我探索工具，结论仅供参考。",px(PAGE_W/2),px(y+24));ctx.textAlign="left";
-
-    const fileName="识己-"+displayName+"-副业方向推荐.png";
-    var link=document.createElement("a");link.download=fileName;link.href=canvas.toDataURL("image/png");link.click();
-  }catch(e){alert("导出出错: "+e.message);console.error(e);}
-}
-
-// 初始化日期选择器和天赋表单
+// 初始化：恢复上次的客户姓名与解读码，回车即解析
 window.addEventListener('DOMContentLoaded',()=>{
-  initChineseDateSelect('birth','birthDate',updateAutoYears);
-  initChineseDateSelect('partner','partnerBirth');
-  // 先创建表单结构，再恢复本地草稿；否则恢复逻辑找不到行容器，
-  // 整个“天赋信息”区域会保持空白。
-  renderStructuredTalentForm('client');
-  renderStructuredTalentForm('partner');
   restoreInputDraft();
-  updateAutoYears();
   enableInputDraftAutosave();
   window.addEventListener('pagehide',saveInputDraft);
   initWechatDownloadGuide();
+  const codeInput=document.getElementById('talentCodeInput');
+  if(codeInput){
+    codeInput.addEventListener('keydown',event=>{
+      if(event.key==='Enter'&&(event.ctrlKey||event.metaKey||!event.shiftKey)){event.preventDefault();applyTalentCode();}
+    });
+  }
 });
 
 </script>
