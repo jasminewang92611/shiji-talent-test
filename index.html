@@ -1868,8 +1868,8 @@ html,body{font-family:"Microsoft YaHei","PingFang SC",sans-serif!important;backg
   /* 顶部 tab 吸顶时用不透明底，避免正文透出来干扰阅读 */
   .tabs{position:sticky!important;top:0!important;z-index:20!important;background:#fffdf9!important;border-radius:0 0 10px 10px!important;box-shadow:0 8px 18px rgba(70,52,24,.12)!important;padding:6px!important;margin-bottom:20px!important}
   .tabs .tab{font-size:13px!important;padding:12px 4px!important}
-  /* 四类能量卡片在手机上改为单列，说明文字不再被挤成窄条 */
-  #results .energy-grid{grid-template-columns:1fr!important;gap:12px!important}
+  /* 四类能量卡片在手机上按 2×2 排列，和电脑端四列一个逻辑 */
+  #results .energy-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
   #results .energy-item{padding:16px 16px!important}
   #results .energy-item .energy-name{font-size:17px!important;margin-bottom:10px!important}
   #results .energy-item .energy-percent{font-size:1.5rem!important;margin-bottom:8px!important}
@@ -2159,6 +2159,32 @@ html,body{font-family:"Microsoft YaHei","PingFang SC",sans-serif!important;backg
   #results .career-subtabs{gap:7px;margin-bottom:15px!important}
   #results .career-subtab{min-height:42px;padding:7px 6px;font-size:13px!important}
 }
+
+/* 四类能量卡片：手机端 2×2 排布（电脑端保持 4 列） */
+@media (max-width:640px){
+  #results .energy-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  #results .energy-item{padding:13px 11px!important;min-height:0!important}
+  #results .energy-item .energy-name{font-size:15px!important;line-height:1.5!important;margin-bottom:4px!important}
+  #results .energy-item .energy-item-desc{font-size:12.5px!important;line-height:1.55!important}
+  #results .energy-item .energy-percent-row{gap:5px;margin-bottom:6px!important}
+  #results .energy-item .energy-percent{font-size:1.35rem!important;line-height:1.2!important;margin:0!important}
+  #results .energy-item .energy-talents-label{font-size:11px!important}
+  #results .energy-item .energy-bar-wrap{margin:0 0 6px!important}
+  #results .energy-item .energy-talent-list{font-size:13.5px!important;row-gap:5px!important}
+  #results .energy-item .energy-talent{font-size:13.5px!important;padding:1px 7px!important}
+  #results .energy-item .energy-talent i{font-size:11.5px!important}
+  #results .energy-item .energy-talent-aux i{font-size:10.5px!important}
+  #results .energy-item .energy-zero-badge{font-size:10.5px!important;margin-left:4px;padding:1px 4px}
+}
+
+/* 速览里的组合天赋：组合名 + ×2 乘数 + 一句话简介 */
+#results .key-note-combo .key-note-label{border-color:var(--sj-gold);background:var(--sj-gold-soft)}
+#results .key-note-mult{display:inline-block;margin-left:5px;padding:0 6px;border:1px solid var(--sj-gold);border-radius:999px;background:var(--sj-gold-soft);color:var(--sj-gold-deep)!important;font-size:13px!important;font-weight:700!important;line-height:1.6!important;vertical-align:1px;white-space:nowrap}
+#results .key-note-tag{display:inline-block;margin-left:6px;padding:0 6px;border:1px solid var(--sj-line-light);border-radius:4px;background:var(--sj-sheet-soft);color:var(--sj-ink-3)!important;font-size:12px!important;font-weight:600!important;line-height:1.7!important;vertical-align:1px;white-space:nowrap}
+@media (max-width:640px){
+  #results .key-note-mult{font-size:12px!important;margin-left:4px;padding:0 5px}
+  #results .key-note-tag{font-size:11px!important;margin-left:5px;padding:0 5px}
+}
 </style>
 
 </head>
@@ -2276,15 +2302,15 @@ function talentCoreHtml(num){const d=TALENT_DETAIL[num];return d?emphasizePhrase
 function talentPathHtml(num){const d=TALENT_DETAIL[num];return d?emphasizePhrases(d.path,TALENT_KEYWORDS[num]?.path):'';}
 
 const COMBOS=[
-  {nums:[1,10,19],name:'整合创造的资源变现者',careers:["内容创作","知识付费","创业"],desc:'整合天赋负责快速学习，把吸收到的信息整理成更优的版本；显化天赋把构想推向现实，链接机会与资源；资源天赋持续带来贵人与合作。三者叠在一起，形成「收集资源 → 整合创造 → 显化落地」的完整闭环。'},
-  {nums:[2,11,20],name:'权威影响力的专业建构者',careers:["管理咨询","律师","心理咨询师"],desc:'敏锐天赋精准识人识势，让人愿意信任你；悟性天赋建立专业权威，让能力一眼可信；计划天赋负责系统积累与稳健执行。三者组成「以专业立权威、以稳健积影响」的路径。'},
-  {nums:[3,12,21],name:'美学吸引力的品牌塑造者',careers:["品牌设计","时尚买手","艺术策展"],desc:'美育天赋带来美学感知与个人魅力，是吸引力的底层来源；趋势天赋把握市场风向，让表达踩准时机；传承天赋提供沉稳的构建力，让品牌形象持续可信。三者叠加，形成「美感领先、趋势加持、稳定积累」的品牌价值。'},
-  {nums:[0,4,13],name:'开拓型领导者',careers:["创业","产品设计","新业务开拓"],desc:'创意天赋提出大胆的新方向，敢为人先；执着天赋把细节钻透、不断改良；挑战天赋推动竞争与强势突破。三者形成「创新开路 → 深度深耕 → 竞争突破」的格局，适合在行业里做先行者。'},
-  {nums:[5,14],name:'跨越边界的价值传播领导者',careers:["国际演讲","跨文化教育","社会创业"],desc:'价值天赋擅长用语言启发观点、改变他人信念；涉外天赋带着使命感，善于跨文化传播与故事表达。两者叠加，形成「价值观启发 + 跨界传播」的优势。'},
-  {nums:[6,15],name:'深谙人心的关系经营大师',careers:["销售管理","公关策划","战略规划"],desc:'亲和天赋自带人际磁场，能自然建立连接与信任；策略天赋足智多谋，负责设计关系经营的路径与节奏。一个负责广积人脉，一个负责把关系经营成价值，形成「广积人脉 + 精准经营」的变现体系。'},
-  {nums:[7,16],name:'守护与执行并重的落地专家',careers:["房地产经纪","项目管理","家居服务"],desc:'家庭天赋以守护为驱动力，给出方向感与行事原则；执行天赋提供超强行动力，把想法快速转化成成果。一个有初心，一个能落地，是实战型的组合。'},
-  {nums:[8,17],name:'教化与洞察兼具的成长引导者',careers:["职业教练","培训讲师","公益教育"],desc:'教练天赋能手把手带人，在乎自己对他人的贡献与影响；洞察天赋善于发现他人潜力，有扶弱利他的心。两者结合，既有教的能力，也有识人的眼光，形成「辅导教化 + 洞察发现」的引导力。'},
-  {nums:[9,18],name:'深度精专达人',careers:["建筑设计","精准医疗","精细工艺"],desc:'穿透天赋一针见血看透本质，负责找准问题与方向；感知天赋五感敏锐，能在细节里把体验做到极致。两者叠加，形成「逻辑穿透 + 感官精细」的双重深耕力。'}
+  {nums:[1,10,19],name:'整合创造的资源变现者',careers:["内容创作","知识付费","创业"],brief:'收集资源、整合成更优版本，再落地变现。',desc:'整合天赋负责快速学习，把吸收到的信息整理成更优的版本；显化天赋把构想推向现实，链接机会与资源；资源天赋持续带来贵人与合作。三者叠在一起，形成「收集资源 → 整合创造 → 显化落地」的完整闭环。'},
+  {nums:[2,11,20],name:'权威影响力的专业建构者',careers:["管理咨询","律师","心理咨询师"],brief:'以专业立权威，靠稳健积累影响力。',desc:'敏锐天赋精准识人识势，让人愿意信任你；悟性天赋建立专业权威，让能力一眼可信；计划天赋负责系统积累与稳健执行。三者组成「以专业立权威、以稳健积影响」的路径。'},
+  {nums:[3,12,21],name:'美学吸引力的品牌塑造者',careers:["品牌设计","时尚买手","艺术策展"],brief:'美感领先、趋势加持，让品牌形象持续可信。',desc:'美育天赋带来美学感知与个人魅力，是吸引力的底层来源；趋势天赋把握市场风向，让表达踩准时机；传承天赋提供沉稳的构建力，让品牌形象持续可信。三者叠加，形成「美感领先、趋势加持、稳定积累」的品牌价值。'},
+  {nums:[0,4,13],name:'开拓型领导者',careers:["创业","产品设计","新业务开拓"],brief:'创新开路、深度深耕，敢打头阵的开拓者。',desc:'创意天赋提出大胆的新方向，敢为人先；执着天赋把细节钻透、不断改良；挑战天赋推动竞争与强势突破。三者形成「创新开路 → 深度深耕 → 竞争突破」的格局，适合在行业里做先行者。'},
+  {nums:[5,14],name:'跨越边界的价值传播领导者',careers:["国际演讲","跨文化教育","社会创业"],brief:'用价值观启发他人，跨越边界传播影响力。',desc:'价值天赋擅长用语言启发观点、改变他人信念；涉外天赋带着使命感，善于跨文化传播与故事表达。两者叠加，形成「价值观启发 + 跨界传播」的优势。'},
+  {nums:[6,15],name:'深谙人心的关系经营大师',careers:["销售管理","公关策划","战略规划"],brief:'广积人脉、精准经营，把关系变成长期价值。',desc:'亲和天赋自带人际磁场，能自然建立连接与信任；策略天赋足智多谋，负责设计关系经营的路径与节奏。一个负责广积人脉，一个负责把关系经营成价值，形成「广积人脉 + 精准经营」的变现体系。'},
+  {nums:[7,16],name:'守护与执行并重的落地专家',careers:["房地产经纪","项目管理","家居服务"],brief:'有守护的初心，也有把事快速落地的行动力。',desc:'家庭天赋以守护为驱动力，给出方向感与行事原则；执行天赋提供超强行动力，把想法快速转化成成果。一个有初心，一个能落地，是实战型的组合。'},
+  {nums:[8,17],name:'教化与洞察兼具的成长引导者',careers:["职业教练","培训讲师","公益教育"],brief:'既能手把手教，也能发现别人的潜力。',desc:'教练天赋能手把手带人，在乎自己对他人的贡献与影响；洞察天赋善于发现他人潜力，有扶弱利他的心。两者结合，既有教的能力，也有识人的眼光，形成「辅导教化 + 洞察发现」的引导力。'},
+  {nums:[9,18],name:'深度精专达人',careers:["建筑设计","精准医疗","精细工艺"],brief:'看透本质，再在细节里做到极致。',desc:'穿透天赋一针见血看透本质，负责找准问题与方向；感知天赋五感敏锐，能在细节里把体验做到极致。两者叠加，形成「逻辑穿透 + 感官精细」的双重深耕力。'}
 ];
 
 // 组合天赋重点词：每个组合加粗 2 个天赋名 + 2—3 处关键句（用于「如何组合」正文，网页与报告共用）
@@ -3612,6 +3638,11 @@ const ENERGY_BRIEF={
 
 // 四大能量下方：只保留「人生课题」提示（职业方向在「天赋职业」板块单独展示）
 function renderKeyNotes(talents=[],combos=[],potentialNums=[]){
+  const comboLeaves=[];
+  (combos||[]).forEach(combo=>{
+    const brief=combo.brief||'';
+    comboLeaves.push(`<p><strong>${combo.name}</strong><span class="key-note-mult">×2</span>${combo.hasAux?'<span class="key-note-tag">含辅助天赋</span>':''}　${brief}</p>`);
+  });
   const pLeaves=[];
   if(potentialNums&&potentialNums.length){
     const pText=potentialNums.map(n=>{
@@ -3625,8 +3656,11 @@ function renderKeyNotes(talents=[],combos=[],potentialNums=[]){
   }else{
     pLeaves.push(`<p><strong>没有单独的人生课题</strong>，说明没有需要重点攻克的重大卡点，<strong>是好事</strong>。可以把注意力放在辅助天赋上——它们还没充分发展，能补足短板。</p>`);
   }
-  if(!pLeaves.length) return '';
-  return `<section class="key-notes"><div class="key-note"><div class="key-note-label">人生课题</div><div class="key-note-body">${pLeaves.join('')}</div></div></section>`;
+  const notes=[];
+  if(comboLeaves.length) notes.push(`<div class="key-note key-note-combo"><div class="key-note-label">组合天赋</div><div class="key-note-body">${comboLeaves.join('')}</div></div>`);
+  if(pLeaves.length) notes.push(`<div class="key-note"><div class="key-note-label">人生课题</div><div class="key-note-body">${pLeaves.join('')}</div></div>`);
+  if(!notes.length) return '';
+  return `<section class="key-notes">${notes.join('')}</section>`;
 }
 function renderCareerCard(name,talents,counts,zeros,ranking,combos,potentialNums=[]){
   let h='<div class="card"><div class="card-header"><div class="card-icon" style="background:var(--primary-light)">💼</div><div><div class="card-title">天赋能力解读</div>';
